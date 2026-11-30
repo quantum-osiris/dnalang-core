@@ -12,6 +12,7 @@ import os
 from typing import Dict, List, Optional, Sequence
 
 from ..ledger import Ledger
+from ..ledger_version import append_versioned
 from ..qc_ir import Circuit
 
 
@@ -49,13 +50,13 @@ def submit(circuits: List[Circuit], backend_name: str, layout: Sequence[int], sh
     backend = svc.backend(backend_name)
     tqcs = transpile_fixed(circuits, backend, layout, optimization_level)
     twoq = [sum(1 for i in q.data if i.operation.num_qubits == 2) for q in tqcs]
-    pre = ledger.append("submit-intent", {
+    pre = append_versioned(ledger, "submit-intent", {
         "backend": backend_name, "layout": list(layout), "shots": shots, "n_circuits": len(circuits),
         "circuit_hashes": [c.sha256() for c in circuits], "two_qubit_counts": twoq,
         "calibration_hash": calibration_hash(backend), "tags": tags or {},
     })
     job = SamplerV2(mode=backend).run(tqcs, shots=shots)
-    ledger.append("submitted", {"intent_hash": pre["hash"], "job_id": job.job_id()})
+    append_versioned(ledger, "submitted", {"intent_hash": pre["hash"], "job_id": job.job_id()})
     return job.job_id()
 
 
@@ -71,6 +72,6 @@ def fetch(job_id: str, ledger: Ledger) -> Optional[List[Dict[str, int]]]:
         usage = job.usage()
     except Exception:
         pass
-    ledger.append("result", {"job_id": job_id, "qpu_seconds": usage,
-                             "counts_hash": hashlib.sha256(json.dumps(counts, sort_keys=True).encode()).hexdigest()})
+    append_versioned(ledger, "result", {"job_id": job_id, "qpu_seconds": usage,
+                                        "counts_hash": hashlib.sha256(json.dumps(counts, sort_keys=True).encode()).hexdigest()})
     return counts

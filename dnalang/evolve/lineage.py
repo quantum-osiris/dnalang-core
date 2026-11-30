@@ -31,6 +31,7 @@ import uuid
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from ..ledger import Ledger
+from ..ledger_version import append_versioned, entry_version
 
 KIND = "lineage"
 OPERATORS = ("seed", "sample", "elite", "cross+mutate", "proposed")
@@ -56,7 +57,7 @@ def _num(x: Optional[float]) -> Optional[float]:
 
 def record(ledger: Ledger, *, run: str, generation: int, candidates: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Append one generation's candidates (built with `candidate()`) as a single ledger entry."""
-    return ledger.append(KIND, {"run": run, "generation": int(generation), "candidates": candidates})
+    return append_versioned(ledger, KIND, {"run": run, "generation": int(generation), "candidates": candidates})
 
 
 def new_run_id(prefix: str) -> str:
@@ -67,7 +68,13 @@ def new_run_id(prefix: str) -> str:
 def claim(ledger: Ledger, run: str, generation: Optional[int] = None) -> None:
     """Refuse to write into a run (or, given `generation`, a run's generation) the ledger already holds, so
     two searches can never be merged by trace()."""
-    taken = {e["generation"] for e in ledger if e.get("kind") == KIND and e.get("run") == run}
+    taken = set()
+    for e in ledger:
+        if e.get("kind") != KIND:
+            continue
+        entry_version(e)  # unsupported versions are rejected before any version-dependent action
+        if e.get("run") == run:
+            taken.add(e["generation"])
     if (generation is None and taken) or generation in taken:
         where = f"run {run!r}" + ("" if generation is None else f" generation {generation}")
         raise ValueError(f"the ledger already has lineage for {where}; use a new run id")
@@ -78,6 +85,7 @@ def entries(ledger: Ledger, run: Optional[str] = None) -> List[Dict[str, Any]]:
     out = []
     for e in ledger:
         if e.get("kind") == KIND and (run is None or e.get("run") == run):
+            entry_version(e)  # raises UnsupportedVersionError on unknown/unsupported "v"
             out += [{"run": e["run"], "generation": e["generation"], **c} for c in e["candidates"]]
     return out
 

@@ -26,8 +26,8 @@ from .timing import (
 )
 
 ONE_Q = {"h", "x", "y", "z", "s", "t", "sx", "rx", "ry", "rz"}
-TWO_Q = {"cx", "cz", "swap"}
-PARAM_GATES = {"rx", "ry", "rz"}
+TWO_Q = {"cx", "cz", "swap", "rzz"}
+PARAM_GATES = {"rx", "ry", "rz", "rzz"}
 
 
 @dataclass

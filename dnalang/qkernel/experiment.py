@@ -27,6 +27,7 @@ from typing import Dict, List, Optional
 import numpy as np
 
 from ..ledger import Ledger
+from ..ledger_version import append_versioned
 from . import kernels as kn
 from .baselines import KNN, GradientBoosting, LogisticRegression, RandomForest
 from .feature_maps import FAMILIES, feature_map, fidelity_circuit
@@ -259,7 +260,7 @@ def run(
         if len(tr) and len(te):
             max_cross_kin = max(max_cross_kin, float(np.max(kin_mat[np.ix_(tr, te)])))
 
-    ledger.append("qkernel.preregister", {
+    append_versioned(ledger, "qkernel.preregister", {
         "dataset": dataset_name, "dataset_sha256": data_sha, "n_individuals": int(len(y)),
         "n_variants": int(G.shape[1]), "classes": classes.tolist(), "config": asdict(cfg),
         "n_kinship_clusters": int(len(np.unique(clusters))),
@@ -329,7 +330,7 @@ def run(
                     path = out_dir / "kernels" / f"{m['name']}_fold{f}.npz"
                     np.savez_compressed(path, train_ids=samples[tr], test_ids=samples[te], **keep)
                     rec["kernel_file"] = str(path.relative_to(out_dir))
-            ledger.append("qkernel.fold", rec)
+            append_versioned(ledger, "qkernel.fold", rec)
         log(f"outer fold {f + 1}/{cfg.outer_folds} done ({time.time() - t0:.0f}s)")
 
     results = _summarise(y, classes, models, preds, probas, chosen, diag, outer, cfg)
@@ -342,7 +343,7 @@ def run(
         mean_variants_kept_after_ld=float(np.mean(variants_kept_per_fold)),
         config=asdict(cfg),
     )
-    ledger.append("qkernel.result", {
+    append_versioned(ledger, "qkernel.result", {
         "verdict": results["verdict"],
         "comparison": results["comparison"],
         "summary": {k: v["balanced_accuracy"] for k, v in results["models"].items()},
@@ -373,7 +374,7 @@ def _export_circuits(A, cfg, out_dir, ledger):
             p0 = float(abs(Statevector(qc).data[0]) ** 2)
         else:
             p0 = k
-        ledger.append("qkernel.circuit", {
+        append_versioned(ledger, "qkernel.circuit", {
             "family": fam, "circuit_sha256": c.sha256(), "depth": c.depth(),
             "two_qubit_gates": c.two_qubit_count(), "n_qubits": c.n_qubits,
             "qiskit_p0": p0, "simulator_kernel": k,
