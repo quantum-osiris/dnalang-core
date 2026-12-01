@@ -55,7 +55,73 @@ def main(argv=None):
             p.add_argument("--max-qubits", type=int, default=8)
     v = sub.add_parser("verify-ledger"); v.add_argument("path")
     t = sub.add_parser("trace-lineage"); t.add_argument("path"); t.add_argument("genome"); t.add_argument("--run")
+    lc = sub.add_parser("lcid"); lc.add_argument("file"); lc.add_argument("--expect"); lc.add_argument("--ledger"); lc.add_argument("--no-dd-parity", action="store_true")
+    pc = sub.add_parser("pcid"); pc.add_argument("file"); pc.add_argument("--backend", default="aer_simulator")
+    pc.add_argument("--layout"); pc.add_argument("--dt"); pc.add_argument("--timing-policy", choices=("exact", "quantize"), default="exact")
+    pc.add_argument("--require-dt", action="store_true"); pc.add_argument("--native-gates")
+    pc.add_argument("--calibration-sha256"); pc.add_argument("--calibration-captured-at")
+    pc.add_argument("--expect-lcid"); pc.add_argument("--expect-pcid"); pc.add_argument("--qasm-out")
+    pc.add_argument("--ledger"); pc.add_argument("--no-dd-parity", action="store_true")
+    qr = sub.add_parser("quarantine"); qr.add_argument("target"); qr.add_argument("--quarantine-root"); qr.add_argument("--ledger"); qr.add_argument("--no-dd-parity", action="store_true")
     a = ap.parse_args(argv)
+
+    if a.cmd in ("lcid", "pcid", "quarantine"):
+        import json as _json
+        from dataclasses import asdict
+
+        from .lcid import CalibrationSnapshot, LCIDCanonicalizationError, PCIDVerificationError
+        from .lcid import compute_and_verify_lcid, lower_and_verify_pcid
+        from .ledger_version import JCSLedger, append_receipt
+        from .quarantine import QuarantineError, inspect_quarantine_payload, stage_and_inspect_quarantine_tree
+        led = JCSLedger(Path(a.ledger)) if a.ledger else None
+        dd = not a.no_dd_parity
+
+        def emit(obj) -> None:
+            print(_json.dumps(asdict(obj), sort_keys=True, indent=2, ensure_ascii=False))
+
+        try:
+            if a.cmd == "quarantine":
+                tgt = Path(a.target)
+                if tgt.is_dir():
+                    rep = stage_and_inspect_quarantine_tree(
+                        tgt, quarantine_root=Path(a.quarantine_root) if a.quarantine_root else None,
+                        ledger=led, enforce_dd_parity=dd)
+                    emit(rep)
+                    return 0 if rep.admissible else 1
+                if tgt.is_symlink() or not tgt.is_file():
+                    sys.exit(f"error: quarantine target must be a regular file or directory: {a.target}")
+                rec = inspect_quarantine_payload(tgt.read_bytes(), source_label=tgt.name, enforce_dd_parity=dd)
+                if led is not None:
+                    append_receipt(led, "ARTIFACT_QUARANTINED", rec)
+                emit(rec)
+                return 0 if rec.admissible else 1
+            src = Path(a.file).read_bytes()
+            org = _load(a.file)
+            if a.cmd == "lcid":
+                rec = compute_and_verify_lcid(org, expected_lcid=a.expect, source_bytes=src, enforce_dd_parity=dd)
+                if led is not None:
+                    append_receipt(led, "LCID_VERIFIED" if a.expect else "LCID_COMPUTED", rec)
+                emit(rec)
+                return 0 if rec.verified else 1
+            cal = None
+            if a.calibration_sha256 or a.calibration_captured_at:
+                cal = CalibrationSnapshot(a.calibration_sha256 or "", a.calibration_captured_at or "")
+            qasm, rec = lower_and_verify_pcid(
+                org, backend_name=a.backend,
+                layout=[int(x) for x in a.layout.split(",")] if a.layout else None,
+                dt=a.dt, timing_policy=a.timing_policy, require_dt=a.require_dt,
+                native_gates=a.native_gates.split(",") if a.native_gates else None,
+                calibration=cal, expected_lcid=a.expect_lcid, expected_pcid=a.expect_pcid,
+                enforce_dd_parity=dd)
+            if a.qasm_out:
+                Path(a.qasm_out).write_text(qasm, encoding="utf-8")
+            if led is not None:
+                append_receipt(led, "PHYSICAL_LOWERING_VERIFIED", rec)
+            emit(rec)
+            return 0 if rec.verified else 1
+        except (LCIDCanonicalizationError, PCIDVerificationError, QuarantineError, CompilerContractError,
+                LexError, ParseError, SemaError) as e:
+            sys.exit(f"error: {e}")
 
     if a.cmd == "trace-lineage":
         from .evolve.lineage import trace
@@ -72,7 +138,8 @@ def main(argv=None):
                   + (f"  circuit {e['circuit_sha256'][:16]}" if e.get("circuit_sha256") else ""))
         return 0
     if a.cmd == "verify-ledger":
-        bad = Ledger(Path(a.path)).verify()
+        from .ledger_version import JCSLedger
+        bad = JCSLedger(Path(a.path)).verify()
         print("ledger OK" if bad is None else f"ledger BROKEN: {bad}"); return 0 if bad is None else 1
     org = _load(a.file)
     if a.cmd == "parse":
