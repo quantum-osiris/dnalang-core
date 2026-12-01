@@ -21,13 +21,46 @@ from .timing import (                # noqa: F401
 from .ledger import Ledger           # noqa: F401
 from .ledger_version import (        # noqa: F401
     CURRENT_VERSION,
+    JCS_VERSION,
+    JCSLedger,
     LEGACY_VERSION,
     SUPPORTED_VERSIONS,
+    Checkpoint,
+    LedgerIntegrityError,
     UnsupportedVersionError,
+    append_receipt,
     append_versioned,
     check_version,
     entry_version,
+    jcs_canon,
 )
+from .lcid import (                  # noqa: F401
+    CalibrationSnapshot,
+    DDParityReport,
+    LCIDCanonicalizationError,
+    LCIDReceipt,
+    PCIDLoweringReceipt,
+    PCIDVerificationError,
+    analyze_dd_parity,
+    compute_and_verify_lcid,
+    exact_angle,
+    lcid_of,
+    lower_and_verify_pcid,
+    project_logical_organism,
+    verify_pcid_artifact,
+)
+from .quarantine import (            # noqa: F401
+    CrossNodeASTFirewall,
+    QuarantineASTReceipt,
+    QuarantineBatchReport,
+    QuarantineError,
+    canonicalize_python_ast,
+    inspect_quarantine_payload,
+    promote_quarantined,
+    stage_and_inspect_quarantine_tree,
+    triangulate_sync_diff,
+)
+from .substrate import NodeSubstrateContext, probe_node_substrate  # noqa: F401
 from .rules_ir import RuleSet, RegulatoryGraph, lower_rules, lower_regulation, lower_all  # noqa: F401
 from .action_dsl import parse_sexpr, to_sexpr, validate, Interpreter, Context, run_action  # noqa: F401
 from .regulation import Trigger      # noqa: F401

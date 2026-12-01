@@ -1,0 +1,10 @@
+{
+  "schema": "osiris.dnalang.lcid.v1",
+  "canonicalizer": "rfc8785==0.1.4",
+  "generated_on": "NODE_BETA_WORKSTATION x86_64 CPython 3.14.4",
+  "lcids": {
+    "bell.dna": "2ae54f72663e94dcdcd955b84f5f03881b7575ef1584cc77c7b7c7103e9b86b8",
+    "dd_staggered_xy4.dna": "d9a33b83e27af426494a278abfe34fd94721624c40e5e7d7aba313d0ae196a36",
+    "ghz.dna": "97839b1dbb9166974d1092b4358c676d54c54c81b40fba2fcac4f4c0e2f66c78"
+  }
+}

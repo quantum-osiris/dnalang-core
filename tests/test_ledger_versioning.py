@@ -59,7 +59,7 @@ def test_unsupported_version_verifies_cryptographically_but_fails_semantically(t
     with pytest.raises(UnsupportedVersionError):
         lineage.claim(led, "r1")
 
-    for bad in (0, 3, -1, True, False, "2", None, 2.0, {}, []):
+    for bad in (0, 4, -1, True, False, "2", None, 2.0, {}, []):
         with pytest.raises(UnsupportedVersionError):
             check_version(bad)
-    assert SUPPORTED_VERSIONS == (1, 2)
+    assert SUPPORTED_VERSIONS == (1, 2, 3)   # v3 = RFC 8785 preimage (docs/SYS-021-LCID-PCID.md)
