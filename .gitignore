@@ -8,6 +8,11 @@ build/
 runs/
 *.env
 
-# Credentials never enter git or archives (Gate 0)
+# Credentials never enter git or archives (Gate 0 / SYS-025)
 .env
 .env.*
+!.env.example
+apikey.json
+apikey*.json
+*.pem
+*.key
