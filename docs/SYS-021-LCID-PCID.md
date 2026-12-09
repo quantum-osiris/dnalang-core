@@ -78,6 +78,43 @@ float `dt`; any IR↔QASM census mismatch (measurements, 2-qubit ops, delays). S
 never require calibration. Recompilation under a different compiler version is not promised to
 be deterministic, so the exact artifact is preserved and verified with `verify_pcid_artifact`.
 
+### 5.1 Schema `osiris.dnalang.pcid.v2`: placement-bound (opt-in)
+
+`lower_and_verify_pcid(..., placement_decision=D)` (CLI `pcid --placement-decision FILE`) emits v2.
+`A_P` is the v1 manifest with two differences: `schema` is `osiris.dnalang.pcid.v2`, and there is a
+`placement` block `{decision_id, experimental, schema, strategy, strategy_validated}`. Here
+`decision_id` is the `dnalang.placement` decision digest, which commits to the whole decision
+document: its inputs, candidates, hard-constraint rejections, ranking, abstention logic and baseline.
+
+The binding fails closed when any of the following holds:
+
+- **Integrity:** `D` is not an intact `osiris.dnalang.placement.v1` document, meaning the
+  `decision_id` does not match the RFC 8785 digest of the rest.
+- **Authority:** `D` claims authority.
+- **Status:** `D` abstained.
+- **Arity:** `n_logical` differs from the circuit's qubit count.
+- **Backend:** `D` names another backend.
+- **Capability:** a supplied capability digest differs from the one `D` was decided against.
+- **Layout:** an explicit `layout` differs from `D`'s selected layout. Without one, the selected
+  layout is used.
+
+The binding never relaxes a hard hardware constraint. Those are applied when `D` is made, and the
+compiled layout must be exactly `D`'s selection. A v2 PCID records an experimental decision; it is not
+a promotion of the ranker, and `authority_granted` stays False.
+
+**Compatibility.** Without `placement_decision`, emission is v1, byte-identical to before.
+`tests/fixtures/pcid_v1_golden.json` freezes three v1 manifests from before v2 existed, and the
+tests require them to keep verifying and to be re-emitted unchanged apart from `compiler.version`.
+
+**Verification.**
+
+- `verify_pcid_manifest` accepts exactly v1 (which must have no `placement`) and v2 (which must have a
+  well-formed `placement`). Any other schema, or an unknown `lcid_schema`, fails closed.
+- `verify_pcid_artifact` applies that check and requires `receipt.pcid_schema` to equal the manifest
+  schema.
+- `verify_pcid_placement(manifest, D)` audits offline that a v2 manifest is bound to exactly `D` and to
+  `D`'s layout.
+
 ## 6. Ledger version contract
 
 | v | Marker | Hash preimage | Writer |
