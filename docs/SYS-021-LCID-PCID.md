@@ -98,9 +98,48 @@ The binding fails closed when any of the following holds:
 - **Layout:** an explicit `layout` differs from `D`'s selected layout. Without one, the selected
   layout is used.
 
-The binding never relaxes a hard hardware constraint. Those are applied when `D` is made, and the
-compiled layout must be exactly `D`'s selection. A v2 PCID records an experimental decision; it is not
-a promotion of the ranker, and `authority_granted` stays False.
+**What the decision digest does not prove (S117 WP-04 audit).** `decision_id` proves that `D` is
+consistent with itself. Anyone can edit `D` and recompute it. Before WP-04 the binding trusted the
+edited document: lowering accepted a recomputed decision with an uncoupled layout, a qubit index beyond
+the device, an unknown strategy, `experimental: false` or `strategy_validated: true` (recorded into the
+PCID as given), a substituted or stale calibration, or a decision made for another circuit. The probe
+and its before/after table are in `docs/audits/WP04-PCID-V2-ADVERSARIAL-AUDIT.md`.
+
+Lowering now also fails closed on the following:
+
+- **Claims:** an honest selector never emits them. These are an unknown strategy, `experimental` not
+  true, `strategy_validated` or `validated_for_production` not false, a missing capability digest, a
+  selection that is not the decision's own top-ranked layout, and malformed nested types
+  (`[PLACEMENT_MALFORMED]`, not `AttributeError`).
+- **Circuit:** the decision's interaction graph must equal the circuit's. Its `required_gates`, when it
+  names any, must equal the gates the circuit uses.
+- **Hardware:** applies when the caller passes the capability *document* (`capability=`). Its digest must
+  equal any supplied `backend_capability_sha256`. The layout must be coupled and in range, and every gate
+  native (`check_hardware_constraints`).
+
+A decision's ranking, eligibility and calibration freshness can only be established by recomputing it
+from trusted inputs. That is a verification level, below, not a lowering check.
+
+### 5.2 Verification levels (`dnalang.pcid_assess.assess_pcid`)
+
+| level | adds | needs (from the verifier, never from the evidence) |
+|---|---|---|
+| `STRUCTURALLY_VALID` | known schema; well-typed layout, backend and artifacts | the manifest |
+| `DIGEST_VERIFIED` | PCID = digest of the manifest; artifact bytes = `qasm3_sha256`; `anchored` only if equal to `trusted_pcid` | the PCID, the emitted text |
+| `PLACEMENT_BOUND` (v2) | intact decision with honest claims, made for this circuit, equal to the manifest's block and layout | the decision; the circuit, or the artifact in canonical emitter form |
+| `DECISION_REPLAYED` (v2) | decision recomputed from trusted capability/evidence under the policy parameters (`PARAMS_NOT_POLICY` otherwise) | trusted capability, fresh/frozen/echo documents |
+| `HARDWARE_CONSTRAINTS_VERIFIED` | layout coupled and in range, gates native, capability digest named and equal, calibration fresh at `as_of` | trusted capability, trusted `as_of` |
+| `EXECUTION_AUTHORIZED` | **never granted by this function** | an execution grant evaluated by governance; an experimental decision cannot satisfy it |
+
+The levels are cumulative. `highest` is the last level passed with every earlier one passed or
+`NOT_APPLICABLE` (the placement levels for v1). Without `trusted_pcid`, `DIGEST_VERIFIED` is
+*consistency only*: replacing a manifest together with its PCID passes it and passes
+`verify_pcid_artifact`, which is why the hardware and anchor checks exist. A v1 manifest lowered without
+a capability digest cannot reach `HARDWARE_CONSTRAINTS_VERIFIED` (`CAPABILITY_DIGEST_OMITTED`).
+
+No hash preimage changed. Genuine v2 decisions bind exactly as before, the v1 goldens re-emit
+unchanged, and v1/v2 manifests already issued verify as before. The new checks reject only documents
+`select_placement` cannot produce, or ones that do not match the circuit and trusted hardware facts.
 
 **Compatibility.** Without `placement_decision`, emission is v1, byte-identical to before.
 `tests/fixtures/pcid_v1_golden.json` freezes three v1 manifests from before v2 existed, and the
