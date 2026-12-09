@@ -21,6 +21,7 @@ from .timing import (
     TimingResolutionReport,
     canonical_duration_str,
     coerce_exact_seconds,
+    exact_qiskit_delay,
     format_exact_ns_qasm,
     resolve_delay_ticks,
 )
@@ -301,7 +302,9 @@ class Circuit:
                 if idx in tick_by_op:
                     qc.delay(tick_by_op[idx], o.qubits[0], unit="dt")
                 else:
-                    qc.delay(o.duration_s, o.qubits[0], unit="s")
+                    assert o.duration_exact_s is not None
+                    value, unit = exact_qiskit_delay(o.duration_exact_s)
+                    qc.delay(value, o.qubits[0], unit=unit)
             elif o.name == "barrier":
                 qc.barrier(*o.qubits)
             elif o.name == "measure":

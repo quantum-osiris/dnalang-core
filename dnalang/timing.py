@@ -9,8 +9,22 @@ Sprint 1 timing contract (`S1-02` / `S1-04`):
   an explicit timing policy:
     * `"exact"` (default): fails with `TimingError` if any delay is not an exact integer
       multiple of `dt`.
-    * `"quantize"`: rounds to the nearest integer tick and records `requested_duration_s`,
-      `effective_duration_s`, `ticks`, and `adjustment_s` for every delay operation.
+    * `"quantize"`: rounds to the nearest integer tick, ties up (`QUANTIZE_ROUNDING`), and records
+      `requested_duration_s`, `effective_duration_s`, `ticks`, and the signed `adjustment_s`
+      (`effective - requested`) for every delay operation. The policy name is bound into PCID
+      evidence, so a different rounding rule must get a new policy name.
+
+Emission without `dt` (S117 WP-01) never approximates:
+- OpenQASM 3 physical-unit literals are decimal, and the units `ns`/`us`/`ms`/`s` differ by powers
+  of ten, so a duration has an exact literal in one of them iff its reduced denominator in seconds
+  has no prime factor other than 2 and 5. Changing the unit cannot help `1us / 3`.
+  `format_exact_ns_qasm` raises `TimingError` for such a duration instead of printing a float.
+  The exact alternatives are `dt` ticks (pass a `dt` that divides the duration) or explicit
+  quantization; a duration expression such as `1000ns / 3` is valid OpenQASM 3 but its value is
+  implementation-defined downstream, so it is not emitted.
+- Qiskit `Delay` takes an int or a float per unit. `exact_qiskit_delay` uses the coarsest of
+  `s`/`ms`/`us`/`ns`/`ps` in which the duration is an integer and raises otherwise; it never
+  passes a float.
 """
 from __future__ import annotations
 
@@ -132,14 +146,53 @@ def canonical_duration_str(duration_s: Fraction) -> str:
     return f"{sign}{num}/{den}"
 
 
+QUANTIZE_ROUNDING = "nearest_tick_ties_up"
+QISKIT_EXACT_UNITS: Tuple[Tuple[str, Fraction], ...] = (
+    ("s", Fraction(1)),
+    ("ms", Fraction(1, 1_000)),
+    ("us", Fraction(1, 1_000_000)),
+    ("ns", Fraction(1, 1_000_000_000)),
+    ("ps", Fraction(1, 1_000_000_000_000)),
+)
+
+
 def format_exact_ns_qasm(duration_s: Fraction) -> str:
-    """Format an exact duration in `ns` for physical-unit OpenQASM 3 emission."""
+    """Format an exact duration as an OpenQASM 3 `ns` literal; raise `TimingError` if none is exact.
+
+    A decimal literal exists iff the reduced denominator of the duration in seconds has no prime
+    factor other than 2 and 5 (see the module docstring); then the literal is exact. Otherwise the
+    value has no exact physical-unit literal in any unit and this function refuses, rather than
+    emitting a rounded float as earlier versions did (`1us / 3` became `333.3333333333333ns`).
+    """
+    if not isinstance(duration_s, Fraction):
+        raise TimingError(f"format_exact_ns_qasm needs an exact Fraction, got {type(duration_s).__name__}")
+    if duration_s < 0:
+        raise TimingError(f"Delay duration must be non-negative (got {canonical_duration_str(duration_s)} s)")
     ns_frac = duration_s * 1_000_000_000
     text = canonical_duration_str(ns_frac)
     if "/" in text:
-        # OpenQASM 3 duration literal requires decimal float/int with unit
-        return f"{float(ns_frac)!r}ns"
+        raise TimingError(
+            f"Delay duration {canonical_duration_str(duration_s)} s has no exact OpenQASM 3 physical-unit "
+            f"literal (it is {text} ns, a non-terminating decimal in every unit); pass a dt that divides it "
+            f"to emit integer ticks, or timing_policy='quantize' with dt to round explicitly"
+        )
     return f"{text}ns"
+
+
+def exact_qiskit_delay(duration_s: Fraction) -> Tuple[int, str]:
+    """(integer value, unit) for a Qiskit `Delay` that equals `duration_s` exactly; raises otherwise."""
+    if not isinstance(duration_s, Fraction):
+        raise TimingError(f"exact_qiskit_delay needs an exact Fraction, got {type(duration_s).__name__}")
+    if duration_s < 0:
+        raise TimingError(f"Delay duration must be non-negative (got {canonical_duration_str(duration_s)} s)")
+    for unit, factor in QISKIT_EXACT_UNITS:
+        value = duration_s / factor
+        if value.denominator == 1:
+            return int(value), unit
+    raise TimingError(
+        f"Delay duration {canonical_duration_str(duration_s)} s is not an integer number of picoseconds, so "
+        f"Qiskit cannot hold it exactly; pass a dt that divides it, or timing_policy='quantize' with dt"
+    )
 
 
 @dataclass(frozen=True)
@@ -226,7 +279,7 @@ def resolve_delay_ticks(
             )
         ticks = int(ratio.numerator)
     else:
-        # Deterministic nearest-tick rounding (half-up for non-negative ratios)
+        # QUANTIZE_ROUNDING: nearest tick, ties up (the ratio is non-negative here)
         ticks = int((2 * ratio.numerator + ratio.denominator) // (2 * ratio.denominator))
 
     effective_s = Fraction(ticks, 1) * dt_exact
