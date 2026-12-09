@@ -32,6 +32,35 @@
 
 ---
 
+### 2.1 Rounding rule and evidence (S117 WP-01)
+
+- `quantize` means **nearest tick, ties up** (`timing.QUANTIZE_ROUNDING = "nearest_tick_ties_up"`; the ratio is
+  non-negative, so ties go to the larger tick count). Every record carries the requested duration, the tick count,
+  the resolved duration `ticks * dt` and the signed error `adjustment_s = resolved - requested`, with
+  `|adjustment_s| <= dt / 2`.
+- PCID evidence binds `timing.dt_s`, `timing.policy` and, per delay, `requested_s`, `ticks` and `adjustment_s`
+  (`lcid.lower_and_verify_pcid`). The policy name stands for the rounding rule. A different rule must get a new
+  policy name. Changing the rule under the same name would also change the bound tick counts, so the PCID would
+  stop matching.
+
+### 2.2 Emission without `dt` never approximates (S117 WP-01)
+
+- **OpenQASM 3.** Physical-unit duration literals are decimal, and `ns`, `us`, `ms` and `s` differ by powers of
+  ten. A duration therefore has an exact literal in some unit iff its reduced denominator in seconds has no prime
+  factor other than 2 and 5, and changing the unit cannot help. `format_exact_ns_qasm` emits the exact decimal in
+  `ns`, or raises `TimingError` (for example for `1us / 3`). Earlier versions printed `333.3333333333333ns`.
+- **Exact alternatives** for such a duration:
+  - `dt` ticks, when the given `dt` divides it. For example `dt = 1us / 3` gives `delay[1dt]`, and the IBM-style
+    `dt = 2/9 ns` gives `1us` as `delay[4500dt]`.
+  - Explicit `quantize`.
+  A duration expression such as `delay[1000ns / 3]` is valid OpenQASM 3, but downstream consumers evaluate it in
+  floating point, so the compiler does not emit it.
+- **Qiskit.** A `Delay` holds an int or a float per unit. `exact_qiskit_delay` picks the coarsest of
+  `s`/`ms`/`us`/`ns`/`ps` in which the duration is an integer and raises otherwise. `to_qiskit` never passes a
+  float duration.
+- The supported OpenQASM 3 subset and its exact round-trip oracle are described in
+  [`QASM3_SUPPORTED_SUBSET.md`](QASM3_SUPPORTED_SUBSET.md).
+
 ## 3. Qubit Binding, Aliasing & Measurement Mapping (`S1-02` / `S1-03`)
 
 - **Port Declarations**: Every `gene` port list must contain unique port identifiers; every statement operand must reference a declared port.
