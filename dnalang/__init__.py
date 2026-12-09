@@ -48,6 +48,8 @@ from .lcid import (                  # noqa: F401
     lower_and_verify_pcid,
     project_logical_organism,
     verify_pcid_artifact,
+    verify_pcid_manifest,
+    verify_pcid_placement,
 )
 from .quarantine import (            # noqa: F401
     CrossNodeASTFirewall,

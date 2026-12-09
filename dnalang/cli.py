@@ -62,6 +62,7 @@ def main(argv=None):
     pc.add_argument("--calibration-sha256"); pc.add_argument("--calibration-captured-at")
     pc.add_argument("--expect-lcid"); pc.add_argument("--expect-pcid"); pc.add_argument("--qasm-out")
     pc.add_argument("--ledger"); pc.add_argument("--no-dd-parity", action="store_true")
+    pc.add_argument("--placement-decision", help="bind an experimental placement decision JSON (emits pcid.v2)")
     qr = sub.add_parser("quarantine"); qr.add_argument("target"); qr.add_argument("--quarantine-root"); qr.add_argument("--ledger"); qr.add_argument("--no-dd-parity", action="store_true")
     a = ap.parse_args(argv)
 
@@ -112,7 +113,9 @@ def main(argv=None):
                 dt=a.dt, timing_policy=a.timing_policy, require_dt=a.require_dt,
                 native_gates=a.native_gates.split(",") if a.native_gates else None,
                 calibration=cal, expected_lcid=a.expect_lcid, expected_pcid=a.expect_pcid,
-                enforce_dd_parity=dd)
+                enforce_dd_parity=dd,
+                placement_decision=(json.loads(Path(a.placement_decision).read_text(encoding="utf-8"))
+                                    if a.placement_decision else None))
             if a.qasm_out:
                 Path(a.qasm_out).write_text(qasm, encoding="utf-8")
             if led is not None:

@@ -24,6 +24,14 @@ error cancellation, and the ideal echo-Pauli product is computed independently b
 even count with mixed axes (e.g. X then Y) is *not* the identity even ideally.
 
 A PCID is compilation evidence only: `authority_granted` is always False.
+
+PCID schema versions. `osiris.dnalang.pcid.v1` is emitted whenever no placement decision is bound, and
+its bytes are unchanged. `osiris.dnalang.pcid.v2` is emitted only when a caller binds an experimental
+placement decision (`dnalang.placement`). Its manifest then carries a `placement` block whose `decision_id`
+commits to the whole decision document. The decision must be intact, SELECTED, for the same backend and
+logical width, and its selected layout must be the compiled layout. Hard hardware constraints were already
+applied by the placement module, and the binding never relaxes them. Verifiers accept exactly v1 and v2;
+any other schema fails closed.
 """
 from __future__ import annotations
 
@@ -45,7 +53,9 @@ from .sema import SemaError, TypedValue, check, eval_typed_expr
 from .timing import canonical_duration_str, coerce_exact_seconds
 
 LCID_SCHEMA = "osiris.dnalang.lcid.v1"
-PCID_SCHEMA = "osiris.dnalang.pcid.v1"
+PCID_SCHEMA = "osiris.dnalang.pcid.v1"          # emitted when no placement decision is bound (unchanged)
+PCID_SCHEMA_V2 = "osiris.dnalang.pcid.v2"       # emitted only when a placement decision is bound
+SUPPORTED_PCID_SCHEMAS = (PCID_SCHEMA, PCID_SCHEMA_V2)
 JCS_SAFE_INT_MAX = 2**53 - 1
 SUPPORTED_GATES = frozenset(ONE_Q | TWO_Q)
 
@@ -337,6 +347,82 @@ def _validate_calibration(cal: Optional[CalibrationSnapshot], hardware: bool) ->
     return {"captured_at": cal.captured_at, "sha256": sha}
 
 
+def _bind_placement(decision: Mapping[str, Any], layout: Optional[Sequence[int]], n_qubits: int,
+                    backend_name: str, capability_sha256: Optional[str]) -> Tuple[List[int], Dict[str, Any]]:
+    """Check an experimental placement decision against this compilation; return (layout, placement block)."""
+    from .placement import SCHEMA as PLACEMENT_SCHEMA, digest
+
+    if not isinstance(decision, Mapping) or decision.get("schema") != PLACEMENT_SCHEMA:
+        raise PCIDVerificationError(f"[PLACEMENT_SCHEMA] expected a {PLACEMENT_SCHEMA} decision document")
+    did = decision.get("decision_id")
+    body = {k: v for k, v in decision.items() if k != "decision_id"}
+    if not isinstance(did, str) or not _HEX64.match(did) or digest(body) != did:
+        raise PCIDVerificationError("[PLACEMENT_INTEGRITY] decision_id does not match the decision document")
+    if decision.get("authority_granted") is not False:
+        raise PCIDVerificationError("[PLACEMENT_AUTHORITY] a placement decision never grants authority")
+    dec = decision.get("decision") or {}
+    selected = dec.get("selected")
+    if dec.get("status") != "SELECTED" or not isinstance(selected, list):
+        raise PCIDVerificationError(f"[PLACEMENT_NOT_SELECTED] decision status {dec.get('status')!r}: "
+                                    f"{dec.get('reason')!r}; an abstention cannot be bound")
+    if decision.get("n_logical") != n_qubits:
+        raise PCIDVerificationError(f"[PLACEMENT_ARITY] decision is for {decision.get('n_logical')} logical "
+                                    f"qubits, circuit has {n_qubits}")
+    if decision.get("backend") != backend_name:
+        raise PCIDVerificationError(f"[PLACEMENT_BACKEND_MISMATCH] decision backend {decision.get('backend')!r} "
+                                    f"!= {backend_name!r}")
+    dec_cap = (decision.get("inputs") or {}).get("capability_sha256")
+    if capability_sha256 is not None and dec_cap != capability_sha256:
+        raise PCIDVerificationError("[PLACEMENT_CAPABILITY_MISMATCH] decision was made against a different "
+                                    "capability document")
+    chosen = [_int(q, "placement qubit") for q in selected]
+    if layout is not None and [_int(q, "layout qubit") for q in layout] != chosen:
+        raise PCIDVerificationError(f"[PLACEMENT_LAYOUT_MISMATCH] layout {list(layout)} != selected {chosen}")
+    block = {"decision_id": did, "experimental": bool(decision.get("experimental")), "schema": PLACEMENT_SCHEMA,
+             "strategy": str(decision.get("strategy")),
+             "strategy_validated": bool(decision.get("strategy_validated"))}
+    return chosen, block
+
+
+def verify_pcid_manifest(manifest: Mapping[str, Any]) -> Tuple[bool, str]:
+    """Structural check of a PCID manifest by schema version; unknown versions fail closed."""
+    schema = manifest.get("schema") if isinstance(manifest, Mapping) else None
+    if schema not in SUPPORTED_PCID_SCHEMAS:
+        return False, f"PCID_SCHEMA_UNSUPPORTED:{schema!r}"
+    if manifest.get("lcid_schema") != LCID_SCHEMA:
+        return False, "PCID_LCID_SCHEMA_UNSUPPORTED"
+    if schema == PCID_SCHEMA:
+        return (False, "PCID_V1_HAS_PLACEMENT") if "placement" in manifest else (True, "PCID_V1_OK")
+    from .placement import SCHEMA as PLACEMENT_SCHEMA
+
+    pl = manifest.get("placement")
+    if (not isinstance(pl, Mapping) or set(pl) != {"decision_id", "experimental", "schema", "strategy",
+                                                   "strategy_validated"}
+            or not isinstance(pl.get("decision_id"), str) or not _HEX64.match(pl["decision_id"])
+            or pl.get("schema") != PLACEMENT_SCHEMA or not isinstance(pl.get("experimental"), bool)
+            or not isinstance(pl.get("strategy_validated"), bool) or not isinstance(pl.get("strategy"), str)):
+        return False, "PCID_V2_PLACEMENT_INVALID"
+    return True, "PCID_V2_OK"
+
+
+def verify_pcid_placement(manifest: Mapping[str, Any], decision: Mapping[str, Any]) -> Tuple[bool, str]:
+    """Offline audit: a v2 manifest is bound to exactly this intact placement decision and its layout."""
+    ok, why = verify_pcid_manifest(manifest)
+    if not ok:
+        return False, why
+    if manifest["schema"] != PCID_SCHEMA_V2:
+        return False, "PCID_NOT_PLACEMENT_BOUND"
+    try:
+        chosen, block = _bind_placement(decision, manifest.get("layout"), len(manifest.get("layout") or []),
+                                        (manifest.get("backend") or {}).get("name", ""),
+                                        (manifest.get("backend") or {}).get("capability_sha256"))
+    except (PCIDVerificationError, LCIDCanonicalizationError) as exc:
+        return False, str(exc)
+    if chosen != manifest.get("layout") or block != manifest["placement"]:
+        return False, "PCID_PLACEMENT_BLOCK_MISMATCH"
+    return True, "PCID_PLACEMENT_BOUND"
+
+
 def lower_and_verify_pcid(
     org: A.Organism,
     *,
@@ -353,8 +439,13 @@ def lower_and_verify_pcid(
     expected_lcid: Optional[str] = None,
     expected_pcid: Optional[str] = None,
     enforce_dd_parity: bool = True,
+    placement_decision: Optional[Mapping[str, Any]] = None,
 ) -> Tuple[str, PCIDLoweringReceipt]:
     """Lower to OpenQASM 3 and bind the artifact into a PCID manifest.
+
+    With `placement_decision` (an intact, SELECTED `dnalang.placement` decision) the manifest is
+    `pcid.v2` and records the decision id; the layout is the decision's selected layout, and an
+    explicit `layout` must equal it. Without it the manifest is `pcid.v1`, byte-for-byte as before.
 
     Fails closed on: LCID mismatch, DD violation (when enforced), missing calibration for a
     hardware target, gates outside `native_gates`, and any census mismatch between the IR
@@ -376,6 +467,10 @@ def lower_and_verify_pcid(
         raise PCIDVerificationError("[CAPABILITY_DIGEST] must be 64 hex chars")
 
     circ: Circuit = lower(org, gene_barriers=gene_barriers)
+    placement_block: Optional[Dict[str, Any]] = None
+    if placement_decision is not None:
+        layout, placement_block = _bind_placement(placement_decision, layout, circ.n_qubits,
+                                                  backend_name.strip(), cap)
     phys_layout = _validate_layout(layout, circ.n_qubits)
 
     used = sorted({o.name for o in circ.ops if o.name not in ("measure", "delay", "barrier")})
@@ -424,6 +519,9 @@ def lower_and_verify_pcid(
         "schema": PCID_SCHEMA,
         "timing": {"dt_s": dt_str, "policy": timing_policy, "quantized_delays": quantized},
     }
+    if placement_block is not None:
+        manifest["placement"] = placement_block
+        manifest["schema"] = PCID_SCHEMA_V2
     pcid = sha256_hex(rfc8785.dumps(manifest))
     verified, reason = True, "PCID_COMPUTED"
     if expected_pcid is not None:
@@ -432,14 +530,19 @@ def lower_and_verify_pcid(
     return qasm, PCIDLoweringReceipt(
         verified=verified, authority_granted=False, reason=reason, lcid=lr.lcid, pcid=pcid,
         expected_pcid=_norm_digest(expected_pcid) if expected_pcid is not None else None,
-        pcid_schema=PCID_SCHEMA, provenance_tier=tier, backend_name=backend_name.strip(),
+        pcid_schema=manifest["schema"], provenance_tier=tier, backend_name=backend_name.strip(),
         qasm3_sha256=qasm_sha, circuit_ir_sha256=manifest["artifacts"]["circuit_ir_sha256"],
         submission_payload_sha256=manifest["artifacts"]["submission_payload_sha256"], manifest=manifest,
     )
 
 
 def verify_pcid_artifact(receipt: PCIDLoweringReceipt, qasm_text: str) -> bool:
-    """Offline check: the stored artifact matches the receipt and the receipt matches its PCID."""
+    """Offline check: the stored artifact matches the receipt and the receipt matches its PCID.
+
+    Fails closed on an unsupported or malformed manifest schema (see `verify_pcid_manifest`)."""
+    ok, _ = verify_pcid_manifest(receipt.manifest)
+    if not ok or receipt.pcid_schema != receipt.manifest.get("schema"):
+        return False
     if sha256_hex(qasm_text.encode("utf-8")) != receipt.qasm3_sha256:
         return False
     if receipt.manifest.get("artifacts", {}).get("qasm3_sha256") != receipt.qasm3_sha256:

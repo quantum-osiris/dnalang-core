@@ -1,0 +1,420 @@
+{
+  "cases": {
+    "bell_sim_default": {
+      "example": "bell.dna",
+      "kwargs": {},
+      "manifest": {
+        "artifacts": {
+          "circuit_ir_sha256": "4413d4795f43bc39ac9095413752e3e6fe91a19ad660342ab985b2fc88ebe474",
+          "qasm3_sha256": "0f0635392258fd22ba817b8b9be6b919b7a4a978ae8d4a46470cc959696fff48",
+          "submission_payload_sha256": null
+        },
+        "backend": {
+          "capability_sha256": null,
+          "name": "aer_simulator",
+          "native_gates": null
+        },
+        "calibration": null,
+        "compiler": {
+          "name": "dnalang",
+          "passes": [
+            "lower",
+            "gene_barriers"
+          ],
+          "version": "0.4.0"
+        },
+        "layout": [
+          0,
+          1
+        ],
+        "lcid": "2ae54f72663e94dcdcd955b84f5f03881b7575ef1584cc77c7b7c7103e9b86b8",
+        "lcid_schema": "osiris.dnalang.lcid.v1",
+        "measure_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "provenance_tier": "SIMULATED",
+        "schema": "osiris.dnalang.pcid.v1",
+        "timing": {
+          "dt_s": null,
+          "policy": "exact",
+          "quantized_delays": []
+        }
+      },
+      "pcid": "18942551cd7f36bae5a9484487503b0b6067266fad5a14fd2e5057555718ed1a",
+      "qasm3_sha256": "0f0635392258fd22ba817b8b9be6b919b7a4a978ae8d4a46470cc959696fff48"
+    },
+    "dd_xy4_ibm_fez_quantized": {
+      "example": "dd_staggered_xy4.dna",
+      "kwargs": {
+        "backend_name": "ibm_fez",
+        "calibration": {
+          "captured_at": "2026-12-01T17:25:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "dt": "0.000000000222",
+        "timing_policy": "quantize"
+      },
+      "manifest": {
+        "artifacts": {
+          "circuit_ir_sha256": "b4ed50518ca87a69ff9376d2ec96c1cc814edcf80db4a3c0bbe3a0fbce865a01",
+          "qasm3_sha256": "7c3e07359a3e425e0eeaf1ccd4b06807b7e39e95db2726bb898b9cee5d4694ec",
+          "submission_payload_sha256": null
+        },
+        "backend": {
+          "capability_sha256": null,
+          "name": "ibm_fez",
+          "native_gates": null
+        },
+        "calibration": {
+          "captured_at": "2026-12-01T17:25:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "compiler": {
+          "name": "dnalang",
+          "passes": [
+            "lower",
+            "gene_barriers"
+          ],
+          "version": "0.4.0"
+        },
+        "layout": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "lcid": "d9a33b83e27af426494a278abfe34fd94721624c40e5e7d7aba313d0ae196a36",
+        "lcid_schema": "osiris.dnalang.lcid.v1",
+        "measure_map": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "provenance_tier": "HARDWARE_TARGET",
+        "schema": "osiris.dnalang.pcid.v1",
+        "timing": {
+          "dt_s": "0.000000000222",
+          "policy": "quantize",
+          "quantized_delays": [
+            {
+              "adjustment_s": "0.00000000011",
+              "op_index": 1,
+              "requested_s": "0.000001",
+              "ticks": 4505
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 3,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 5,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 7,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 9,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 11,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 13,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 15,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "0.00000000011",
+              "op_index": 17,
+              "requested_s": "0.000001",
+              "ticks": 4505
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 22,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 24,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 26,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 28,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 30,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 32,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 34,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 36,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "0.00000000011",
+              "op_index": 42,
+              "requested_s": "0.000001",
+              "ticks": 4505
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 44,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 46,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 48,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 50,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 52,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 54,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 56,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "0.00000000011",
+              "op_index": 58,
+              "requested_s": "0.000001",
+              "ticks": 4505
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 63,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 65,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 67,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 69,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 71,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 73,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 75,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            },
+            {
+              "adjustment_s": "-0.000000000002",
+              "op_index": 77,
+              "requested_s": "0.000002",
+              "ticks": 9009
+            }
+          ]
+        }
+      },
+      "pcid": "bffc86cddad0afd0842a61f79e2730520f3d330ee5aa1171bdc9c2cbed91058a",
+      "qasm3_sha256": "7c3e07359a3e425e0eeaf1ccd4b06807b7e39e95db2726bb898b9cee5d4694ec"
+    },
+    "ghz_ibm_fez_layout_native_dt": {
+      "example": "ghz.dna",
+      "kwargs": {
+        "backend_name": "ibm_fez",
+        "calibration": {
+          "captured_at": "2026-12-01T17:25:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "dt": "0.000000000222",
+        "layout": [
+          12,
+          7,
+          3,
+          9
+        ],
+        "native_gates": [
+          "h",
+          "cx",
+          "rz",
+          "sx",
+          "x"
+        ]
+      },
+      "manifest": {
+        "artifacts": {
+          "circuit_ir_sha256": "b695476a3a40595f2f2dc1e679372e5c5ea2f49b8c1b58ee800d1c06bc3ad9d8",
+          "qasm3_sha256": "7b57098be457c5ed66d48aab6708d4cd121c1b3b8619281a563d7d8689fa83f2",
+          "submission_payload_sha256": null
+        },
+        "backend": {
+          "capability_sha256": null,
+          "name": "ibm_fez",
+          "native_gates": [
+            "cx",
+            "h",
+            "rz",
+            "sx",
+            "x"
+          ]
+        },
+        "calibration": {
+          "captured_at": "2026-12-01T17:25:00Z",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "compiler": {
+          "name": "dnalang",
+          "passes": [
+            "lower",
+            "gene_barriers"
+          ],
+          "version": "0.4.0"
+        },
+        "layout": [
+          12,
+          7,
+          3,
+          9
+        ],
+        "lcid": "97839b1dbb9166974d1092b4358c676d54c54c81b40fba2fcac4f4c0e2f66c78",
+        "lcid_schema": "osiris.dnalang.lcid.v1",
+        "measure_map": [
+          [
+            12,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "provenance_tier": "HARDWARE_TARGET",
+        "schema": "osiris.dnalang.pcid.v1",
+        "timing": {
+          "dt_s": "0.000000000222",
+          "policy": "exact",
+          "quantized_delays": []
+        }
+      },
+      "pcid": "6909c074d2cebcfc943d65773fa150de1eea0c06d1e1d415c861f11856969c42",
+      "qasm3_sha256": "7b57098be457c5ed66d48aab6708d4cd121c1b3b8619281a563d7d8689fa83f2"
+    }
+  },
+  "note": "Frozen from dnalang-core 2e5ad24 (before pcid.v2). v1 manifests must keep verifying, and v1 emission must stay identical apart from compiler.version."
+}
