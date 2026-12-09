@@ -30,13 +30,14 @@ from collections import Counter
 from dataclasses import dataclass, field
 from decimal import Decimal
 from fractions import Fraction
-from typing import Callable, Dict, List, Optional, Tuple
-
-import numpy as np
+from typing import TYPE_CHECKING, Callable, Dict, List, Optional, Tuple
 
 from .lower import lower
 from .parser import parse
 from .qc_ir import Circuit, Op
+
+if TYPE_CHECKING:                 # numpy is needed only for the reference unitary (extra: qiskit)
+    import numpy as np
 
 # The language as documented (README, docs/LANGUAGE.md), written out independently
 # of lexer.GATE_ALIASES and sema.GATE_ARITY.
@@ -57,6 +58,8 @@ Expr = Tuple[str, Callable[[Dict[str, float]], float]]   # source text, value in
 def _gate_matrix(name: str, params: Tuple[float, ...]) -> np.ndarray:
     """Standard OpenQASM 3 stdgates matrices; for two-qubit gates the first qubit
     listed is the most significant (control first)."""
+    import numpy as np
+
     r2 = 1 / math.sqrt(2)
     if name in ROTATIONS:
         c, s = math.cos(params[0] / 2), math.sin(params[0] / 2)
@@ -83,6 +86,8 @@ def _gate_matrix(name: str, params: Tuple[float, ...]) -> np.ndarray:
 def reference_unitary(circ: Circuit) -> np.ndarray:
     """Unitary of a measurement-free circuit, in Qiskit's little-endian order
     (qubit 0 is the least significant bit of the basis-state index)."""
+    import numpy as np
+
     n = circ.n_qubits
     u = np.eye(2 ** n, dtype=complex).reshape([2] * n + [2 ** n])
     for o in circ.ops:
