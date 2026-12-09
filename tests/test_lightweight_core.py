@@ -104,3 +104,15 @@ def test_base_dependencies_are_the_light_core():
     text = (REPO / "pyproject.toml").read_text(encoding="utf-8")
     line = next(ln for ln in text.splitlines() if ln.startswith("dependencies = "))
     assert json.loads(line.split("=", 1)[1]) == ["rfc8785>=0.1.4"]
+
+
+def test_exact_roundtrip_needs_only_the_qasm3_extra():
+    """`qasm3_roundtrip`, including its seeded random programs, runs with openqasm3 and no heavy package."""
+    pytest.importorskip("openqasm3")
+    r = _run("""
+        from dnalang.qasm3_roundtrip import run
+        rep = run(40, seed=20261209)
+        heavy = sorted(m for m in sys.modules if m.split(".")[0] in BLOCKED)
+        assert rep["failures"] == 0 and rep["programs"] == 40 and heavy == [], (rep, heavy)
+    """)
+    assert r.returncode == 0, r.stderr[-1500:]

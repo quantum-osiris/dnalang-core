@@ -33,3 +33,10 @@ jobs:
       - run: dnalang check examples/bell.dna
       - run: dnalang pcid examples/bell.dna
       - run: pytest -q tests/test_lightweight_core.py
+      - name: the qasm3 extra adds only pure-Python packages
+        run: pip install ".[qasm3]"
+      - run: >-
+          python -c "import importlib.util as u, sys;
+          heavy = [m for m in ('numpy', 'scipy', 'qiskit', 'qiskit_aer', 'sympy', 'networkx') if u.find_spec(m)];
+          sys.exit('installed: %s' % heavy if heavy else 0)"
+      - run: pytest -q tests/test_lightweight_core.py

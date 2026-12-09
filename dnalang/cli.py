@@ -40,7 +40,7 @@ def _invariance(org, max_qubits: int) -> int:
 
 # Optional dependency (top-level import name) -> the extra that installs it. The core needs none of them.
 OPTIONAL_EXTRAS = {"numpy": "qiskit", "qiskit": "qiskit", "qiskit_aer": "sim", "qiskit_ibm_runtime": "ibm",
-                   "networkx": "ibm", "scipy": "qkernel", "sympy": "sym"}
+                   "networkx": "ibm", "scipy": "qkernel", "sympy": "sym", "openqasm3": "qasm3", "antlr4": "qasm3"}
 COMMAND_EXTRAS = {"run": "sim"}
 
 
