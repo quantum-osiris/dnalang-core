@@ -38,7 +38,26 @@ def _invariance(org, max_qubits: int) -> int:
     return 2 if r.undetermined() else 0
 
 
+# Optional dependency (top-level import name) -> the extra that installs it. The core needs none of them.
+OPTIONAL_EXTRAS = {"numpy": "qiskit", "qiskit": "qiskit", "qiskit_aer": "sim", "qiskit_ibm_runtime": "ibm",
+                   "networkx": "ibm", "scipy": "qkernel", "sympy": "sym"}
+COMMAND_EXTRAS = {"run": "sim"}
+
+
 def main(argv=None):
+    try:
+        return _main(argv)
+    except ModuleNotFoundError as e:
+        root = (e.name or "").split(".")[0]
+        if root not in OPTIONAL_EXTRAS:
+            raise
+        cmd = (sys.argv[1:] if argv is None else list(argv))[:1]
+        extra = COMMAND_EXTRAS.get(cmd[0] if cmd else "", OPTIONAL_EXTRAS[root])
+        sys.exit(f"error: this command needs the optional dependency {root!r}, which is not installed; "
+                 f"install it with: pip install 'dnalang[{extra}]'")
+
+
+def _main(argv=None):
     ap = argparse.ArgumentParser(prog="dnalang")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("parse", "check", "lower", "qasm", "run", "rules", "regulation", "ir"):

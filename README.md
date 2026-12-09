@@ -33,11 +33,16 @@ The biological words are aliases (`helix`=H, `bond`=CX, `twist`=RZ, `fold`=RY, `
 ## Install
 
 ```
+pip install .                    # compiler core only: parse, check, OpenQASM 3, LCID/PCID (needs only rfc8785)
 pip install -e ".[dev]"          # compiler + Aer simulator + tests
+pip install -e ".[sim]"          # + Qiskit and Aer, for `dnalang run`
 pip install -e ".[ibm]"          # + IBM Quantum backend
 pip install -e ".[sym]"          # + SymPy, for `dnalang check --invariance`
 pytest
 ```
+
+The core needs no numpy, scipy or Qiskit. `docs/LIGHTWEIGHT_CORE.md` lists what is in it and what has been
+verified.
 
 ## What it has been used for
 
