@@ -347,41 +347,118 @@ def _validate_calibration(cal: Optional[CalibrationSnapshot], hardware: bool) ->
     return {"captured_at": cal.captured_at, "sha256": sha}
 
 
-def _bind_placement(decision: Mapping[str, Any], layout: Optional[Sequence[int]], n_qubits: int,
-                    backend_name: str, capability_sha256: Optional[str]) -> Tuple[List[int], Dict[str, Any]]:
-    """Check an experimental placement decision against this compilation; return (layout, placement block)."""
-    from .placement import SCHEMA as PLACEMENT_SCHEMA, digest
+def circuit_interaction(circ: Circuit) -> List[List[int]]:
+    """The logical two-qubit interaction graph of `circ`, as `placement` normalises it: sorted unique [a, b], a < b."""
+    return [list(e) for e in sorted({(min(o.qubits), max(o.qubits)) for o in circ.ops if o.name in TWO_Q})]
+
+
+def circuit_gates(circ: Circuit) -> List[str]:
+    """Sorted gate names `circ` uses (measure, delay and barrier are not gates)."""
+    return sorted({o.name for o in circ.ops if o.name not in ("measure", "delay", "barrier")})
+
+
+def _placement_claims(decision: Any) -> Tuple[Dict[str, Any], List[int]]:
+    """Type and invariant checks on a decision document that hold for every decision `select_placement` can emit.
+
+    A recomputed `decision_id` proves only that the document is consistent with itself. These checks reject the
+    claims an honest selector never makes (unknown strategy, `experimental: false`, a validated strategy, a
+    missing capability digest, a selection that is not its own top-ranked layout) and malformed nested types,
+    so they fail as `PCIDVerificationError` instead of escaping as `AttributeError`."""
+    from .placement import SCHEMA as PLACEMENT_SCHEMA
+    from .placement import STRATEGIES, digest
 
     if not isinstance(decision, Mapping) or decision.get("schema") != PLACEMENT_SCHEMA:
         raise PCIDVerificationError(f"[PLACEMENT_SCHEMA] expected a {PLACEMENT_SCHEMA} decision document")
     did = decision.get("decision_id")
     body = {k: v for k, v in decision.items() if k != "decision_id"}
-    if not isinstance(did, str) or not _HEX64.match(did) or digest(body) != did:
+    try:
+        ok = isinstance(did, str) and bool(_HEX64.match(did)) and digest(body) == did
+    except Exception as exc:                     # noqa: BLE001 - an undigestable document is not intact
+        raise PCIDVerificationError(f"[PLACEMENT_INTEGRITY] decision document cannot be digested: {exc}") from exc
+    if not ok:
         raise PCIDVerificationError("[PLACEMENT_INTEGRITY] decision_id does not match the decision document")
     if decision.get("authority_granted") is not False:
         raise PCIDVerificationError("[PLACEMENT_AUTHORITY] a placement decision never grants authority")
-    dec = decision.get("decision") or {}
+    dec, inputs = decision.get("decision"), decision.get("inputs")
+    if not isinstance(dec, Mapping) or not isinstance(inputs, Mapping):
+        raise PCIDVerificationError("[PLACEMENT_MALFORMED] 'decision' and 'inputs' must be objects")
     selected = dec.get("selected")
     if dec.get("status") != "SELECTED" or not isinstance(selected, list):
         raise PCIDVerificationError(f"[PLACEMENT_NOT_SELECTED] decision status {dec.get('status')!r}: "
                                     f"{dec.get('reason')!r}; an abstention cannot be bound")
-    if decision.get("n_logical") != n_qubits:
-        raise PCIDVerificationError(f"[PLACEMENT_ARITY] decision is for {decision.get('n_logical')} logical "
+    if decision.get("strategy") not in STRATEGIES or dec.get("strategy") != decision.get("strategy"):
+        raise PCIDVerificationError(f"[PLACEMENT_STRATEGY_UNKNOWN] {decision.get('strategy')!r} is not one of "
+                                    f"{STRATEGIES}")
+    if (decision.get("experimental") is not True or decision.get("strategy_validated") is not False
+            or decision.get("validated_for_production") is not False):
+        raise PCIDVerificationError("[PLACEMENT_FALSE_CLAIM] every placement decision is experimental and "
+                                    "unvalidated; this document claims otherwise")
+    cap = inputs.get("capability_sha256")
+    if not isinstance(cap, str) or not _HEX64.match(cap):
+        raise PCIDVerificationError("[PLACEMENT_CAPABILITY_OMITTED] the decision does not name the capability "
+                                    "document it was made against")
+    chosen = [_int(q, "placement qubit") for q in selected]
+    ranked = dec.get("ranked")
+    if (not isinstance(ranked, list) or not ranked or not isinstance(ranked[0], Mapping)
+            or ranked[0].get("layout") != chosen):
+        raise PCIDVerificationError("[PLACEMENT_RANKING_INCONSISTENT] the selected layout is not the decision's "
+                                    "top-ranked layout")
+    for key in ("interaction", "required_gates"):
+        if not isinstance(decision.get(key), list):
+            raise PCIDVerificationError(f"[PLACEMENT_MALFORMED] '{key}' must be a list")
+    if not all(isinstance(e, list) and len(e) == 2 and all(isinstance(q, int) and not isinstance(q, bool)
+                                                           for q in e) for e in decision["interaction"]):
+        raise PCIDVerificationError("[PLACEMENT_MALFORMED] 'interaction' must be a list of [int, int] edges")
+    if not all(isinstance(g, str) for g in decision["required_gates"]):
+        raise PCIDVerificationError("[PLACEMENT_MALFORMED] 'required_gates' must be a list of strings")
+    return dict(decision), chosen
+
+
+def _bind_placement(decision: Mapping[str, Any], layout: Optional[Sequence[int]], n_qubits: int,
+                    backend_name: str, capability_sha256: Optional[str],
+                    circ: Optional[Circuit] = None) -> Tuple[List[int], Dict[str, Any]]:
+    """Check an experimental placement decision against this compilation; return (layout, placement block).
+
+    With `circ`, the decision must have been made for this circuit: same interaction graph, and its required gate
+    set (when it names one) equal to the gates the circuit uses."""
+    from .placement import SCHEMA as PLACEMENT_SCHEMA
+
+    doc, chosen = _placement_claims(decision)
+    if doc.get("n_logical") != n_qubits:
+        raise PCIDVerificationError(f"[PLACEMENT_ARITY] decision is for {doc.get('n_logical')} logical "
                                     f"qubits, circuit has {n_qubits}")
-    if decision.get("backend") != backend_name:
-        raise PCIDVerificationError(f"[PLACEMENT_BACKEND_MISMATCH] decision backend {decision.get('backend')!r} "
+    if doc.get("backend") != backend_name:
+        raise PCIDVerificationError(f"[PLACEMENT_BACKEND_MISMATCH] decision backend {doc.get('backend')!r} "
                                     f"!= {backend_name!r}")
-    dec_cap = (decision.get("inputs") or {}).get("capability_sha256")
-    if capability_sha256 is not None and dec_cap != capability_sha256:
+    if capability_sha256 is not None and doc["inputs"]["capability_sha256"] != capability_sha256:
         raise PCIDVerificationError("[PLACEMENT_CAPABILITY_MISMATCH] decision was made against a different "
                                     "capability document")
-    chosen = [_int(q, "placement qubit") for q in selected]
+    if circ is not None:
+        if doc["interaction"] != circuit_interaction(circ):
+            raise PCIDVerificationError(f"[PLACEMENT_CIRCUIT_MISMATCH] decision interaction {doc['interaction']} "
+                                        f"!= circuit interaction {circuit_interaction(circ)}")
+        if doc["required_gates"] and doc["required_gates"] != circuit_gates(circ):
+            raise PCIDVerificationError(f"[PLACEMENT_GATES_MISMATCH] decision checked gates "
+                                        f"{doc['required_gates']}, circuit uses {circuit_gates(circ)}")
     if layout is not None and [_int(q, "layout qubit") for q in layout] != chosen:
         raise PCIDVerificationError(f"[PLACEMENT_LAYOUT_MISMATCH] layout {list(layout)} != selected {chosen}")
-    block = {"decision_id": did, "experimental": bool(decision.get("experimental")), "schema": PLACEMENT_SCHEMA,
-             "strategy": str(decision.get("strategy")),
-             "strategy_validated": bool(decision.get("strategy_validated"))}
+    block = {"decision_id": doc["decision_id"], "experimental": True, "schema": PLACEMENT_SCHEMA,
+             "strategy": doc["strategy"], "strategy_validated": False}
     return chosen, block
+
+
+def check_hardware_constraints(capability: Mapping[str, Any], circ: Circuit, layout: Sequence[int]) -> List[str]:
+    """Deterministic checks of a layout and gate set against a capability document the verifier trusts."""
+    from .placement import Capability, PlacementError, check_layout
+
+    try:
+        cap = Capability(capability)
+    except (PlacementError, KeyError, TypeError, ValueError) as exc:
+        return [f"CAPABILITY_INVALID:{exc}"]
+    lay = [int(q) for q in layout]
+    out = check_layout(cap, [tuple(e) for e in circuit_interaction(circ)], circ.n_qubits, lay)
+    out += [f"GATE_NOT_NATIVE:{g}" for g in circuit_gates(circ) if g not in cap.native_gates]
+    return out
 
 
 def verify_pcid_manifest(manifest: Mapping[str, Any]) -> Tuple[bool, str]:
@@ -418,6 +495,8 @@ def verify_pcid_placement(manifest: Mapping[str, Any], decision: Mapping[str, An
                                         (manifest.get("backend") or {}).get("capability_sha256"))
     except (PCIDVerificationError, LCIDCanonicalizationError) as exc:
         return False, str(exc)
+    except Exception as exc:                     # noqa: BLE001 - malformed input never escapes an audit
+        return False, f"[PLACEMENT_MALFORMED] {type(exc).__name__}: {exc}"
     if chosen != manifest.get("layout") or block != manifest["placement"]:
         return False, "PCID_PLACEMENT_BLOCK_MISMATCH"
     return True, "PCID_PLACEMENT_BOUND"
@@ -440,6 +519,7 @@ def lower_and_verify_pcid(
     expected_pcid: Optional[str] = None,
     enforce_dd_parity: bool = True,
     placement_decision: Optional[Mapping[str, Any]] = None,
+    capability: Optional[Mapping[str, Any]] = None,
 ) -> Tuple[str, PCIDLoweringReceipt]:
     """Lower to OpenQASM 3 and bind the artifact into a PCID manifest.
 
@@ -466,12 +546,24 @@ def lower_and_verify_pcid(
     if cap is not None and not _HEX64.match(cap):
         raise PCIDVerificationError("[CAPABILITY_DIGEST] must be 64 hex chars")
 
+    if capability is not None:
+        from .placement import digest as _cap_digest
+
+        cap_doc_sha = _cap_digest(capability)
+        if cap is not None and cap != cap_doc_sha:
+            raise PCIDVerificationError("[CAPABILITY_DIGEST] backend_capability_sha256 is not the digest of the "
+                                        "capability document")
+        cap = cap_doc_sha
     circ: Circuit = lower(org, gene_barriers=gene_barriers)
     placement_block: Optional[Dict[str, Any]] = None
     if placement_decision is not None:
         layout, placement_block = _bind_placement(placement_decision, layout, circ.n_qubits,
-                                                  backend_name.strip(), cap)
+                                                  backend_name.strip(), cap, circ)
     phys_layout = _validate_layout(layout, circ.n_qubits)
+    if capability is not None:
+        violations = check_hardware_constraints(capability, circ, phys_layout)
+        if violations:
+            raise PCIDVerificationError(f"[HARDWARE_CONSTRAINT] {violations}")
 
     used = sorted({o.name for o in circ.ops if o.name not in ("measure", "delay", "barrier")})
     if native_gates is not None:

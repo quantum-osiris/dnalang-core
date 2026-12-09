@@ -51,6 +51,8 @@ from .lcid import (                  # noqa: F401
     verify_pcid_manifest,
     verify_pcid_placement,
 )
+from .pcid_assess import LEVELS as PCID_VERIFICATION_LEVELS  # noqa: F401
+from .pcid_assess import PCIDAssessment, assess_pcid, assess_receipt  # noqa: F401
 from .quarantine import (            # noqa: F401
     CrossNodeASTFirewall,
     QuarantineASTReceipt,
