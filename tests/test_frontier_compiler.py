@@ -38,7 +38,6 @@ from dnalang.hardware_manifest import (
     HardwareEnvironmentManifest,
     HardwareManifestError,
     drifted_calibration_env,
-    edge_key,
     heron_fez_env,
     heron_kingston_env,
     heron_marrakesh_hotspot_env,

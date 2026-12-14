@@ -15,7 +15,7 @@ import math
 import random
 from dataclasses import dataclass, replace
 from fractions import Fraction
-from typing import Any, Callable, Dict, Iterable, List, Literal, Mapping, Optional, Sequence, Set, Tuple, TypeVar, Union
+from typing import Any, Callable, Dict, List, Literal, Mapping, Optional, Sequence, Set, Tuple, TypeVar, Union
 
 import rfc8785
 
@@ -1089,7 +1089,7 @@ def evaluate_genome_objectives(
 ) -> Dict[str, float]:
     """Compute calibrated multi-objective hardware costs (all minimized):
     `(expected_infidelity, scheduled_duration_ns, two_qubit_gates)`."""
-    circ = genome.to_circuit()
+    genome.to_circuit()  # validated during IR construction; objectives are gate-level
     avail_t: List[Fraction] = [Fraction(0, 1) for _ in range(genome.n_qubits)]
     started: List[bool] = [False for _ in range(genome.n_qubits)]
     survival = 1.0
