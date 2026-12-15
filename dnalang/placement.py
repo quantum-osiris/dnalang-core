@@ -18,10 +18,16 @@ Rules this module keeps:
 * Every decision is compared with a baseline strategy and carries `authority_granted: false`. A placement is
   compilation evidence, never permission to run anything.
 
-Strategies: `topology`, `fresh_calibration`, `frozen_calibration`, `echo`, `hybrid`. The calibration score
+Strategies: `topology`, `fresh_calibration`, `frozen_calibration`, `echo`, `hybrid`, `hybrid_outlier_veto`.
+The calibration score
 reuses the a priori weights preregistered for OSIRIS-ECHO-FEZ-CONFIRM (two-qubit 16, readout 5, SX 20); they were not
 fitted. `hybrid` (equal-weight mean of echo and fresh-calibration rank percentiles) is an untested design and is
-marked `validated: false`. None of these strategies is validated for production use; ECHO-FEZ-CONFIRM is one
+marked `validated: false`. `hybrid_outlier_veto` is the regime-switching variant: it ranks by fresh macro
+calibration unless a deterministic readout outlier screen (>`outlier_sigma` robust sigmas or >`outlier_abs`
+absolute excursion, against the frozen snapshot when one is supplied, else against the peer median) fires, in
+which case the calibration ranking is vetoed ("outlier-only pruning") and measured echo returns rank instead.
+The screen thresholds live in `params`, so a replay under the verifier's policy recomputes the veto exactly.
+None of these strategies is validated for production use; ECHO-FEZ-CONFIRM is one
 processor and one protocol, and its six windows must not be reused to validate a ranker shaped by them.
 """
 
@@ -43,7 +49,7 @@ CAPABILITY_SCHEMA = "osiris.dnalang.capability.v1"
 CALIBRATION_SCHEMA = "osiris.dnalang.calibration.v1"
 ECHO_SCHEMA = "osiris.dnalang.echo_evidence.v1"
 ENABLE_ENV = "DNALANG_EXPERIMENTAL_PLACEMENT"
-STRATEGIES = ("topology", "fresh_calibration", "frozen_calibration", "echo", "hybrid")
+STRATEGIES = ("topology", "fresh_calibration", "frozen_calibration", "echo", "hybrid", "hybrid_outlier_veto")
 DEFAULT_PARAMS: Dict[str, Any] = {
     "weights": {"readout": 5, "sx": 20, "two_qubit": 16},
     "max_fresh_age_s": 21600,
@@ -52,6 +58,8 @@ DEFAULT_PARAMS: Dict[str, Any] = {
     "z": 1.96,
     "min_score_margin": 1e-12,
     "max_candidates": 10000,
+    "outlier_sigma": 3.0,
+    "outlier_abs": 0.05,
 }
 _UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 
@@ -219,6 +227,39 @@ def _echo_se(p: float, shots: int) -> float:
     return math.sqrt(q * (1.0 - q) / shots)
 
 
+def _median(xs: Sequence[float]) -> float:
+    s = sorted(xs)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2.0
+
+
+def _outlier_screen(fresh: Calibration, frozen: Optional[Calibration],
+                    params: Mapping[str, Any]) -> Dict[str, Any]:
+    """Deterministic intra-cycle readout outlier screen for `hybrid_outlier_veto`.
+
+    An excursion trips when it exceeds `outlier_abs` (absolute rate) or `outlier_sigma` robust sigmas
+    (1.4826 * MAD of the excursions). Against a frozen snapshot the excursion is |fresh - frozen| per qubit;
+    without one it is the positive deviation from the peer median. Only the readout channel is screened (the
+    TLS-spike channel seen in OSIRIS-ECHO-FEZ-CONFIRM Window 2). The thresholds live in `params`, so a replay
+    under the verifier's policy recomputes this screen exactly."""
+    sigma = float(params["outlier_sigma"])
+    abs_thr = float(params["outlier_abs"])
+    if frozen is not None:
+        exc = {q: abs(v - frozen.readout[q]) for q, v in fresh.readout.items() if q in frozen.readout}
+        method = "fresh_vs_frozen_readout"
+    else:
+        vals = [fresh.readout[q] for q in sorted(fresh.readout)]
+        base = _median(vals) if vals else 0.0
+        exc = {q: max(0.0, v - base) for q, v in fresh.readout.items()}
+        method = "peer_readout_excursion"
+    ev = list(exc.values())
+    med = _median(ev) if ev else 0.0
+    scale = 1.4826 * (_median([abs(v - med) for v in ev]) if ev else 0.0)
+    outliers = sorted(q for q, e in exc.items() if e > abs_thr or (scale > 0.0 and e > sigma * scale))
+    return {"triggered": bool(outliers), "method": method, "outliers": outliers, "n_screened": len(exc),
+            "max_excursion": round(max(ev), 12) if ev else 0.0, "robust_scale": round(scale, 12)}
+
+
 def _rank_percentiles(scores: Mapping[Layout, float]) -> Dict[Layout, float]:
     """Average-rank percentile in [0, 1], higher score -> higher percentile; ties share the mean rank."""
     order = sorted(scores, key=lambda k: (scores[k], k))
@@ -271,6 +312,7 @@ def _evaluate(strategy: str, cands: Sequence[Layout], ctx: Dict[str, Any]) -> Di
     se: Dict[Layout, float] = {}
     ineligible: Dict[Layout, str] = {}
     evidence: Dict[str, Any] = {}
+    vetoed = False
 
     def abstain(reason: str) -> Dict[str, Any]:
         return {"strategy": strategy, "status": "ABSTAINED", "reason": reason, "selected": None,
@@ -297,6 +339,40 @@ def _evaluate(strategy: str, cands: Sequence[Layout], ctx: Dict[str, Any]) -> Di
                 ineligible[c] = "MISSING_CALIBRATION"
             else:
                 scores[c] = s
+    if strategy == "hybrid_outlier_veto":
+        fresh_cal: Optional[Calibration] = ctx.get("fresh")
+        if fresh_cal is None:
+            return abstain("NO_FRESH_CALIBRATION")
+        evidence["fresh_calibration_age_s"] = (decision - fresh_cal.captured_at).total_seconds()
+        bad = _age_check("CALIBRATION", fresh_cal.captured_at, decision, float(params["max_fresh_age_s"]), skew)
+        if bad is None and (fresh_cal.properties_updated_at - fresh_cal.captured_at).total_seconds() > skew:
+            bad = "CALIBRATION_PROPERTIES_AFTER_CAPTURE"
+        if bad:
+            return abstain(bad)
+        veto = _outlier_screen(fresh_cal, ctx.get("frozen"), params)
+        evidence["veto"] = veto
+        if not veto["triggered"]:
+            for c in cands:
+                s = _calibration_score(fresh_cal, inter, c, params["weights"])
+                if s is None:
+                    ineligible[c] = "MISSING_CALIBRATION"
+                else:
+                    scores[c] = s
+        else:
+            vetoed = True
+            echo_v: Optional[EchoEvidence] = ctx.get("echo")
+            if echo_v is None:
+                return abstain("NO_ECHO_EVIDENCE")
+            evidence["echo_age_s"] = (decision - echo_v.measured_at).total_seconds()
+            bad = _age_check("ECHO", echo_v.measured_at, decision, float(params["max_echo_age_s"]), skew)
+            if bad:
+                return abstain(bad)
+            for c in cands:
+                if c in echo_v.returns:
+                    scores[c] = echo_v.returns[c]
+                    se[c] = _echo_se(echo_v.returns[c], echo_v.shots)
+                else:
+                    ineligible[c] = "NO_ECHO_MEASUREMENT"
     if strategy in ("echo", "hybrid"):
         echo: Optional[EchoEvidence] = ctx.get("echo")
         if echo is None:
@@ -324,13 +400,14 @@ def _evaluate(strategy: str, cands: Sequence[Layout], ctx: Dict[str, Any]) -> Di
             scores = {c: (pe[c] + pc[c]) / 2.0 for c in both}
 
     ranked = sorted(scores, key=lambda c: (-scores[c], c))
+    binomial = strategy == "echo" or vetoed
     result: Dict[str, Any] = {
         "strategy": strategy,
         "ranked": [{"layout": list(c), "score": round(scores[c], 12),
                     **({"se": round(se[c], 12)} if c in se else {})} for c in ranked],
         "ineligible": [{"layout": list(c), "reason": r} for c, r in sorted(ineligible.items())],
         "evidence": evidence,
-        "confidence": "BINOMIAL_SE" if strategy == "echo" else "UNQUANTIFIED",
+        "confidence": "BINOMIAL_SE" if binomial else "UNQUANTIFIED",
     }
     if not ranked:
         return {**result, "status": "ABSTAINED", "reason": "NO_ELIGIBLE_CANDIDATES", "selected": None}
@@ -346,7 +423,7 @@ def _evaluate(strategy: str, cands: Sequence[Layout], ctx: Dict[str, Any]) -> Di
     gap = scores[top] - scores[rival]
     result["rival"] = list(rival)
     result["top_gap"] = round(gap, 12)
-    if strategy == "echo":
+    if binomial:
         need = float(params["z"]) * math.sqrt(se[top] ** 2 + se[rival] ** 2)
         result["required_gap"] = round(need, 12)
         if gap <= need:

@@ -519,13 +519,20 @@ def lower_and_verify_pcid(
     expected_pcid: Optional[str] = None,
     enforce_dd_parity: bool = True,
     placement_decision: Optional[Mapping[str, Any]] = None,
+    placement_request: Optional[Mapping[str, Any]] = None,
     capability: Optional[Mapping[str, Any]] = None,
 ) -> Tuple[str, PCIDLoweringReceipt]:
     """Lower to OpenQASM 3 and bind the artifact into a PCID manifest.
 
     With `placement_decision` (an intact, SELECTED `dnalang.placement` decision) the manifest is
     `pcid.v2` and records the decision id; the layout is the decision's selected layout, and an
-    explicit `layout` must equal it. Without it the manifest is `pcid.v1`, byte-for-byte as before.
+    explicit `layout` must equal it. With `placement_request` (an opt-in mapping naming `strategy` and
+    `decision_time`, plus optional `fresh` / `frozen` / `echo` evidence documents and `candidates`,
+    `baseline`, `params`, `required_gates`) the decision is computed here by
+    `dnalang.placement.select_placement` against the `capability` document — for example
+    `strategy="hybrid_outlier_veto"` — and bound exactly like `placement_decision`; the request never
+    reads the clock, so `decision_time` is required. Without either, the manifest is `pcid.v1`,
+    byte-for-byte as before.
 
     Fails closed on: LCID mismatch, DD violation (when enforced), missing calibration for a
     hardware target, gates outside `native_gates`, and any census mismatch between the IR
@@ -555,6 +562,32 @@ def lower_and_verify_pcid(
                                         "capability document")
         cap = cap_doc_sha
     circ: Circuit = lower(org, gene_barriers=gene_barriers)
+    if placement_decision is not None and placement_request is not None:
+        raise PCIDVerificationError("[PLACEMENT_BOTH] pass placement_decision or placement_request, not both")
+    if placement_request is not None:
+        from . import placement as _P
+
+        if capability is None:
+            raise PCIDVerificationError("[PLACEMENT_REQUEST_NEEDS_CAPABILITY] a placement request needs the "
+                                        "capability document")
+        req = dict(placement_request)
+        for key in ("strategy", "decision_time"):
+            if not isinstance(req.get(key), str):
+                raise PCIDVerificationError(f"[PLACEMENT_REQUEST] {key!r} must be a string in the request")
+        frozen_doc = req.get("frozen")
+        frozen_pin = req.get("frozen_sha256")
+        if frozen_doc is not None and frozen_pin is None:
+            frozen_pin = _P.digest(frozen_doc)
+        try:
+            placement_decision = _P.select_placement(
+                capability=capability, interaction=circuit_interaction(circ), n_logical=circ.n_qubits,
+                strategy=req["strategy"], decision_time=req["decision_time"],
+                candidates=req.get("candidates"),
+                required_gates=req.get("required_gates") or circuit_gates(circ),
+                fresh=req.get("fresh"), frozen=frozen_doc, frozen_sha256=frozen_pin,
+                echo=req.get("echo"), baseline=req.get("baseline"), params=req.get("params"), enable=True)
+        except _P.PlacementError as exc:
+            raise PCIDVerificationError(f"[PLACEMENT_REQUEST] {exc}") from exc
     placement_block: Optional[Dict[str, Any]] = None
     if placement_decision is not None:
         layout, placement_block = _bind_placement(placement_decision, layout, circ.n_qubits,
