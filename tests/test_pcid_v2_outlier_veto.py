@@ -213,3 +213,26 @@ def test_replay_placement_reproduces_veto_decision_byte_for_byte():
     d = _dec(fresh=FRESH_SPIKE, echo=ECHO_VETO)
     assert P.replay_placement(d, capability=CAP, fresh=FRESH_SPIKE, frozen=FROZEN, echo=ECHO_VETO) == \
         (True, "REPLAYED")
+
+
+# ------------------------------------------------------------------ MAD == 0 degeneracy guard
+
+def test_zero_mad_does_not_trip_sigma_branch_on_sub_abs_epsilon():
+    # All-identical quantized readouts -> MAD == 0 -> robust scale == 0.0. The sigma branch is
+    # short-circuited by the `scale > 0.0` guard, so a sub-outlier_abs float epsilon must NOT veto.
+    eps = 1e-7
+    fresh = _cal("2026-12-08T11:00:00Z", "2026-12-08T10:30:00Z",
+                 {**{q: 0.01 for q in range(7)}, 5: 0.01 + eps})
+    d = _dec(fresh=fresh, echo=ECHO_VETO)
+    veto = d["decision"]["evidence"]["veto"]
+    assert veto["robust_scale"] == 0.0
+    assert veto["triggered"] is False and veto["outliers"] == []
+    assert d["decision"]["status"] == "SELECTED" and d["decision"]["selected"] == [0, 1]
+
+
+def test_zero_mad_still_trips_abs_branch_on_real_spike():
+    # Same degenerate pool, but one genuine >5% excursion: the absolute branch must still fire.
+    d = _dec(fresh=FRESH_SPIKE, echo=ECHO_VETO)
+    veto = d["decision"]["evidence"]["veto"]
+    assert veto["robust_scale"] == 0.0
+    assert veto["triggered"] is True and veto["outliers"] == [5]
