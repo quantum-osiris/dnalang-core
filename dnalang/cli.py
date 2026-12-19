@@ -1,4 +1,4 @@
-"""dnalang CLI: parse | check | types | lower | qasm | run | rules | regulation | ir | verify-ledger | trace-lineage"""
+"""dnalang CLI: parse | check | types | lower | qasm | run | rules | regulation | simulate | ir | verify-ledger | trace-lineage"""
 from __future__ import annotations
 
 import argparse
@@ -60,8 +60,13 @@ def main(argv=None):
 def _main(argv=None):
     ap = argparse.ArgumentParser(prog="dnalang")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("parse", "check", "types", "lower", "qasm", "run", "rules", "regulation", "ir"):
+    for name in ("parse", "check", "types", "lower", "qasm", "run", "rules", "regulation", "simulate", "ir"):
         p = sub.add_parser(name); p.add_argument("file")
+        if name == "simulate":
+            p.add_argument("--metrics", required=True,
+                           help="JSON file: a list with one {metric: number} object per tick")
+            p.add_argument("--ticks", type=int)
+            p.add_argument("--step-budget", type=int, default=64)
         if name == "run":
             p.add_argument("--shots", type=int, default=1024); p.add_argument("--seed", type=int)
         if name == "qasm":
@@ -181,6 +186,18 @@ def _main(argv=None):
         return _invariance(org, a.max_qubits)
     if a.cmd == "check" or d.errors:
         return 0 if d.ok() else 1
+    if a.cmd == "simulate":
+        from .rules_ir import LowerError, lower_regulation
+        from .semantics import SemanticsError, run_regulation
+        try:
+            graph = lower_regulation(org)
+            series = json.loads(Path(a.metrics).read_text())
+            if not isinstance(series, list):
+                raise SemanticsError("--metrics must hold a JSON list of objects")
+            trace = run_regulation(graph, series, a.ticks, step_budget=a.step_budget)
+        except (LowerError, SemanticsError, ValueError, OSError) as e:
+            sys.exit(f"error: {e}")
+        print(json.dumps(trace.to_dict(), indent=1, sort_keys=True)); print(f"// sha256 {trace.sha256()}"); return 0
     if a.cmd in ("rules", "regulation", "ir"):
         from .rules_ir import LowerError, lower_all
         try:

@@ -68,6 +68,7 @@ from .substrate import NodeSubstrateContext, probe_node_substrate  # noqa: F401
 from .rules_ir import RuleSet, RegulatoryGraph, lower_rules, lower_regulation, lower_all  # noqa: F401
 from .action_dsl import parse_sexpr, to_sexpr, validate, Interpreter, Context, run_action  # noqa: F401
 from .regulation import Trigger      # noqa: F401
+from .semantics import Trace, execute_rule, match_set, run_regulation  # noqa: F401
 
 __version__ = "0.4.0"
 

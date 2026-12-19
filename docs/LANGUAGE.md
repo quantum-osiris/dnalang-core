@@ -98,6 +98,8 @@ Evaluation each tick: `on_genesis` fires at tick 1; `after G` when `G` was expre
 previous tick; `on_signal s` when `s` is on the board; `when` compares a runtime metric.
 Metrics are runtime-defined; `meta { metrics: [...] }` declares them so `check` can warn on
 typos. Expression order is the topological order of `dependencies`; cycles are errors.
+The full tick rule, including when signals become visible and what a failing action does, is
+in [SEMANTICS.md](SEMANTICS.md); `dnalang simulate` runs it.
 
 ## Static checks (`dnalang check`)
 
@@ -118,11 +120,13 @@ parameters are listed as not audited (a delay is the identity without noise); ci
 
 ```
 dnalang parse | check | types | lower | qasm | run | rules | regulation | ir FILE     dnalang verify-ledger PATH
+dnalang simulate FILE --metrics SERIES.json [--ticks N] [--step-budget N]
 dnalang check FILE --invariance [--max-qubits N]
 ```
 
 `ir` prints every target the organism supports with its hash. `types` prints the typed AST and
 names any violated typing rule (see [TYPING.md](TYPING.md)). What the language does **not**
-do: it has no runtime semantics of its own for rule or regulator genes — those belong to
-the consumer (`organism_sim`) — and it does not accept the prose/pseudo-code blocks found in
+do: it defines what a rule or regulator gene does in one tick ([SEMANTICS.md](SEMANTICS.md)),
+but metrics, the meaning of `adjust` parameters, rule selection and learning belong to the
+consumer (`organism_sim`) — and it does not accept the prose/pseudo-code blocks found in
 some 2025 files (`LIFECYCLE { while (...) {...} }`); those are outside the language.
