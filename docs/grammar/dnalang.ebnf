@@ -78,9 +78,24 @@ file     = [ pragma ] , organism , EOF ;
    stays a valid identifier elsewhere. The version must be one of 0.4 and 0.5 (anything else is a
    ParseError). A file without a pragma is version 0.4 and parses exactly as before the pragma
    existed. Under 0.5 the cases A1-A4 in section 4, which 0.4 accepts with a warning, are
-   ParseErrors carrying the same warning code. *)
+   ParseErrors carrying the same warning code, and the strict lexical rules below apply (A7-A9). *)
 pragma   = "lang" , "dna" , version , ";" ;
 version  = ? NUMBER token of the form digits "." digits, with no unit ? ;
+
+(* Strict lexical and syntactic rules under 0.5. The parser reads the first four tokens to find
+   the pragma, then lexes the whole file in strict mode. A violation is a LexError (identifiers,
+   numerals, strings) or a ParseError (qubit index) with line:col.
+     A7  STRING takes the escapes below; any other backslash sequence is an error.
+     A8  identifiers and numerals are ASCII only (no look-alike letters in names such as
+         capabilities or resources). Strings and comments may still hold any character.
+     A9  a qubit index is a plain unsigned decimal integer: no ".", exponent or unit. *)
+STRING_STRICT = '"' , { ? any character except '"', "\" and newline ? | escape } , '"' ;
+escape        = "\" , ( '"' | "\" | "n" | "r" | "t" | "u" , hex , hex , hex , hex ) ;
+hex           = ? "0".."9" | "a".."f" | "A".."F" ? ;
+IDENT_STRICT  = ( ascii_letter | "_" ) , { ascii_letter | ascii_digit | "_" } ;
+ascii_letter  = ? "A".."Z" | "a".."z" ? ;
+ascii_digit   = ? "0".."9" ? ;
+qindex_strict = [ "-" ] , ascii_digit , { ascii_digit } ;
 
 (* Items may appear in any order and repeat, subject to the well-formedness rules in section 3. *)
 organism = "organism" , IDENT , "{" , { item } , "}" ;
@@ -164,6 +179,8 @@ primary = NUMBER
        trailing comma is allowed without a warning.
    A5  An invalid numeral raises TimingError, prefixed with its line:col.
    A6  Gate names are case-sensitive while keywords are case-insensitive.
-   A7  Strings have no escape sequences, so a value cannot contain a double quote.
-   A8  Non-ASCII letters are accepted in identifiers.
-   A9  A qubit index may be written with a fractional zero part ("1.0"). *)
+   A7  Strings have no escape sequences, so a value cannot contain a double quote. Under 0.5,
+       escapes are defined (section 2, STRING_STRICT).
+   A8  Non-ASCII letters are accepted in identifiers. Under 0.5 they are a LexError.
+   A9  A qubit index may be written with a fractional zero part ("1.0"). Under 0.5 it is a
+       ParseError. *)

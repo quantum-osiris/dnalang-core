@@ -33,7 +33,7 @@ from fractions import Fraction
 from typing import List, Optional
 
 from . import ast as A
-from .lexer import GATE_ALIASES, Token, tokenize
+from .lexer import GATE_ALIASES, LexError, Token, tokenize
 from .timing import TimingError, parse_number_token_exact
 
 _UNIT = {"ns": 1e-9, "us": 1e-6, "ms": 1e-3, "s": 1.0}
@@ -385,9 +385,27 @@ class Parser:
 
     def _qubit_index(self) -> int:
         neg = self.accept("SYM", "-") is not None
-        val = self._int(self.expect("NUMBER"))
+        t = self.expect("NUMBER")
+        if self.version in STRICT_VERSIONS and not re.fullmatch(r"[0-9]+", t.text):
+            self.err(f"qubit index must be a plain integer under 'lang dna {self.version}'", t)
+        val = self._int(t)
         return -val if neg else val
 
 
+def _declared_version(src: str) -> Optional[str]:
+    """The version named by a leading `lang dna X.Y;`, read from the first four tokens only, or None.
+    The parser still validates the pragma itself; this only picks the lexing mode."""
+    try:
+        head = tokenize(src, max_tokens=4)
+    except LexError:
+        return None
+    if (len(head) == 4 and head[0].kind == "IDENT" and head[0].text.lower() == "lang"
+            and head[1].kind == "KEYWORD" and head[1].text == "dna" and head[2].kind == "NUMBER"
+            and head[3].kind == "SYM" and head[3].text == ";"):
+        return head[2].text
+    return None
+
+
 def parse(src: str) -> A.Organism:
-    return Parser(tokenize(src)).organism()
+    strict = _declared_version(src) in STRICT_VERSIONS
+    return Parser(tokenize(src, strict=strict)).organism()
