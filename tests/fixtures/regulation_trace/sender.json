@@ -1,0 +1,119 @@
+{
+ "graph_sha256": "0cd7e2fac8c5982201d4442af1bd85478572ebf3613074e14ea793e449816435",
+ "organism": "sender",
+ "schema": "dnalang.regulation_trace.v1",
+ "step_budget": 64,
+ "ticks": [
+  {
+   "blocked": [],
+   "board": [],
+   "effects": {},
+   "errors": {},
+   "expressed": [],
+   "fired": [],
+   "metrics": {
+    "cusum": 1.0
+   },
+   "tick": 1
+  },
+  {
+   "blocked": [],
+   "board": [
+    "G0",
+    "alarm",
+    "shift"
+   ],
+   "effects": {
+    "G0": {
+     "adjusts": {},
+     "emits": [
+      "shift"
+     ],
+     "routes": [],
+     "sends": [],
+     "severs": []
+    }
+   },
+   "errors": {},
+   "expressed": [
+    "G0"
+   ],
+   "fired": [
+    "G0"
+   ],
+   "metrics": {
+    "cusum": 9.0
+   },
+   "tick": 2
+  },
+  {
+   "blocked": [],
+   "board": [
+    "G1"
+   ],
+   "effects": {
+    "G1": {
+     "adjusts": {
+      "cusum_reset": 1.0,
+      "inject": 40.0
+     },
+     "emits": [],
+     "routes": [],
+     "sends": [],
+     "severs": []
+    }
+   },
+   "errors": {},
+   "expressed": [
+    "G1"
+   ],
+   "fired": [
+    "G1"
+   ],
+   "metrics": {
+    "cusum": 0.0
+   },
+   "tick": 3
+  },
+  {
+   "blocked": [],
+   "board": [
+    "G2"
+   ],
+   "effects": {
+    "G2": {
+     "adjusts": {
+      "explore": 0.8
+     },
+     "emits": [],
+     "routes": [],
+     "sends": [],
+     "severs": []
+    }
+   },
+   "errors": {},
+   "expressed": [
+    "G2"
+   ],
+   "fired": [
+    "G2"
+   ],
+   "metrics": {
+    "cusum": 0.0
+   },
+   "tick": 4
+  },
+  {
+   "blocked": [],
+   "board": [],
+   "effects": {},
+   "errors": {},
+   "expressed": [],
+   "fired": [],
+   "metrics": {
+    "cusum": 0.0
+   },
+   "tick": 5
+  }
+ ]
+}
