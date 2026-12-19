@@ -1,0 +1,155 @@
+(* dna::}{::lang (Dynamic Negentropic Autopoietic - Language): normative grammar, v0.4.0 surface.
+
+   Status: DESCRIPTIVE OF CURRENT BEHAVIOR. This file states what dnalang/lexer.py and
+   dnalang/parser.py accept at the commit that adds it. It adds no syntax. Where the code and
+   docs/LANGUAGE.md disagree, this file follows the code, and tests/test_grammar_conformance.py
+   holds both to it:
+     * the keyword, gate-name, unit and symbol productions below are compared token for token
+       with the lexer's tables (a drift test), and
+     * an accept/reject corpus pins the parser's observable behavior, including the cases listed
+       under "Open ambiguities" at the end of this file.
+   Changing the language means changing this file, the corpus, and the code together.
+
+   Notation: ISO/IEC 14977 style. "x" is a terminal, { } is zero or more, [ ] is optional,
+   | is choice, (* *) is a comment. Productions in UPPER case are lexical. *)
+
+
+(* ===================================================================== *)
+(* 1. Lexical structure (dnalang/lexer.py)                               *)
+(* ===================================================================== *)
+
+(* Whitespace and comments separate tokens and are otherwise ignored. Block comments do not nest;
+   an unterminated block comment is a LexError. *)
+whitespace    = " " | "\t" | "\r" | "\n" ;
+line_comment  = "//" , { ? any character except newline ? } ;
+block_comment = "/*" , { ? any character ? } , "*/" ;
+
+(* Token kinds, in the order the lexer tries them at each position:
+   ARROW, SYM, STRING, NUMBER, then IDENT/KEYWORD. Any other character is a LexError. *)
+
+ARROW = "->" ;
+
+(* "=" is tokenized but no production below uses it. *)
+symbol = "{" | "}" | "(" | ")" | "[" | "]" | "," | ":" | ";" | "@" | "+" | "-" | "*" | "/" | "=" ;
+
+(* No escape sequences. A newline inside a string, or a missing closing quote, is a LexError.
+   The token's value is the text between the quotes, verbatim. *)
+STRING = '"' , { ? any character except '"' and newline ? } , '"' ;
+
+(* The lexer scans a numeral greedily over digits, ".", "e", "E", and "+"/"-" directly after
+   "e"/"E", then takes any letters that follow as a unit. Letters that are not a unit are a
+   LexError ("unknown unit"). The numeral is validated later, when the parser reads the token,
+   by timing.parse_number_token_exact (Python Decimal syntax); an invalid numeral such as
+   "1.2.3" or "1e" raises TimingError, currently without a line:col position. Values are
+   exact rationals; a unit makes the value a duration in seconds. *)
+NUMBER  = numeral , [ unit ] ;
+numeral = ( digit | "." , digit ) , { digit | "." | "e" | "E" | sign_after_exponent } ;
+sign_after_exponent = ? "+" or "-" immediately after "e" or "E" ? ;
+unit    = "ns" | "us" | "ms" | "s" ;
+digit   = ? Unicode decimal digit accepted by str.isdigit ? ;
+
+(* Identifiers use Python's str.isalpha / str.isalnum, so non-ASCII letters are accepted. *)
+IDENT   = ( letter | "_" ) , { letter | digit | "_" } ;
+letter  = ? character for which str.isalpha is true ? ;
+
+(* A word whose lower-cased form is a keyword becomes a KEYWORD token with lower-cased text, so
+   keywords are case-insensitive ("ORGANISM" = "organism"). Identifiers keep their case. *)
+keyword = "organism" | "meta" | "gene" | "on" | "genome" | "fitness"
+        | "wait" | "echo" | "cleave" | "barrier" | "angle" | "duration" | "int"
+        | "dna" | "metrics" | "true" | "false" ;
+
+(* Gate names are ordinary IDENT tokens, matched case-sensitively, so "H" is not a gate. Each
+   biological spelling is an alias of a canonical IR op: helix=h, bond=cx, twist=rz, fold=ry,
+   splice=rx. *)
+gate_name = "helix" | "bond" | "twist" | "fold" | "splice"
+          | "h" | "x" | "y" | "z" | "s" | "t" | "sx"
+          | "rx" | "ry" | "rz" | "cx" | "cz" | "swap" ;
+
+
+(* ===================================================================== *)
+(* 2. Syntax (dnalang/parser.py)                                         *)
+(* ===================================================================== *)
+
+(* A file holds exactly one organism. Text after its closing brace is a ParseError. *)
+file     = organism , EOF ;
+
+(* Items may appear in any order and repeat, subject to the well-formedness rules in section 3. *)
+organism = "organism" , IDENT , "{" , { item } , "}" ;
+item     = "meta" , block
+         | ( "dna" | "metrics" ) , block
+         | "gene" , gene_body
+         | "genome" , genome
+         | "fitness" , IDENT , [ ";" ] ;
+
+(* Key-value blocks: meta, dna, metrics and key-value genes. Commas between entries are optional. *)
+block    = "{" , { key , ":" , value , [ "," ] } , "}" ;
+key      = IDENT | keyword ;
+value    = STRING | NUMBER | "true" | "false" | list | IDENT ;
+list     = "[" , { value , [ "," ] } , "]" ;
+
+(* After "gene" and its name, a "{" selects a key-value gene; anything else a circuit gene. *)
+gene_body    = kv_gene | circuit_gene ;
+kv_gene      = IDENT , block ;
+circuit_gene = IDENT , "(" , [ param , { "," , param } ] , ")" , "on" , ports ,
+               "{" , { stmt } , "}" ;
+param        = IDENT , ":" , ( "angle" | "duration" | "int" ) ;
+ports        = IDENT , { "," , IDENT } ;
+
+(* The IDENT inside echo( ) must be X or Y in either case; anything else is a ParseError. *)
+stmt = gate_name , [ args ] , qubits , ";"
+     | "wait" , "(" , expr , ")" , qubits , ";"
+     | "echo" , "(" , IDENT , ")" , qubits , ";"
+     | "cleave" , IDENT , ARROW , IDENT , ";"
+     | "barrier" , qubits , ";" ;
+args   = "(" , [ expr , { "," , expr } ] , ")" ;
+qubits = IDENT , { "," , IDENT } ;
+
+(* Inside genome, "gene" introduces a key-value gene only (2025 dialect); a circuit gene there is
+   a ParseError. *)
+genome   = "{" , { instance | "gene" , kv_gene } , "}" ;
+instance = IDENT , [ args ] , "@" , "[" , qindex , { "," , qindex } , "]" , ";" ;
+
+(* A qubit index is a NUMBER whose exact value is an integer and which has no unit, so "1.0" is
+   accepted as 1 and "1us" is a ParseError. A leading "-" is accepted here and rejected by sema. *)
+qindex   = [ "-" ] , NUMBER ;
+
+expr    = term , { ( "+" | "-" ) , term } ;
+term    = unary , { ( "*" | "/" ) , unary } ;
+unary   = "-" , unary | primary ;
+primary = NUMBER
+        | IDENT , "(" , [ expr , { "," , expr } ] , ")"
+        | IDENT
+        | "(" , expr , ")" ;
+
+
+(* ===================================================================== *)
+(* 3. Well-formedness enforced by the parser (not expressible above)     *)
+(* ===================================================================== *)
+
+(* W1  At most one genome block per organism (ParseError "duplicate genome block").
+   W2  An organism needs a genome block or at least one key-value gene
+       (ParseError "has no genome block"). An empty genome block parses; sema rejects it.
+   W3  One organism per file (ParseError "expected EOF").
+
+   Static semantics (types, dimensions, arity, ports, cbits, DD parity, rule and regulator
+   checks) belong to dnalang/sema.py and are summarized in docs/LANGUAGE.md. They are not part
+   of this grammar. *)
+
+
+(* ===================================================================== *)
+(* 4. Open ambiguities: current behavior, pinned by tests, not endorsed  *)
+(* ===================================================================== *)
+
+(* Each item below is what the code does today. tests/test_grammar_conformance.py pins it so that
+   a change is deliberate. Whether each should become an error is an open language decision.
+
+   A1  Two meta blocks: the second replaces the first, silently.
+   A2  A repeated key inside one block (meta, dna, metrics, key-value gene): the last value wins,
+       silently.
+   A3  Two fitness declarations: the last wins, silently.
+   A4  List elements need no separating commas ([1 2 3] = [1, 2, 3]); a trailing comma is allowed.
+   A5  An invalid numeral raises TimingError without a source position.
+   A6  Gate names are case-sensitive while keywords are case-insensitive.
+   A7  Strings have no escape sequences, so a value cannot contain a double quote.
+   A8  Non-ASCII letters are accepted in identifiers.
+   A9  A qubit index may be written with a fractional zero part ("1.0"). *)

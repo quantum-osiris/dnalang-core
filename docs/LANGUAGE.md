@@ -15,6 +15,10 @@ hash exactly like a circuit.
 
 ## Grammar (EBNF)
 
+This is a summary. The normative grammar, with the lexical rules and the open ambiguities, is
+[`docs/grammar/dnalang.ebnf`](grammar/dnalang.ebnf); `tests/test_grammar_conformance.py` checks the
+lexer and parser against it.
+
 ```
 organism   := "organism" IDENT "{" (meta | section | gene | kvgene | genome | fitness)* "}"
 meta       := "meta" "{" kv* "}"
