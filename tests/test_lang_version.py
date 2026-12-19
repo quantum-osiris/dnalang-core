@@ -107,3 +107,72 @@ def test_lang_without_dna_is_rejected_where_an_organism_was_expected():
     # before S2 a leading identifier was already an error ("expected 'organism'"); it still is one
     with pytest.raises(ParseError):
         parse("lang { }")
+
+
+# --------------------------------------------------------------------------- strict lexing under 0.5 (A7-A9)
+from dnalang.lexer import LexError  # noqa: E402
+from dnalang.parser import _declared_version  # noqa: E402
+
+CYRILLIC_A = "\u0430"   # looks like Latin "a"
+
+
+@pytest.mark.parametrize("src", [
+    f"organism Alph{CYRILLIC_A} {{ gene g() on q {{ h q; }} genome {{ g() @ [0]; }} }}",
+    f"organism A {{ gene g{CYRILLIC_A}() on q {{ h q; }} genome {{ g{CYRILLIC_A}() @ [0]; }} }}",
+    f"organism A {{ meta {{ c{CYRILLIC_A}pability: 1 }} gene g() on q {{ h q; }} genome {{ g() @ [0]; }} }}",
+    "organism A { gene g() on q { rz(\u0661) q; } genome { g() @ [0]; } }",          # Arabic-Indic digit one
+])
+def test_A8_0_5_rejects_non_ascii_identifiers_and_numerals(src):
+    parse(src)                                            # 0.4: accepted, as pinned in the conformance suite
+    with pytest.raises(LexError, match=r"^1:\d+: non-ASCII character .* strict language version"):
+        parse("lang dna 0.5; " + src)
+
+
+def test_A8_0_5_still_allows_any_character_in_strings_and_comments():
+    org = parse("lang dna 0.5;\n// caf\u00e9 \u0430\norganism A { meta { note: \"\u00e9\u0430\" } "
+                "gene g() on q { h q; } genome { g() @ [0]; } }")
+    assert org.meta == {"note": "\u00e9\u0430"}
+
+
+def test_A7_0_5_string_escapes():
+    org = parse('lang dna 0.5; organism A { meta { s: "a\\"b\\\\c\\n\\t\\u00e9" } '
+                'gene g() on q { h q; } genome { g() @ [0]; } }')
+    assert org.meta["s"] == 'a"b\\c\n\t\u00e9'
+
+
+@pytest.mark.parametrize("bad,frag", [("\\q", "unknown escape"), ("\\u12", "four hex digits"),
+                                      ("\\u12zz", "four hex digits")])
+def test_A7_0_5_rejects_unknown_or_short_escapes(bad, frag):
+    with pytest.raises(LexError, match=frag):
+        parse(f'lang dna 0.5; organism A {{ meta {{ s: "{bad}" }} gene g() on q {{ h q; }} genome {{ g() @ [0]; }} }}')
+
+
+def test_A7_0_4_backslash_is_still_an_ordinary_character():
+    org = parse('organism A { meta { s: "a\\nb" } gene g() on q { h q; } genome { g() @ [0]; } }')
+    assert org.meta["s"] == "a\\nb"
+
+
+@pytest.mark.parametrize("qi", ["1.0", "1e0", "1.", "01.0"])
+def test_A9_0_5_qubit_index_must_be_a_plain_integer(qi):
+    src = f"organism A {{ gene g() on q {{ h q; }} genome {{ g() @ [{qi}]; }} }}"
+    assert parse(src).genome[0].qubits == [1]              # 0.4: accepted
+    with pytest.raises(ParseError, match="qubit index must be a plain integer"):
+        parse("lang dna 0.5; " + src)
+
+
+def test_A9_0_5_plain_integers_still_parse():
+    assert parse("lang dna 0.5; organism A { gene g() on a, b { h a; } genome { g() @ [3, 10]; } }"
+                 ).genome[0].qubits == [3, 10]
+
+
+def test_pragma_is_found_after_leading_comments():
+    src = "// header\n/* block\ncomment */\nlang dna 0.5;\norganism A { gene g\u0430() on q { h q; } genome { g\u0430() @ [0]; } }"
+    assert _declared_version(src) == "0.5"
+    with pytest.raises(LexError, match="non-ASCII"):
+        parse(src)
+
+
+def test_declared_version_reads_only_the_pragma():
+    assert _declared_version("organism A { }") is None
+    assert _declared_version('lang dna 0.4; organism A { meta { s: "unterminated } }') == "0.4"
+    assert _declared_version("lang dna") is None

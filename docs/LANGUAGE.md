@@ -52,7 +52,11 @@ Gate spellings: `helix`=h, `bond`=cx, `twist`=rz, `fold`=ry, `splice`=rx, plus t
 A file may start with `lang dna 0.5;`. Without it a file is version 0.4 and parses exactly as
 before. Under 0.5, input that 0.4 accepts with a warning is an error: a second `meta`, `dna` or
 `metrics` block, a repeated key in a block or key-value gene, a second `fitness`, and list
-elements without commas. `lang` is not a keyword; it is recognized only at the start of a file.
+elements without commas. Version 0.5 also lexes strictly: identifiers and numbers must be ASCII
+(look-alike letters from other scripts are rejected), strings accept the escapes `\"` `\\` `\n`
+`\r` `\t` `\uXXXX`, and a qubit index must be a plain integer (`1`, not `1.0`). Strings and
+comments may still contain any character. `lang` is not a keyword; it is recognized only at the
+start of a file.
 
 ## Key-value gene fields
 
