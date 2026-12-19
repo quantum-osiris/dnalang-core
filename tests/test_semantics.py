@@ -114,6 +114,34 @@ def test_s4_failing_regulator_keeps_id_and_outputs_but_no_effects():
     assert tight.ticks[0].errors and tight.ticks[0].board == ["A"]
 
 
+STRICT_CASE = """lang dna 0.5;
+organism t {
+  gene na { id: "A", trigger: "on_genesis", action: "(seq (emit Sig) (emit low))" }
+  gene nb { id: "B", trigger: "On_Signal Sig", action: "(emit x)" }
+  gene nc { id: "C", trigger: "on_signal sig", action: "(emit x)" }
+  gene nd { id: "g4", trigger: "continuous", action: "(emit x)" }
+  gene ne { id: "E", trigger: "after g4", action: "(emit x)" }
+}
+"""
+
+
+def test_s9_fixed_under_lang_dna_0_5():
+    gr = graph(STRICT_CASE)
+    assert gr.case_sensitive_names and gr.to_dict()["case_sensitive_names"] is True
+    assert [r.trigger for r in gr.regulators[1:3]] == ["on_signal Sig", "on_signal sig"]
+    t = run_regulation(gr, [{}, {}])
+    assert t.expressed() == [["A", "g4"], ["B", "g4", "E"]]   # "Sig" fires B only; lowercase id works with after
+
+
+def test_s9_0_4_graphs_keep_their_canonical_form():
+    gr = graph(SENDER)
+    assert gr.case_sensitive_names is False and "case_sensitive_names" not in gr.to_dict()
+    with pytest.raises(Exception, match="unknown gene 'G4'"):
+        graph(STRICT_CASE.replace("lang dna 0.5;", ""))       # 0.4 still upper-cases 'after' refs
+    with pytest.raises(Exception, match="unknown gene 'G4'"):
+        graph(STRICT_CASE.replace('"after g4"', '"after G4"'))  # 0.5 refs are exact
+
+
 def test_s7_missing_metric_reads_zero():
     t = run_regulation(graph(org(g("A", "when ghost == 0", "(if (var ghost) (emit y) (emit n))"))), [{}])
     assert t.ticks[0].effects["A"]["emits"] == ["n"]

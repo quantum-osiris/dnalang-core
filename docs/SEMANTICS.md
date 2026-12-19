@@ -71,10 +71,12 @@ genes **expressed last tick** (empty before tick 1). Ticks are numbered from 1.
 | S6 | signal lifetime | one tick; nothing persists unless re-emitted | G8 |
 | S7 | missing metric | reads as `0.0` in triggers and actions | G1 |
 | S8 | non-finite `adjust` delta | the reference treats the action as failed, because a trace is canonical JSON; `organism_sim` does not check the delta | G6 |
-| S9 | signal case | the trigger parser lower-cases the whole trigger, so `on_signal Sig` listens for `sig`, while emitted symbols and `outputs` keep their case: a mixed-case signal never fires a listener | G3 |
+| S9 | signal case | up to 0.4 the trigger parser lower-cases the whole trigger, so `on_signal Sig` listens for `sig` while emitted symbols and `outputs` keep their case: a mixed-case signal never fires a listener. Under `lang dna 0.5` signal names and gene ids keep their case (the graph carries `case_sensitive_names: true`) | G3 |
 
-S9 is shared with `organism_sim`, which uses the same trigger parser; it is pinned, not fixed, because
-changing it would change which existing organisms fire. S8 is the one place where the reference is stricter than `organism_sim`. The local
+S9 is fixed only under `lang dna 0.5`, so 0.4 organisms fire exactly as before. `organism_sim`
+(commit `3444495`) parses triggers itself with the default, case-folding parser, so it does
+not yet honour 0.5 names: a 0.5 organism that relies on a mixed-case signal behaves differently
+there until `organism_sim` passes `fold_case=False` for graphs marked `case_sensitive_names`. S8 is the one place where the reference is stricter than `organism_sim`. The local
 differential below never generates such an action.
 
 ## Trace format

@@ -24,7 +24,6 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Union
 
 from .action_dsl import Context, Interpreter, matches, parse_sexpr
-from .regulation import Trigger
 from .rules_ir import Rule, RuleSet, RegulatoryGraph
 
 TRACE_SCHEMA = "dnalang.regulation_trace.v1"
@@ -178,7 +177,7 @@ def run_regulation(graph: RegulatoryGraph, metrics: MetricsSource, ticks: Option
                 raise SemanticsError(f"regulator {gid!r} depends on unknown gene {d!r}")
             if graph.order.index(d) > pos:
                 raise SemanticsError(f"graph.order is not topological: {d!r} after {gid!r}")
-    triggers = {gid: Trigger.parse(r.trigger) for gid, r in by_id.items()}
+    triggers = {gid: graph.trigger(r) for gid, r in by_id.items()}
 
     trace = Trace(graph.organism, graph.sha256(), step_budget)
     board: Set[str] = set()
