@@ -209,34 +209,87 @@ def test_parse_errors_carry_line_and_column():
 
 
 # --------------------------------------------------------------------------- pinned ambiguities
-# Current behavior listed under "Open ambiguities" in docs/grammar/dnalang.ebnf. Not endorsed.
+# Behavior listed under "Open ambiguities" in docs/grammar/dnalang.ebnf. A1-A4 keep their old result and,
+# since stage S1, also raise a located warning (code names below). A5 errors now carry a position.
 
 
-def test_pinned_A1_second_meta_block_replaces_first():
+def _codes(org):
+    """The warning codes check() reports, in order: 'L:C: code: message' -> code."""
+    return [w.split(": ", 2)[1] for w in check(org).warnings]
+
+
+def test_pinned_A1_second_meta_block_replaces_first_and_warns():
     org = parse(_wrap(extra="meta { a: 1 } meta { b: 2 }"))
     assert org.meta == {"b": 2.0}
+    assert _codes(org) == ["duplicate-meta"]
+    assert org.parse_warnings[0].startswith("1:28: duplicate-meta:")
 
 
-def test_pinned_A2_repeated_key_last_wins():
-    assert parse(_wrap(extra="meta { a: 1, a: 2 }")).meta == {"a": 2.0}
+def test_pinned_A1_repeated_dna_or_metrics_block_warns():
+    org = parse(_wrap(extra='dna { a: 1 } dna { b: 2 } metrics { x: 1 }'))
+    assert org.sections == {"dna": {"b": 2.0}, "metrics": {"x": 1.0}}
+    assert _codes(org) == ["duplicate-section"]
+
+
+def test_pinned_A2_repeated_key_last_wins_and_warns():
+    org = parse(_wrap(extra="meta { a: 1, a: 2 }"))
+    assert org.meta == {"a": 2.0}
+    assert _codes(org) == ["duplicate-key"]
+    assert "key 'a' repeated in 'meta' block (first at 1:21)" in org.parse_warnings[0]
     org = parse('organism R { gene r { condition: "01", condition: "10", action: "(emit a)" } }')
     assert org.kv_genes[0].fields == {"condition": "10", "action": "(emit a)"}
+    assert "key 'condition' repeated in gene 'r'" in org.parse_warnings[0]
 
 
-def test_pinned_A3_last_fitness_wins():
+def test_pinned_A2_repeated_key_in_kv_gene_inside_genome_warns():
+    org = parse('organism R { genome { gene r { trigger: "on_genesis", trigger: "continuous", action: "(emit a)" } } }')
+    assert org.kv_genes[0].fields["trigger"] == "continuous"
+    assert "duplicate-key" in _codes(org)
+
+
+def test_pinned_A3_last_fitness_wins_and_warns():
     org = parse("organism A { gene g() on q { h q; } genome { g() @ [0]; } fitness a; fitness b; }")
     assert org.fitness == "b"
+    assert _codes(org) == ["duplicate-fitness"]
+    assert "'fitness b' replaces 'fitness a'" in org.parse_warnings[0]
 
 
-def test_pinned_A4_list_commas_optional():
-    assert parse(_wrap(extra="meta { l: [1 2 3], m: [1, 2,] }")).meta == {"l": [1.0, 2.0, 3.0], "m": [1.0, 2.0]}
+def test_pinned_A4_list_commas_optional_but_missing_ones_warn():
+    org = parse(_wrap(extra="meta { l: [1 2 3], m: [1, 2,] }"))
+    assert org.meta == {"l": [1.0, 2.0, 3.0], "m": [1.0, 2.0]}
+    assert _codes(org) == ["list-missing-comma", "list-missing-comma"]
 
 
 @pytest.mark.parametrize("numeral", ["1.2.3", "1e"])
-def test_pinned_A5_invalid_numeral_is_timing_error_without_position(numeral):
+def test_pinned_A5_invalid_numeral_is_timing_error_with_position(numeral):
     with pytest.raises(TimingError) as info:
         parse(_wrap(f"rz({numeral}) q;"))
-    assert not re.match(r"^\d+:\d+:", str(info.value))
+    assert re.match(r"^1:\d+: Invalid numeric literal", str(info.value))
+
+
+def test_A5_invalid_qubit_index_numeral_has_position():
+    with pytest.raises(TimingError, match=r"^1:\d+: Invalid numeric literal"):
+        parse(_wrap(genome="g() @ [1.2.3];"))
+
+
+def test_warnings_do_not_change_results_or_fail_check():
+    clean = parse(_wrap(extra="meta { a: 2 } fitness f;"))
+    noisy = parse(_wrap(extra="meta { a: 1 } meta { a: 2 } fitness e; fitness f;"))
+    assert noisy.meta == clean.meta and noisy.fitness == clean.fitness
+    d = check(noisy)
+    assert d.ok() and len(d.warnings) == 2
+    from dnalang import lower
+    assert lower(noisy).sha256() == lower(clean).sha256()
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "examples").glob("*.dna")), ids=lambda p: p.name)
+def test_examples_raise_no_parse_warnings(path):
+    assert parse(path.read_text(encoding="utf-8")).parse_warnings == []
+
+
+def test_single_blocks_and_comma_lists_raise_no_warnings():
+    org = parse(_wrap(extra='meta { a: 1, l: [1, 2, 3] } dna { x: 1 } metrics { y: 2 } fitness f;'))
+    assert org.parse_warnings == [] and check(org).warnings == []
 
 
 def test_pinned_A7_no_string_escapes():
