@@ -1,6 +1,7 @@
 """Recursive-descent parser for dnalang.
 
-Grammar (EBNF; also in docs/LANGUAGE.md):
+The normative grammar is docs/grammar/dnalang.ebnf; tests/test_grammar_conformance.py holds this
+parser and the lexer to it. The summary below is informal.
 
   organism   := "organism" IDENT "{" (meta | section | gene | kvgene | genome | fitness)* "}"
   meta       := "meta" "{" kv* "}"              section := ("dna" | "metrics") "{" kv* "}"
@@ -19,9 +20,8 @@ Grammar (EBNF; also in docs/LANGUAGE.md):
               | "barrier" qubits ";"
   args       := "(" expr ("," expr)* ")"
   qubits     := IDENT ("," IDENT)*
-  genome     := "genome" "{" instance* "}"
   instance   := IDENT args? "@" "[" NUMBER ("," NUMBER)* "]" ";"
-  fitness    := "fitness" IDENT ";"
+  fitness    := "fitness" IDENT ";"?
   expr       := term (("+"|"-") term)*      term := unary (("*"|"/") unary)*
   unary      := "-" unary | primary
   primary    := NUMBER | IDENT | IDENT "(" (expr ("," expr)*)? ")" | "(" expr ")"
