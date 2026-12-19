@@ -212,6 +212,7 @@ def _expr_pos(e: A.Expr, fallback: A.Pos) -> A.Pos:
 
 def check(org: A.Organism) -> Diagnostics:
     d = Diagnostics()
+    d.warnings.extend(getattr(org, "parse_warnings", []))
     check_kv(org, d)
     if not org.genes and not org.genome:
         return d  # pure rule/regulatory organism has no circuit to check

@@ -33,7 +33,7 @@ from typing import List, Optional
 
 from . import ast as A
 from .lexer import GATE_ALIASES, Token, tokenize
-from .timing import parse_number_token_exact
+from .timing import TimingError, parse_number_token_exact
 
 _UNIT = {"ns": 1e-9, "us": 1e-6, "ms": 1e-3, "s": 1.0}
 
@@ -46,6 +46,10 @@ class Parser:
     def __init__(self, tokens: List[Token]):
         self.toks = tokens
         self.i = 0
+        self.warnings: List[str] = []
+
+    def warn(self, tok: Token, code: str, msg: str) -> None:
+        self.warnings.append(f"{tok.pos}: {code}: {msg}")
 
     # --- helpers ----------------------------------------------------------
     @property
@@ -88,14 +92,25 @@ class Parser:
         kv_genes: List[A.KVGene] = []
         genome: List[A.GeneInstance] = []
         fitness = None
+        fitness_tok: Optional[Token] = None
         seen_genome = False
+        seen_meta = False
         while not self.accept("SYM", "}"):
-            if self.kw("meta"):
-                meta = self.meta()
+            if self.cur.kind == "KEYWORD" and self.cur.text == "meta":
+                tok = self.cur
+                self.i += 1
+                if seen_meta:
+                    self.warn(tok, "duplicate-meta", "a second 'meta' block replaces the first; "
+                                                     "merge them into one block")
+                meta = self.meta("'meta' block"); seen_meta = True
             elif self.cur.kind == "KEYWORD" and self.cur.text in ("dna", "metrics"):
+                tok = self.cur
                 key = self.cur.text
                 self.i += 1
-                sections[key] = self.meta()
+                if key in sections:
+                    self.warn(tok, "duplicate-section", f"a second '{key}' block replaces the first; "
+                                                        "merge them into one block")
+                sections[key] = self.meta(f"'{key}' block")
             elif self.kw("gene"):
                 if self.peek().kind == "SYM" and self.peek().text == "{":
                     kv_genes.append(self.kvgene())
@@ -106,7 +121,11 @@ class Parser:
                     self.err("duplicate genome block")
                 genome = self.genome(kv_genes); seen_genome = True
             elif self.kw("fitness"):
-                fitness = self.expect("IDENT").text
+                tok = self.expect("IDENT")
+                if fitness_tok is not None:
+                    self.warn(tok, "duplicate-fitness", f"'fitness {tok.text}' replaces 'fitness "
+                                                        f"{fitness_tok.text}' declared at {fitness_tok.pos}")
+                fitness, fitness_tok = tok.text, tok
                 self.accept("SYM", ";")
             else:
                 self.err("expected meta, gene, genome or fitness")
@@ -114,7 +133,8 @@ class Parser:
             raise ParseError(f"{start.pos}: organism '{name}' has no genome block")
         self.expect("EOF")
         return A.Organism(name=name, meta=meta, genes=genes, genome=genome, fitness=fitness,
-                          pos=start.pos, kv_genes=kv_genes, sections=sections)
+                          pos=start.pos, kv_genes=kv_genes, sections=sections,
+                          parse_warnings=list(self.warnings))
 
     def key(self) -> str:
         """A key in a kv block: identifiers and keywords are both allowed (``metrics: [...]``)."""
@@ -135,7 +155,9 @@ class Parser:
             out = []
             while not self.accept("SYM", "]"):
                 out.append(self.value())
-                self.accept("SYM", ",")
+                if not self.accept("SYM", ",") and not (self.cur.kind == "SYM" and self.cur.text == "]"):
+                    self.warn(self.cur, "list-missing-comma",
+                              "list elements are not separated by ','; write a comma between them")
             return out
         if self.cur.kind == "IDENT":          # bare word value (legacy files)
             return self.expect("IDENT").text
@@ -144,21 +166,22 @@ class Parser:
     def kvgene(self) -> A.KVGene:
         pos = self.cur.pos
         name = self.expect("IDENT").text
-        self.expect("SYM", "{")
-        fields = {}
-        while not self.accept("SYM", "}"):
-            key = self.key()
-            self.expect("SYM", ":")
-            fields[key] = self.value()
-            self.accept("SYM", ",")
-        return A.KVGene(name, fields, pos)
+        return A.KVGene(name, self.meta(f"gene '{name}'"), pos)
 
-    def meta(self) -> dict:
+    def meta(self, where: str = "block") -> dict:
+        """A key-value block. A repeated key keeps its last value, as before, and now warns."""
         self.expect("SYM", "{")
         out = {}
+        first_pos = {}
         while not self.accept("SYM", "}"):
+            ktok = self.cur
             key = self.key()
             self.expect("SYM", ":")
+            if key in out:
+                self.warn(ktok, "duplicate-key", f"key '{key}' repeated in {where} (first at "
+                                                 f"{first_pos[key]}); the last value is kept")
+            else:
+                first_pos[key] = ktok.pos
             out[key] = self.value()
             self.accept("SYM", ",")
         return out
@@ -292,7 +315,7 @@ class Parser:
         t = self.cur
         if t.kind == "NUMBER":
             self.i += 1
-            exact_val, dim = parse_number_token_exact(t.text)
+            exact_val, dim = self._exact(t)
             return A.Const(float(exact_val), t.pos, exact=exact_val, dim=dim)
         if t.kind == "IDENT":
             self.i += 1
@@ -313,12 +336,19 @@ class Parser:
         self.err("expected an expression")
 
     # --- literals -----------------------------------------------------------
+    def _exact(self, t: Token):
+        """Exact value of a NUMBER token; an invalid numeral is a TimingError located at the token."""
+        try:
+            return parse_number_token_exact(t.text)
+        except TimingError as e:
+            raise TimingError(f"{t.pos}: {e}") from e
+
     def _number(self, t: Token) -> float:
-        exact_val, _ = parse_number_token_exact(t.text)
+        exact_val, _ = self._exact(t)
         return float(exact_val)
 
     def _int(self, t: Token) -> int:
-        exact_val, dim = parse_number_token_exact(t.text)
+        exact_val, dim = self._exact(t)
         if dim == "duration" or exact_val.denominator != 1:
             self.err("expected an integer", t)
         return int(exact_val.numerator)

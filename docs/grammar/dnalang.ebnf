@@ -40,7 +40,7 @@ STRING = '"' , { ? any character except '"' and newline ? } , '"' ;
    "e"/"E", then takes any letters that follow as a unit. Letters that are not a unit are a
    LexError ("unknown unit"). The numeral is validated later, when the parser reads the token,
    by timing.parse_number_token_exact (Python Decimal syntax); an invalid numeral such as
-   "1.2.3" or "1e" raises TimingError, currently without a line:col position. Values are
+   "1.2.3" or "1e" raises TimingError prefixed with the token's line:col. Values are
    exact rationals; a unit makes the value a duration in seconds. *)
 NUMBER  = numeral , [ unit ] ;
 numeral = ( digit | "." , digit ) , { digit | "." | "e" | "E" | sign_after_exponent } ;
@@ -141,14 +141,18 @@ primary = NUMBER
 (* ===================================================================== *)
 
 (* Each item below is what the code does today. tests/test_grammar_conformance.py pins it so that
-   a change is deliberate. Whether each should become an error is an open language decision.
+   a change is deliberate. Since stage S1, A1-A4 keep their result but the parser records a
+   source-located warning on Organism.parse_warnings, which sema.check reports (warning code in
+   brackets); a later release may make them errors. A5 is an error with a position.
 
-   A1  Two meta blocks: the second replaces the first, silently.
-   A2  A repeated key inside one block (meta, dna, metrics, key-value gene): the last value wins,
-       silently.
-   A3  Two fitness declarations: the last wins, silently.
-   A4  List elements need no separating commas ([1 2 3] = [1, 2, 3]); a trailing comma is allowed.
-   A5  An invalid numeral raises TimingError without a source position.
+   A1  Two meta blocks: the second replaces the first [duplicate-meta]. A repeated dna or
+       metrics block likewise [duplicate-section].
+   A2  A repeated key inside one block (meta, dna, metrics, key-value gene): the last value wins
+       [duplicate-key].
+   A3  Two fitness declarations: the last wins [duplicate-fitness].
+   A4  List elements need no separating commas ([1 2 3] = [1, 2, 3]) [list-missing-comma]; a
+       trailing comma is allowed without a warning.
+   A5  An invalid numeral raises TimingError, prefixed with its line:col.
    A6  Gate names are case-sensitive while keywords are case-insensitive.
    A7  Strings have no escape sequences, so a value cannot contain a double quote.
    A8  Non-ASCII letters are accepted in identifiers.
