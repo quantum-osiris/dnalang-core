@@ -1,4 +1,4 @@
-"""dnalang CLI: parse | check | lower | qasm | run | rules | regulation | ir | verify-ledger | trace-lineage"""
+"""dnalang CLI: parse | check | types | lower | qasm | run | rules | regulation | ir | verify-ledger | trace-lineage"""
 from __future__ import annotations
 
 import argparse
@@ -60,7 +60,7 @@ def main(argv=None):
 def _main(argv=None):
     ap = argparse.ArgumentParser(prog="dnalang")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("parse", "check", "lower", "qasm", "run", "rules", "regulation", "ir"):
+    for name in ("parse", "check", "types", "lower", "qasm", "run", "rules", "regulation", "ir"):
         p = sub.add_parser(name); p.add_argument("file")
         if name == "run":
             p.add_argument("--shots", type=int, default=1024); p.add_argument("--seed", type=int)
@@ -167,6 +167,13 @@ def _main(argv=None):
     if a.cmd == "parse":
         print(f"organism {org.name}: {len(org.genes)} circuit genes, {len(org.rules)} rule genes, "
               f"{len(org.regulators)} regulator genes, {len(org.genome)} instances, meta={org.meta}"); return 0
+    if a.cmd == "types":
+        from .typecheck import typecheck
+        rep = typecheck(org)
+        print(json.dumps(rep.to_dict(), indent=1, sort_keys=True, ensure_ascii=False))
+        for i in rep.issues:
+            print("error:", i, file=sys.stderr)
+        return 0 if rep.ok else 1
     d = check(org)
     for w in d.warnings: print("warning:", w)
     for e in d.errors: print("error:", e)

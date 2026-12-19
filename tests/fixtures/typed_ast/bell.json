@@ -1,0 +1,56 @@
+{
+ "genes": [
+  {
+   "body": [
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "a"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "cx",
+     "qubits": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "cbit": "ca",
+     "kind": "measure",
+     "qubit": "a"
+    },
+    {
+     "cbit": "cb",
+     "kind": "measure",
+     "qubit": "b"
+    }
+   ],
+   "name": "bell_pair",
+   "params": [],
+   "ports": [
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "args": [],
+   "gene": "bell_pair",
+   "qubits": [
+    0,
+    1
+   ]
+  }
+ ],
+ "issues": [],
+ "lang_version": "0.4",
+ "ok": true,
+ "organism": "Bell",
+ "schema": "dnalang.typed_ast.v1"
+}

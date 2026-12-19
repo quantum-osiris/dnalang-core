@@ -1,0 +1,161 @@
+{
+ "genes": [
+  {
+   "body": [
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "q0"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "cx",
+     "qubits": [
+      "q0",
+      "q1"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "cx",
+     "qubits": [
+      "q1",
+      "q2"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "cx",
+     "qubits": [
+      "q2",
+      "q3"
+     ]
+    }
+   ],
+   "name": "prep",
+   "params": [],
+   "ports": [
+    "q0",
+    "q1",
+    "q2",
+    "q3"
+   ]
+  },
+  {
+   "body": [
+    {
+     "args": [
+      {
+       "expr": "(0 - phi)",
+       "type": "Scalar"
+      }
+     ],
+     "kind": "gate",
+     "op": "rz",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "cbit": "c",
+     "kind": "measure",
+     "qubit": "q"
+    }
+   ],
+   "name": "readout",
+   "params": [
+    {
+     "declared": "angle",
+     "name": "phi",
+     "type": "Scalar"
+    }
+   ],
+   "ports": [
+    "q"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "args": [],
+   "gene": "prep",
+   "qubits": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "(pi() / 4)",
+     "param": "phi",
+     "type": "Scalar"
+    }
+   ],
+   "gene": "readout",
+   "qubits": [
+    0
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "(pi() / 4)",
+     "param": "phi",
+     "type": "Scalar"
+    }
+   ],
+   "gene": "readout",
+   "qubits": [
+    1
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "(pi() / 4)",
+     "param": "phi",
+     "type": "Scalar"
+    }
+   ],
+   "gene": "readout",
+   "qubits": [
+    2
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "(pi() / 4)",
+     "param": "phi",
+     "type": "Scalar"
+    }
+   ],
+   "gene": "readout",
+   "qubits": [
+    3
+   ]
+  }
+ ],
+ "issues": [],
+ "lang_version": "0.4",
+ "ok": true,
+ "organism": "GHZ4",
+ "schema": "dnalang.typed_ast.v1"
+}
