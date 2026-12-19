@@ -117,11 +117,12 @@ parameters are listed as not audited (a delay is the identity without noise); ci
 ## CLI
 
 ```
-dnalang parse | check | lower | qasm | run | rules | regulation | ir FILE     dnalang verify-ledger PATH
+dnalang parse | check | types | lower | qasm | run | rules | regulation | ir FILE     dnalang verify-ledger PATH
 dnalang check FILE --invariance [--max-qubits N]
 ```
 
-`ir` prints every target the organism supports with its hash. What the language does **not**
+`ir` prints every target the organism supports with its hash. `types` prints the typed AST and
+names any violated typing rule (see [TYPING.md](TYPING.md)). What the language does **not**
 do: it has no runtime semantics of its own for rule or regulator genes — those belong to
 the consumer (`organism_sim`) — and it does not accept the prose/pseudo-code blocks found in
 some 2025 files (`LIFECYCLE { while (...) {...} }`); those are outside the language.

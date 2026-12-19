@@ -1,0 +1,417 @@
+{
+ "genes": [
+  {
+   "body": [
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 16)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 16)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "cbit": "c",
+     "kind": "measure",
+     "qubit": "q"
+    }
+   ],
+   "name": "xy4x2",
+   "params": [
+    {
+     "declared": "duration",
+     "name": "T",
+     "type": "Duration"
+    }
+   ],
+   "ports": [
+    "q"
+   ]
+  },
+  {
+   "body": [
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "X",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "duration": {
+      "expr": "(T / 8)",
+      "type": "Duration"
+     },
+     "kind": "wait",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "kind": "echo",
+     "pauli": "Y",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "args": [],
+     "kind": "gate",
+     "op": "h",
+     "qubits": [
+      "q"
+     ]
+    },
+    {
+     "cbit": "c",
+     "kind": "measure",
+     "qubit": "q"
+    }
+   ],
+   "name": "xy4x2_stag",
+   "params": [
+    {
+     "declared": "duration",
+     "name": "T",
+     "type": "Duration"
+    }
+   ],
+   "ports": [
+    "q"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "args": [
+    {
+     "expr": "1/62500 s",
+     "param": "T",
+     "type": "Duration"
+    }
+   ],
+   "gene": "xy4x2",
+   "qubits": [
+    0
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "1/62500 s",
+     "param": "T",
+     "type": "Duration"
+    }
+   ],
+   "gene": "xy4x2_stag",
+   "qubits": [
+    1
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "1/62500 s",
+     "param": "T",
+     "type": "Duration"
+    }
+   ],
+   "gene": "xy4x2",
+   "qubits": [
+    2
+   ]
+  },
+  {
+   "args": [
+    {
+     "expr": "1/62500 s",
+     "param": "T",
+     "type": "Duration"
+    }
+   ],
+   "gene": "xy4x2_stag",
+   "qubits": [
+    3
+   ]
+  }
+ ],
+ "issues": [],
+ "lang_version": "0.4",
+ "ok": true,
+ "organism": "StaggeredXY4",
+ "schema": "dnalang.typed_ast.v1"
+}
