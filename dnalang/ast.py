@@ -155,6 +155,8 @@ class Organism:
     # source-located warnings the parser raised for input it accepted but resolved silently before
     # (repeated blocks, keys or fitness; list elements without commas). sema.check reports them.
     parse_warnings: List[str] = field(default_factory=list)
+    # language version from a leading `lang dna X.Y;` pragma; files without one are "0.4"
+    lang_version: str = "0.4"
 
     @property
     def rules(self) -> List[KVGene]:

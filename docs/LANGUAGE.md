@@ -47,6 +47,13 @@ Keywords are case-insensitive (`ORGANISM … GENOME { GENE … }` is accepted); 
 case-sensitive. Comments: `//` and `/* */`. Numbers may carry duration units `ns us ms s`.
 Gate spellings: `helix`=h, `bond`=cx, `twist`=rz, `fold`=ry, `splice`=rx, plus the plain names.
 
+## Language version
+
+A file may start with `lang dna 0.5;`. Without it a file is version 0.4 and parses exactly as
+before. Under 0.5, input that 0.4 accepts with a warning is an error: a second `meta`, `dna` or
+`metrics` block, a repeated key in a block or key-value gene, a second `fitness`, and list
+elements without commas. `lang` is not a keyword; it is recognized only at the start of a file.
+
 ## Key-value gene fields
 
 | field | rule | regulator | meaning |
