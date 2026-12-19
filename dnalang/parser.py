@@ -28,6 +28,7 @@ parser and the lexer to it. The summary below is informal.
 """
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from typing import List, Optional
 
@@ -36,6 +37,13 @@ from .lexer import GATE_ALIASES, Token, tokenize
 from .timing import TimingError, parse_number_token_exact
 
 _UNIT = {"ns": 1e-9, "us": 1e-6, "ms": 1e-3, "s": 1.0}
+
+# Language versions a `lang dna X.Y;` pragma may name. A file without a pragma is DEFAULT_VERSION and
+# parses exactly as before the pragma existed. Under STRICT_VERSIONS, input that the default version
+# accepts with a warning (repeated blocks, keys or fitness; list elements without commas) is an error.
+DEFAULT_VERSION = "0.4"
+SUPPORTED_VERSIONS = ("0.4", "0.5")
+STRICT_VERSIONS = ("0.5",)
 
 
 class ParseError(Exception):
@@ -47,9 +55,30 @@ class Parser:
         self.toks = tokens
         self.i = 0
         self.warnings: List[str] = []
+        self.version = DEFAULT_VERSION
 
     def warn(self, tok: Token, code: str, msg: str) -> None:
+        if self.version in STRICT_VERSIONS:
+            raise ParseError(f"{tok.pos}: {code}: {msg} (an error under 'lang dna {self.version}')")
         self.warnings.append(f"{tok.pos}: {code}: {msg}")
+
+    def pragma(self) -> None:
+        """Optional leading `lang dna X.Y;`. `lang` is matched contextually, not as a keyword, so it
+        stays usable as an identifier everywhere else."""
+        t = self.cur
+        if not (t.kind == "IDENT" and t.text.lower() == "lang"):
+            return
+        self.i += 1
+        if not self.kw("dna"):
+            self.err("expected 'dna' after 'lang'")
+        v = self.cur
+        if v.kind != "NUMBER" or not re.fullmatch(r"\d+\.\d+", v.text):
+            self.err("expected a language version such as 0.5")
+        if v.text not in SUPPORTED_VERSIONS:
+            self.err(f"unsupported language version {v.text}; supported: {', '.join(SUPPORTED_VERSIONS)}", v)
+        self.i += 1
+        self.expect("SYM", ";")
+        self.version = v.text
 
     # --- helpers ----------------------------------------------------------
     @property
@@ -81,6 +110,7 @@ class Parser:
 
     # --- grammar ------------------------------------------------------------
     def organism(self) -> A.Organism:
+        self.pragma()
         start = self.cur
         if not self.kw("organism"):
             self.err("expected 'organism'")
@@ -134,7 +164,7 @@ class Parser:
         self.expect("EOF")
         return A.Organism(name=name, meta=meta, genes=genes, genome=genome, fitness=fitness,
                           pos=start.pos, kv_genes=kv_genes, sections=sections,
-                          parse_warnings=list(self.warnings))
+                          parse_warnings=list(self.warnings), lang_version=self.version)
 
     def key(self) -> str:
         """A key in a kv block: identifiers and keywords are both allowed (``metrics: [...]``)."""

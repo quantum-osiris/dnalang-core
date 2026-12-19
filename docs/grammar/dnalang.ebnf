@@ -70,8 +70,17 @@ gate_name = "helix" | "bond" | "twist" | "fold" | "splice"
 (* 2. Syntax (dnalang/parser.py)                                         *)
 (* ===================================================================== *)
 
-(* A file holds exactly one organism. Text after its closing brace is a ParseError. *)
-file     = organism , EOF ;
+(* A file holds exactly one organism, optionally preceded by a language-version pragma. Text after
+   the organism's closing brace is a ParseError. *)
+file     = [ pragma ] , organism , EOF ;
+
+(* "lang" is matched contextually (case-insensitive) only in this position; it is not a keyword and
+   stays a valid identifier elsewhere. The version must be one of 0.4 and 0.5 (anything else is a
+   ParseError). A file without a pragma is version 0.4 and parses exactly as before the pragma
+   existed. Under 0.5 the cases A1-A4 in section 4, which 0.4 accepts with a warning, are
+   ParseErrors carrying the same warning code. *)
+pragma   = "lang" , "dna" , version , ";" ;
+version  = ? NUMBER token of the form digits "." digits, with no unit ? ;
 
 (* Items may appear in any order and repeat, subject to the well-formedness rules in section 3. *)
 organism = "organism" , IDENT , "{" , { item } , "}" ;
@@ -143,7 +152,8 @@ primary = NUMBER
 (* Each item below is what the code does today. tests/test_grammar_conformance.py pins it so that
    a change is deliberate. Since stage S1, A1-A4 keep their result but the parser records a
    source-located warning on Organism.parse_warnings, which sema.check reports (warning code in
-   brackets); a later release may make them errors. A5 is an error with a position.
+   brackets). Under 'lang dna 0.5;' A1-A4 are ParseErrors with the same code. A5 is an error
+   with a position in every version.
 
    A1  Two meta blocks: the second replaces the first [duplicate-meta]. A repeated dna or
        metrics block likewise [duplicate-section].
