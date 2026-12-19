@@ -58,6 +58,12 @@ elements without commas. Version 0.5 also lexes strictly: identifiers and number
 comments may still contain any character. `lang` is not a keyword; it is recognized only at the
 start of a file.
 
+Under 0.5, regulator triggers also keep the case of names: `on_signal Sig` listens for `Sig`
+(0.4 lower-cases it to `sig`, which an emitted `Sig` never matches) and `after g0` refers to
+gene `g0` exactly (0.4 upper-cases it to `G0`). Trigger keywords and `when` metrics stay
+case-insensitive. The lowered `RegulatoryGraph` records this as `case_sensitive_names: true`;
+graphs from 0.4 files serialise and hash exactly as before.
+
 ## Key-value gene fields
 
 | field | rule | regulator | meaning |

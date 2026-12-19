@@ -27,8 +27,19 @@ class Trigger:
     value: float = 0.0
 
     @classmethod
-    def parse(cls, text: str) -> "Trigger":
-        t = " ".join(text.strip().lower().split())
+    def parse(cls, text: str, *, fold_case: bool = True) -> "Trigger":
+        """Parse a trigger. Keywords and ``when`` metrics are case-insensitive. By default
+        the whole trigger is also lower-cased, so ``on_signal Sig`` listens for ``sig``
+        and ``after g0`` refers to ``G0`` (the behaviour up to ``lang dna 0.4``). With
+        ``fold_case=False`` (``lang dna 0.5``) signal names and gene ids keep their case."""
+        raw = " ".join(text.strip().split())
+        t = raw.lower()
+        if not fold_case:
+            head, _, rest = raw.partition(" ")
+            if head.lower() == "after" and rest:
+                return cls("after", ref=rest)
+            if head.lower() == "on_signal" and rest:
+                return cls("signal", ref=rest)
         if t in ("on_genesis", "genesis"):
             return cls("genesis")
         if t in ("continuous", "on_tick", "always"):

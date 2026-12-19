@@ -67,10 +67,19 @@ class RegulatoryGraph:
     organism: str
     regulators: List[Regulator] = field(default_factory=list)
     order: List[str] = field(default_factory=list)      # topological expression order
+    # lang dna 0.5: signal names and gene ids in triggers keep their case. The key is only
+    # serialised when true, so graphs from earlier versions keep their canonical form and hash.
+    case_sensitive_names: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"organism": self.organism, "order": list(self.order),
-                "regulators": [asdict(r) for r in self.regulators]}
+        d = {"organism": self.organism, "order": list(self.order),
+             "regulators": [asdict(r) for r in self.regulators]}
+        if self.case_sensitive_names:
+            d["case_sensitive_names"] = True
+        return d
+
+    def trigger(self, regulator: "Regulator") -> Trigger:
+        return Trigger.parse(regulator.trigger, fold_case=not self.case_sensitive_names)
 
     def to_json(self) -> str:
         return json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"))
@@ -118,13 +127,15 @@ def lower_regulation(org: A.Organism) -> RegulatoryGraph:
     regs = org.regulators
     if not regs:
         raise LowerError(f"organism '{org.name}' has no regulator genes")
-    out = RegulatoryGraph(org.name)
+    from .parser import STRICT_VERSIONS
+    fold = getattr(org, "lang_version", None) not in STRICT_VERSIONS
+    out = RegulatoryGraph(org.name, case_sensitive_names=not fold)
     ids: Dict[str, Regulator] = {}
     for i, g in enumerate(org.kv_genes):
         if g.kind != "regulator":
             continue
         try:
-            trig = Trigger.parse(str(g.get("trigger"))).render()
+            trig = Trigger.parse(str(g.get("trigger")), fold_case=fold).render()
         except ValueError as e:
             raise LowerError(f"{g.pos}: gene '{g.name}': {e}")
         r = Regulator(_gene_id(g, i), g.name, trig, _action(g),
@@ -138,7 +149,7 @@ def lower_regulation(org: A.Organism) -> RegulatoryGraph:
         for d in r.dependencies:
             if d not in ids:
                 raise LowerError(f"regulator '{r.name}' depends on unknown gene '{d}'")
-        t = Trigger.parse(r.trigger)
+        t = out.trigger(r)
         if t.kind == "after" and t.ref not in ids:
             raise LowerError(f"regulator '{r.name}' trigger refers to unknown gene '{t.ref}'")
     # topological order over dependencies; cycles are errors
