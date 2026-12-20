@@ -1,0 +1,18 @@
+// Research candidate; ideal reference only.
+organism zz_ramsey_40_c0_X {
+  gene prep() on q0, q1 {
+    helix q0;
+    bond q0, q1;
+    twist(0.4) q1;
+    bond q0, q1;
+    helix q0;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    prep() @ [0, 1];
+    readout() @ [0];
+    readout() @ [1];
+  }
+}

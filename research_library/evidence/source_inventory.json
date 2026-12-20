@@ -1,0 +1,330 @@
+[
+  {
+    "path": "original/bell.dna",
+    "sha256": "76b46a09124517667733157c90152ffc83ebe575aee7f9d449af58d27d94c9bd",
+    "aliases": [
+      "bell.dna"
+    ]
+  },
+  {
+    "path": "original/dd_staggered_xy4.dna",
+    "sha256": "e6089fb4806e7ba3e5700cda59f93e6d0793ee13c3fb7c6e219d8b76557be8e6",
+    "aliases": [
+      "dd_staggered_xy4(1).dna",
+      "dd_staggered_xy4.dna"
+    ]
+  },
+  {
+    "path": "original/ghz.dna",
+    "sha256": "abdcc81ba66aa63ed2dffcf6b52278af59fc01600568130c118c29ba6fabc1fe",
+    "aliases": [
+      "ghz(1).dna",
+      "ghz.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n0.dna",
+    "sha256": "17504ebb5a9c0b32517bcabbec92240a228feb17ab36b5f880efbf7e61a3fe3b",
+    "aliases": [
+      "np01_across_n0.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n1.dna",
+    "sha256": "7b4f13c2e8eeeac4d59980b5dbf94afd060a71365f56f35282d7616445757727",
+    "aliases": [
+      "np01_across_n1(1).dna",
+      "np01_across_n1.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n2.dna",
+    "sha256": "9840d8a47b4da366c49ca48d63de22a292336df7d20171485763918177cad22d",
+    "aliases": [
+      "np01_across_n2.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n3.dna",
+    "sha256": "5b65301dbcfa1656996b8634ebfb70494d610016e2055a06bc2d9482a269b0ab",
+    "aliases": [
+      "np01_across_n3(1).dna",
+      "np01_across_n3.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n4.dna",
+    "sha256": "284c0d3020542f76fdb4cfe67becf309573ffea47f582a2242cf9d612be77e5a",
+    "aliases": [
+      "np01_across_n4.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n5.dna",
+    "sha256": "e731fcc2487c2ae54b9abcfad13def718ca306b99408103995f8771f252cb838",
+    "aliases": [
+      "np01_across_n5.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n6.dna",
+    "sha256": "6a5da0a0e7ca052b32f148e6bf59bc5bab4ec6e9514b0f7002bbc1130eece793",
+    "aliases": [
+      "np01_across_n6.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n7.dna",
+    "sha256": "d564ce3690eab2d4c09a631f1a1e3adf8933336e7d31c2d21d3ed04633e66934",
+    "aliases": [
+      "np01_across_n7(1).dna",
+      "np01_across_n7.dna"
+    ]
+  },
+  {
+    "path": "original/np01_across_n8.dna",
+    "sha256": "7369eea1cb8f4098695d51731560b3418d9db6f99b5f2464f751735216bea027",
+    "aliases": [
+      "np01_across_n8.dna"
+    ]
+  },
+  {
+    "path": "programs/np01_program.dna",
+    "sha256": "d888453abe60c2b3bc6713d9012a1f5661e5d0627e3c6e93593cff820a9dd22d",
+    "aliases": [
+      "np01_program.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n0.dna",
+    "sha256": "5a481b718187a3e579b3020c5be9db85997917d8ec2c4bfbf58b3693a04eb2be",
+    "aliases": [
+      "np01_within_n0.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n1.dna",
+    "sha256": "79195d5a92d461ee45c3562247566bcd712e8ae7f0a3cd9eed59691921af20bf",
+    "aliases": [
+      "np01_within_n1.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n2.dna",
+    "sha256": "886fdff368f815b84ab3cd511e3d3f5b545079024ac9c699041caef36be86005",
+    "aliases": [
+      "np01_within_n2.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n3.dna",
+    "sha256": "3f53cc727eb022616c47c607e68a0928bfe3c144065d58e15edeff4ff6ff01aa",
+    "aliases": [
+      "np01_within_n3.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n4.dna",
+    "sha256": "dbd1259394ecb1ef929d17cb6a7f34aadffb54922dd03429635e01f5b4fc73f0",
+    "aliases": [
+      "np01_within_n4.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n5.dna",
+    "sha256": "2532f22f747f297e14140c71ff74fab6304ba36b81d7da76123ee4e44682a1bf",
+    "aliases": [
+      "np01_within_n5.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n6.dna",
+    "sha256": "198fe050b837d83dee695f00b4c7d3df5234cd7557aab8b99d8cff446abe39d9",
+    "aliases": [
+      "np01_within_n6.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n7.dna",
+    "sha256": "0483b07ad7e673a01c8a4a823dd37e7f9fcf3c7cfce0580fa1a826802bbbf616",
+    "aliases": [
+      "np01_within_n7.dna"
+    ]
+  },
+  {
+    "path": "original/np01_within_n8.dna",
+    "sha256": "80f466e8b624493eef91c67158381966505745a202db9c179d6c8ad7d1c772ae",
+    "aliases": [
+      "np01_within_n8.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t0.dna",
+    "sha256": "5fb9efeefa5edc956889e1bcdb8535786abe237ea0970391234af15df8990cf0",
+    "aliases": [
+      "np02_control_t0.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t1.dna",
+    "sha256": "8045ec33c5f577278f72809002c7361ff02d4c8c06ebf341d4bb3f9e1b436972",
+    "aliases": [
+      "np02_control_t1.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t10.dna",
+    "sha256": "4f6f5b05af567ae380d76d3a22001a4d71096cd8bef200a219098765f6b77994",
+    "aliases": [
+      "np02_control_t10.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t2.dna",
+    "sha256": "ab68c7a5a098aa0e9a01b01d203d453e6b3ba308ac3a6d07f363ac1a29681b96",
+    "aliases": [
+      "np02_control_t2.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t3.dna",
+    "sha256": "9ee46bc8931e0afa07235040adafd8a6515c19d94a7c99cd8459a3d257cf8f70",
+    "aliases": [
+      "np02_control_t3.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t4.dna",
+    "sha256": "d3e1c72ad2ac4812cac38cb34c5d35071ac57f1d0c4e9f70464ceeab797f962c",
+    "aliases": [
+      "np02_control_t4(1).dna",
+      "np02_control_t4.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t5.dna",
+    "sha256": "f17162599747a7e590b68a83ce0ebdfe1fa120533679b8fa9795e980f02438f5",
+    "aliases": [
+      "np02_control_t5(1).dna",
+      "np02_control_t5.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t6.dna",
+    "sha256": "174e24e24acf5bfc5a9c4f6a1840f0abbe660629b19d2025e90a910e35a20253",
+    "aliases": [
+      "np02_control_t6.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t7.dna",
+    "sha256": "69e78a6b34210b7985de5c56a560fc8812045169a721db718bff8389a12e789f",
+    "aliases": [
+      "np02_control_t7.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t8.dna",
+    "sha256": "3e8571f5f1784f75c0c4588259865da6ade74f22e9083a18e7bd195951b6be2d",
+    "aliases": [
+      "np02_control_t8.dna"
+    ]
+  },
+  {
+    "path": "original/np02_control_t9.dna",
+    "sha256": "8305928b04ea3eb753a0930b4c840bf3bd46e4cbf5d4d7b2ea9b6411d32cccfc",
+    "aliases": [
+      "np02_control_t9.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t0.dna",
+    "sha256": "e42395b164185a4dba20817d9e2dfb8407514ec861ebeb07c56d4f13685fdfe6",
+    "aliases": [
+      "np02_interacting_t0.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t1.dna",
+    "sha256": "49213df8ab73c5b0346085ec241f057227e0ceffb4293a02351cdfd89bd6d8be",
+    "aliases": [
+      "np02_interacting_t1(1).dna",
+      "np02_interacting_t1.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t10.dna",
+    "sha256": "2a6709cb8a6da46f3ca3588e53e83e8c25be0be7c2259652938195edb3e87e68",
+    "aliases": [
+      "np02_interacting_t10(1).dna",
+      "np02_interacting_t10.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t2.dna",
+    "sha256": "bc50a17e1a679f32efadad9100bd7b042a8cbaf1aa19b361bd664ef156904b3a",
+    "aliases": [
+      "np02_interacting_t2(1).dna",
+      "np02_interacting_t2.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t3.dna",
+    "sha256": "adb56f741eb0a65627795935e1919405cceebb6c00836a663913e19e203617a2",
+    "aliases": [
+      "np02_interacting_t3(1).dna",
+      "np02_interacting_t3.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t4.dna",
+    "sha256": "3016df8e76f0f45b02230ca2cda69d0529d99a01d7a1cf20cfabaed076d5eae1",
+    "aliases": [
+      "np02_interacting_t4.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t5.dna",
+    "sha256": "ba95bb9592888b1e5d04ea7392fcf17a680054f79def18e32ff5d396f9f1276e",
+    "aliases": [
+      "np02_interacting_t5.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t6.dna",
+    "sha256": "5151f7aae46af39bb30985bfa40b0258f83a59eac801d60131f03ca6b5d38003",
+    "aliases": [
+      "np02_interacting_t6.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t7.dna",
+    "sha256": "4be7e555371798540f752172f675c12b8170da4007fa507e1e3f3306d9903626",
+    "aliases": [
+      "np02_interacting_t7(1).dna",
+      "np02_interacting_t7.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t8.dna",
+    "sha256": "2a2eae6d66858034762471064a5f4f0e40d5a098b503780b1e1dc9b7435a3185",
+    "aliases": [
+      "np02_interacting_t8.dna"
+    ]
+  },
+  {
+    "path": "original/np02_interacting_t9.dna",
+    "sha256": "edf9c3f9d08571aee04a9ca9f1aa52d955580010e20f7d12efe891db0bf1d441",
+    "aliases": [
+      "np02_interacting_t9.dna"
+    ]
+  },
+  {
+    "path": "programs/np02_program.dna",
+    "sha256": "e40ef83eaa6f25e6819a3635f81478318e441cda61f6ad0aa36eec4ffdf1975f",
+    "aliases": [
+      "np02_program(1).dna",
+      "np02_program.dna"
+    ]
+  }
+]

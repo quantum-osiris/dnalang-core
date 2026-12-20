@@ -1,0 +1,27 @@
+// GHZ population or X parity measurement; ideal parity +1 in X basis.
+organism ghz8_z {
+  gene prep() on q0, q1, q2, q3, q4, q5, q6, q7 {
+    helix q0;
+    bond q0, q1;
+    bond q1, q2;
+    bond q2, q3;
+    bond q3, q4;
+    bond q4, q5;
+    bond q5, q6;
+    bond q6, q7;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    prep() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    readout() @ [0];
+    readout() @ [1];
+    readout() @ [2];
+    readout() @ [3];
+    readout() @ [4];
+    readout() @ [5];
+    readout() @ [6];
+    readout() @ [7];
+  }
+}

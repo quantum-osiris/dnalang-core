@@ -1,0 +1,33 @@
+// Research candidate; ideal reference only.
+organism rep5_syndrome_clean {
+  gene prep() on q0, q1, q2, q3, q4, q5, q6, q7, q8 {
+    helix q0;
+    bond q0, q1;
+    bond q1, q2;
+    bond q2, q3;
+    bond q3, q4;
+    bond q0, q5;
+    bond q1, q5;
+    bond q1, q6;
+    bond q2, q6;
+    bond q2, q7;
+    bond q3, q7;
+    bond q3, q8;
+    bond q4, q8;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    prep() @ [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    readout() @ [0];
+    readout() @ [1];
+    readout() @ [2];
+    readout() @ [3];
+    readout() @ [4];
+    readout() @ [5];
+    readout() @ [6];
+    readout() @ [7];
+    readout() @ [8];
+  }
+}

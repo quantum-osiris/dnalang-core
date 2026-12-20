@@ -1,0 +1,62 @@
+// dialect: E (DNA::}AI{::Lang 0.1 document). Check: python3 dna_lang.py validate experiments/np_pathway/np02_program.dna
+organism np02_dtc {
+  meta {
+    schema "dna-lang/0.1"
+    title "NP-02: period doubling in a disordered kicked Ising chain"
+    description """
+      Rung 2 of docs/research/DNALANG_PHYSICS_PATHWAY.md.
+      An 8-qubit chain is kicked by an imperfect flip (0.9 pi) every period.
+      With disordered ZZ interactions the response should stay locked at twice
+      the drive period; the control replaces every ZZ rotation by an identity
+      of the same two CX gates, so it has the same gate noise and no interaction.
+      Circuits: experiments/np_pathway/circuits/np02_*.dna (dialect B).
+      Preregistration: experiments/np_pathway/NP02_PRE_REGISTRATION.md.
+      """
+  }
+  identity {
+    organism_id "urn:osiris:experiment:np02-dtc"
+    species "physics_rung"
+    generation 0
+  }
+  intent {
+    objective "Test whether interactions lock the subharmonic response of a kicked Ising chain against an imperfect flip on hardware"
+    success [
+      "the interacting autocorrelator is at least 0.25 at every period up to t = 10",
+      "the noise-matched control autocorrelator is at most -0.10 at t = 10",
+      "the mean interacting-minus-control gap over t = 6..10 is at least 0.40",
+    ]
+  }
+  constraints {
+    require ["operator_submits_hardware", "preregistration_committed", "simulator_prediction_frozen"]
+    prohibit ["hardware_label_on_simulator_result", "threshold_change_after_data"]
+    allowed_roots ["experiments/np_pathway"]
+    protected_paths ["experiments/np_pathway/circuits", "experiments/np_pathway/predictions.json"]
+  }
+  capability check_predictions {
+    class "execution"
+    authority "sandbox_only"
+    description "Regenerate circuits and predictions offline and compare (CLASSICAL_SIMULATOR)"
+    profile "np_pathway_check"
+    limits {
+      wall_seconds 600
+      memory_mb 2048
+      network "deny"
+      native_execution "deny"
+    }
+  }
+  evidence frozen_prediction {
+    kind "hypothesis"
+    statement "Exact simulation of the 22 NP-02 circuits as written gives an interacting autocorrelator of 0.632 at t = 10 (never below 0.560) against -0.357 for the noise-matched control"
+    refs ["dna:sha256:f58903d079d6b402dfeec0b0c7d34296b54d799e72dddb3b6be73e1e5ec2358c"]
+  }
+  evidence coherent_flip_error {
+    kind "failure_pattern"
+    statement "A coherent over-rotation of the flip toward pi pushes both arms toward +1 and would mimic locking; the control endpoint catches it, because the control then fails to turn negative"
+    refs []
+  }
+  evidence small_chain_caveat {
+    kind "failure_pattern"
+    statement "At 8 sites and 10 periods, locking can also come from slow single-sample dynamics rather than a stable phase; a phase claim needs the scaling rung (several sizes, disorder samples and longer times)"
+    refs []
+  }
+}

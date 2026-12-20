@@ -1,0 +1,18 @@
+// Research candidate; ideal reference only.
+organism bell_historical_bad_XX {
+  gene prep() on q0, q1 {
+    helix q0;
+    helix q1;
+    bond q0, q1;
+    helix q0;
+    helix q1;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    prep() @ [0, 1];
+    readout() @ [0];
+    readout() @ [1];
+  }
+}

@@ -1,0 +1,19 @@
+// Research candidate; ideal reference only.
+organism ghz_tree_4_Z {
+  gene prep() on q0, q1, q2, q3 {
+    helix q0;
+    bond q0, q1;
+    bond q0, q2;
+    bond q1, q3;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    prep() @ [0, 1, 2, 3];
+    readout() @ [0];
+    readout() @ [1];
+    readout() @ [2];
+    readout() @ [3];
+  }
+}
