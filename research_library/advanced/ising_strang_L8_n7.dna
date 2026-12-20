@@ -1,0 +1,75 @@
+// Symmetric ZZ/2-X-ZZ/2 splitting; J=1 h=2 dt=0.1, open chain.
+organism ising_strang_L8_n7 {
+  gene step() on q0, q1, q2, q3, q4, q5, q6, q7 {
+    bond q0, q1;
+    twist(-0.1000) q1;
+    bond q0, q1;
+    bond q2, q3;
+    twist(-0.1000) q3;
+    bond q2, q3;
+    bond q4, q5;
+    twist(-0.1000) q5;
+    bond q4, q5;
+    bond q6, q7;
+    twist(-0.1000) q7;
+    bond q6, q7;
+    bond q1, q2;
+    twist(-0.1000) q2;
+    bond q1, q2;
+    bond q3, q4;
+    twist(-0.1000) q4;
+    bond q3, q4;
+    bond q5, q6;
+    twist(-0.1000) q6;
+    bond q5, q6;
+    splice(-0.4000) q0;
+    splice(-0.4000) q1;
+    splice(-0.4000) q2;
+    splice(-0.4000) q3;
+    splice(-0.4000) q4;
+    splice(-0.4000) q5;
+    splice(-0.4000) q6;
+    splice(-0.4000) q7;
+    bond q0, q1;
+    twist(-0.1000) q1;
+    bond q0, q1;
+    bond q2, q3;
+    twist(-0.1000) q3;
+    bond q2, q3;
+    bond q4, q5;
+    twist(-0.1000) q5;
+    bond q4, q5;
+    bond q6, q7;
+    twist(-0.1000) q7;
+    bond q6, q7;
+    bond q1, q2;
+    twist(-0.1000) q2;
+    bond q1, q2;
+    bond q3, q4;
+    twist(-0.1000) q4;
+    bond q3, q4;
+    bond q5, q6;
+    twist(-0.1000) q6;
+    bond q5, q6;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    step() @ [0, 1, 2, 3, 4, 5, 6, 7];
+    readout() @ [0];
+    readout() @ [1];
+    readout() @ [2];
+    readout() @ [3];
+    readout() @ [4];
+    readout() @ [5];
+    readout() @ [6];
+    readout() @ [7];
+  }
+}

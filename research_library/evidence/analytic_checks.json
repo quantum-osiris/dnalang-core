@@ -1,0 +1,178 @@
+[
+  {
+    "test": "ghz12_x",
+    "pass": true
+  },
+  {
+    "test": "ghz12_z",
+    "pass": true
+  },
+  {
+    "test": "ghz4_x",
+    "pass": true
+  },
+  {
+    "test": "ghz4_z",
+    "pass": true
+  },
+  {
+    "test": "ghz8_x",
+    "pass": true
+  },
+  {
+    "test": "ghz8_z",
+    "pass": true
+  },
+  {
+    "test": "loschmidt_inverse_L6_n3",
+    "pass": true
+  },
+  {
+    "test": "loschmidt_inverse_L6_n7",
+    "pass": true
+  },
+  {
+    "test": "loschmidt_inverse_L8_n3",
+    "pass": true
+  },
+  {
+    "test": "loschmidt_inverse_L8_n7",
+    "pass": true
+  },
+  {
+    "test": "rep3_syndrome_clean",
+    "pass": true
+  },
+  {
+    "test": "rep3_syndrome_x0",
+    "pass": true
+  },
+  {
+    "test": "rep3_syndrome_x1",
+    "pass": true
+  },
+  {
+    "test": "rep3_syndrome_x2",
+    "pass": true
+  },
+  {
+    "test": "rep5_syndrome_clean",
+    "pass": true
+  },
+  {
+    "test": "rep5_syndrome_x0",
+    "pass": true
+  },
+  {
+    "test": "rep5_syndrome_x2",
+    "pass": true
+  },
+  {
+    "test": "rep5_syndrome_x4",
+    "pass": true
+  },
+  {
+    "test": "rep7_syndrome_clean",
+    "pass": true
+  },
+  {
+    "test": "rep7_syndrome_x0",
+    "pass": true
+  },
+  {
+    "test": "rep7_syndrome_x3",
+    "pass": true
+  },
+  {
+    "test": "rep7_syndrome_x6",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_0_c0_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_0_c0_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_0_c1_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_0_c1_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_20_c0_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_20_c0_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_20_c1_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_20_c1_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_40_c0_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_40_c0_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_40_c1_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_40_c1_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_80_c0_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_80_c0_Y",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_80_c1_X",
+    "pass": true
+  },
+  {
+    "test": "zz_ramsey_80_c1_Y",
+    "pass": true
+  },
+  {
+    "test": "Bell fidelity phi_plus",
+    "pass": true
+  },
+  {
+    "test": "Bell fidelity product_00",
+    "pass": true
+  },
+  {
+    "test": "Bell fidelity product_pp",
+    "pass": true
+  },
+  {
+    "test": "Bell fidelity historical_bad",
+    "pass": true
+  },
+  {
+    "test": "NP01 peak index",
+    "pass": true
+  },
+  {
+    "test": "NP02 endpoint",
+    "pass": true
+  }
+]

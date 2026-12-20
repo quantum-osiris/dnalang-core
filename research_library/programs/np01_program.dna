@@ -1,0 +1,55 @@
+// dialect: E (DNA::}AI{::Lang 0.1 document). Check: python3 dna_lang.py validate experiments/np_pathway/np01_program.dna
+organism np01_dqpt {
+  meta {
+    schema "dna-lang/0.1"
+    title "NP-01: dynamical quantum phase transition in a quenched Ising chain"
+    description """
+      Rung 1 of docs/research/DNALANG_PHYSICS_PATHWAY.md.
+      A 6-qubit transverse-field Ising chain starts in |000000> and is quenched
+      across the critical point (h = 2J) and, as a control, within the ordered
+      phase (h = J/2). Circuits: experiments/np_pathway/circuits/np01_*.dna
+      (dialect B). Preregistration: experiments/np_pathway/NP01_PRE_REGISTRATION.md.
+      """
+  }
+  identity {
+    organism_id "urn:osiris:experiment:np01-dqpt"
+    species "physics_rung"
+    generation 0
+  }
+  intent {
+    objective "Test whether hardware reproduces the Loschmidt-rate peak of a quench across the Ising critical point"
+    success [
+      "the across-quench rate peaks between t = 0.3 and t = 0.6 with prominence at least 0.15",
+      "at that peak the across-quench rate exceeds the within-quench rate by at least 0.25",
+      "the within-quench rate never falls by more than 0.03 from one step to the next",
+    ]
+  }
+  constraints {
+    require ["operator_submits_hardware", "preregistration_committed", "simulator_prediction_frozen"]
+    prohibit ["hardware_label_on_simulator_result", "threshold_change_after_data"]
+    allowed_roots ["experiments/np_pathway"]
+    protected_paths ["experiments/np_pathway/circuits", "experiments/np_pathway/predictions.json"]
+  }
+  capability check_predictions {
+    class "execution"
+    authority "sandbox_only"
+    description "Regenerate circuits and predictions offline and compare (CLASSICAL_SIMULATOR)"
+    profile "np_pathway_check"
+    limits {
+      wall_seconds 600
+      memory_mb 2048
+      network "deny"
+      native_execution "deny"
+    }
+  }
+  evidence frozen_prediction {
+    kind "hypothesis"
+    statement "Exact simulation of the 18 NP-01 circuits as written puts the across-quench rate peak at t = 0.4 (analytic first critical time 0.453), prominence 0.268, and finds no peak in the within-quench control"
+    refs ["dna:sha256:f58903d079d6b402dfeec0b0c7d34296b54d799e72dddb3b6be73e1e5ec2358c"]
+  }
+  evidence noise_raises_the_rate {
+    kind "failure_pattern"
+    statement "Depolarizing noise drives the rate toward its fully mixed value ln(32)/6 = 0.578, above the ideal peak, so a device far noisier than the stress model can erase the peak without saying anything about the physics"
+    refs []
+  }
+}

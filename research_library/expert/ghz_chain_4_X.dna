@@ -1,0 +1,23 @@
+// Research candidate; ideal reference only.
+organism ghz_chain_4_X {
+  gene prep() on q0, q1, q2, q3 {
+    helix q0;
+    bond q0, q1;
+    bond q1, q2;
+    bond q2, q3;
+    helix q0;
+    helix q1;
+    helix q2;
+    helix q3;
+  }
+  gene readout() on q {
+    cleave q -> c;
+  }
+  genome {
+    prep() @ [0, 1, 2, 3];
+    readout() @ [0];
+    readout() @ [1];
+    readout() @ [2];
+    readout() @ [3];
+  }
+}
