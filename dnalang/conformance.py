@@ -239,8 +239,9 @@ def _without_measurements(circ: Circuit) -> Circuit:
 
 def check_circuit(circ: Circuit, atol: float = 1e-10) -> List[str]:
     """Problems with how a compiled circuit is exported (empty list = conformant)."""
-    from qiskit import qasm3
-    from qiskit.quantum_info import Operator
+    from .optional_deps import require
+    qasm3 = require("qiskit.qasm3", "qiskit")
+    Operator = require("qiskit.quantum_info", "qiskit").Operator
 
     problems: List[str] = []
     try:

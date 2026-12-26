@@ -294,7 +294,8 @@ class Circuit:
             report = self.resolve_timing(dt, policy=timing_policy)
             tick_by_op = {r.op_index: r.ticks for r in report.records}
 
-        from qiskit import QuantumCircuit
+        from .optional_deps import require
+        QuantumCircuit = require("qiskit", "qiskit").QuantumCircuit
 
         qc = QuantumCircuit(self.n_qubits, self.n_cbits, name=self.name)
         for idx, o in enumerate(self.ops):

@@ -1,0 +1,27 @@
+# Frozen local protocol · 21 December 2026
+
+Applies to newly generated tests and future collections. Earlier archives have already been viewed. This local freeze carries no third-party timestamp. Do not submit from this package. Before any prospective run, bind the backend, ordered physical wires, calendar slots, circuit digests, compilation flags, scheduled start times and durations, calibration and randomized order to a versioned external registration. Require platform approval separately. No early efficacy stops or optional replacements. Missing cells, duplicate IDs, count mismatch, schedule drift or any safety breach invalidate the affected confirmatory comparison. Retain raw records. Use raw unmitigated shots without selection. Each program tests its own hypothesis. A pooled discovery across P4–P6 requires a new multiplicity plan.
+
+## P1 · Evidence ledger
+
+The null failure is a ledger accepting a duplicate, edited or incomplete record, or promoting a historical judgement on its own authority. Census all rows. Require strict JSON, content binding, unique identities, preserved chronology and linkage to frozen earlier decisions. Test record substitution, edited evidence, path traversal, SHA mismatch, truncation and malformed counts. Require zero undetected registered corruptions. Stop qualification on any miss. There is no stochastic power calculation for this finite regression suite. No automatic historical or hardware promotion.
+
+## P4 · Angular null, a new echo test
+
+Prepare Φ+ with H and CX. On wire 0 apply RZ(θ), wait 8 µs on both, undo θ. Preserve barriers. Measure XX and YY in separate circuits. θ = 51.843° and 40 symmetric controls θ ± j·0.5°, j = 1…20. The ideal echo has C = (XX − YY)/2 = 1 everywhere. Test the specified angle against the within-block mean of the other 40, not a fitted peak. H0 is exchangeability of the target label among the 41 angles under no angular dependence. Positive requires Δ ≥ 0.02 and one-sided randomized-label p ≤ .05 (19,999 resamples, seed 420). A smooth nonlinear response can break exchangeability. Treat a result as a lead requiring confirmation, never a universal law. Require retained physical frame changes, matched placement, elapsed time and entanglers. Coalesced virtual frames disqualify a hardware lock interpretation.
+
+## P5 · Staggered XY4×2
+
+Eight logical sites, prepare |+> and undo with H. Compare idle, simultaneous and alternating sublattices at 8, 16 and 32 µs. Eight π rotations on each driven site, X Y X Y X Y X Y. To avoid a pulse on a window edge use centers (4j+1)T/32 on even sites, (4j+3)T/32 on odd staggered sites and (4j+2)T/32 on both synchronous sublattices, j = 0…7. This is a centered variant, not a literal replay. Empty gaps assume instantaneous pulses. Require finite-width compensation and a legal scheduled common window before acquisition. Estimate mean fraction of zeros per shot. The primary 32 µs comparison requires a gain ≥ .02 over each control and one-sided paired sign-flip p ≤ .025 each (19,999 resamples per comparison, seed 420, independent symmetric block contrasts under the null). Other times are descriptive. A gain over idle alone fails.
+
+## P6 · GHZ-18 coherence
+
+18 data wires, binary fan-out tree. Use the two independent all-Z and all-X tests as a conservative primary witness. Pz = P(0ⁿ)+P(1ⁿ), P+ = (1+⟨X⊗ⁿ⟩)/2. The projectors commute, their common subspace is GHZ+, hence F ≥ W = Pz+P+−1. The biseparable bound is .5. Independent cross-check with N=18 equatorial parity settings φ=kπ/N, k=0…17. Use RZ(−φ) then H, Mφ=cos φ X+sin φ Y. C = mean of (−1)^k ⟨Mφ⊗ⁿ⟩ isolates twice the real corner coherence. Fosc=(Pz+C)/2. Reuse k=0 for X. Controls are GHZ− (π on the root), |0ⁿ⟩ and |1ⁿ⟩ in X and Z. Equal pooling of the latter two represents an incoherent mixture. An analytic mixture can yield Pz=1 and W=.5. Require the positive-arm one-sided 97.5% block t lower bound for W above .5 on each of two disjoint layouts on different dates. Require the mixture and negative-phase control point W ≤ .55, and |Fosc−W| reported (generally unequal). This is a sufficient test, failure does not rule out GME. Retain the untruncated W. Do not infer a size transition.
+
+## Design size and stop rule
+
+Each series uses 24 complete time blocks, 1,024 shots per arm within each block. Seed 420 randomizes all circuit orders. With independent blocks, a planning SD .03 on P4/P5 paired differences gives approximate normal 80% power at (.84+1.96)·.03/√24 ≈ .017 above zero, before the .02 practical floor. For P6, SD .06 gives about .034 above .5 per date under the same approximation. These are sensitivity assumptions, not pilot estimates or guaranteed power. Drift, autocorrelation or very skewed block residuals invalidate the simple inference and require a new design. No pooling dates to rescue failure. Always report effects, block SD, pointwise two-sided 95% t intervals and controls. No confirmatory test on generated fixtures.
+
+## Software gates
+
+Use dna::}{::lang 0.5 on 65a5e5a. For every case require strict parse, check, lower and validation, exact wire mapping, stable IR and emitted bytes, independent ideal analytic observable error ≤ 1e-9, and agreement with pulse counts, window sums and axis order. Compare logical optimized controls using a fixed transpiler seed. Test shifted pulse, missing basis and histogram corruption. Any mismatch is a failed layer. Target timings, noise and provider authenticity stay open. No real hardware is needed for this qualification.

@@ -8,8 +8,9 @@ from ..qc_ir import Circuit
 
 def run(circuits: List[Circuit], shots: int = 1024, noise_model=None, seed: Optional[int] = None,
         dt: Optional[float] = None) -> List[Dict[str, int]]:
-    from qiskit.transpiler import generate_preset_pass_manager
-    from qiskit_aer import AerSimulator
+    from ..optional_deps import require
+    generate_preset_pass_manager = require("qiskit.transpiler", "qiskit").generate_preset_pass_manager
+    AerSimulator = require("qiskit_aer", "sim").AerSimulator
 
     sim = AerSimulator(noise_model=noise_model)
     pm = generate_preset_pass_manager(optimization_level=0, backend=sim)

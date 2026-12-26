@@ -70,6 +70,15 @@ tests/      65 tests; includes "Bell is 50/50", "GHZ fidelity = 1 for any phase"
 docs/       LANGUAGE.md
 ```
 
+## Prospective research circuits
+
+From this checkout, run `python -m research_library.prospective --program P5` to
+list the nine centered XY4×2 comparisons, or `python -m research_library.prospective
+--verify --case P6_plus_Z` to recompile all 116 candidates and inspect the GHZ-18
+Z arm. The [prospective library](research_library/prospective/README.md) also
+includes the 41-angle echo sweep. All evidence is offline. The original
+141-circuit reference suite retains its own index and checksums.
+
 ## Conformance
 
 `python -m dnalang.conformance -n 10000 --seed 0` (needs `qiskit-qasm3-import`) generates random valid programs. Each uses both gate spellings, gene parameters and constant expressions, `wait`, `echo`, `barrier` and `cleave`. For each program the generator separately writes down the op list it means. A program passes when `lower(parse(...))` gives exactly that list, Qiskit's OpenQASM 3 importer reads the emitted text with the same operations and measurements, and three unitaries agree up to global phase (tolerance 1e-10): a NumPy reference built from the generator's list, Qiskit's reading of the OpenQASM 3, and `to_qiskit()`. The generator and the reference share no code with the compiler.

@@ -17,7 +17,8 @@ from ..qc_ir import Circuit
 
 
 def service():
-    from qiskit_ibm_runtime import QiskitRuntimeService
+    from ..optional_deps import require
+    QiskitRuntimeService = require("qiskit_ibm_runtime", "ibm").QiskitRuntimeService
     tok = os.environ.get("IBM_QUANTUM_TOKEN")
     if not tok:
         raise RuntimeError("IBM_QUANTUM_TOKEN is not set")
@@ -35,7 +36,8 @@ def calibration_hash(backend) -> str:
 
 
 def transpile_fixed(circuits: List[Circuit], backend, layout: Sequence[int], optimization_level: int = 0):
-    from qiskit.transpiler import generate_preset_pass_manager
+    from ..optional_deps import require
+    generate_preset_pass_manager = require("qiskit.transpiler", "qiskit").generate_preset_pass_manager
     dt = backend.target.dt
     pm = generate_preset_pass_manager(optimization_level=optimization_level, backend=backend,
                                       initial_layout=list(layout), layout_method="trivial",
@@ -45,7 +47,8 @@ def transpile_fixed(circuits: List[Circuit], backend, layout: Sequence[int], opt
 
 def submit(circuits: List[Circuit], backend_name: str, layout: Sequence[int], shots: int,
            ledger: Ledger, tags: Optional[Dict] = None, optimization_level: int = 0) -> str:
-    from qiskit_ibm_runtime import SamplerV2
+    from ..optional_deps import require
+    SamplerV2 = require("qiskit_ibm_runtime", "ibm").SamplerV2
     svc = service()
     backend = svc.backend(backend_name)
     tqcs = transpile_fixed(circuits, backend, layout, optimization_level)

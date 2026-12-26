@@ -1,0 +1,42 @@
+lang dna 0.5;
+organism P5_idle_32 {
+  gene run() on q0, q1, q2, q3, q4, q5, q6, q7 {
+    helix q0;
+    helix q1;
+    helix q2;
+    helix q3;
+    helix q4;
+    helix q5;
+    helix q6;
+    helix q7;
+    barrier q0, q1, q2, q3, q4, q5, q6, q7;
+    wait(32000ns) q0;
+    wait(32000ns) q1;
+    wait(32000ns) q2;
+    wait(32000ns) q3;
+    wait(32000ns) q4;
+    wait(32000ns) q5;
+    wait(32000ns) q6;
+    wait(32000ns) q7;
+    barrier q0, q1, q2, q3, q4, q5, q6, q7;
+    helix q0;
+    helix q1;
+    helix q2;
+    helix q3;
+    helix q4;
+    helix q5;
+    helix q6;
+    helix q7;
+    cleave q0 -> c0;
+    cleave q1 -> c1;
+    cleave q2 -> c2;
+    cleave q3 -> c3;
+    cleave q4 -> c4;
+    cleave q5 -> c5;
+    cleave q6 -> c6;
+    cleave q7 -> c7;
+  }
+  genome {
+    run() @ [0, 1, 2, 3, 4, 5, 6, 7];
+  }
+}

@@ -1,0 +1,19 @@
+lang dna 0.5;
+organism P4_a38_X {
+  gene run() on q0, q1 {
+    helix q0;
+    bond q0, q1;
+    twist(1.06191067679091) q0;
+    barrier q0, q1;
+    wait(8us) q0, q1;
+    barrier q0, q1;
+    twist(-1.06191067679091) q0;
+    helix q0;
+    helix q1;
+    cleave q0 -> c0;
+    cleave q1 -> c1;
+  }
+  genome {
+    run() @ [0, 1];
+  }
+}

@@ -87,3 +87,6 @@ integrity, not secrecy.
    `pytest -o cache_dir=/tmp/osiris_pytest_cache tests/`) and `git diff --check`, and report both
    results verbatim.
 7. Hand back the diff summary, the test output and anything you could not do. Then stop.
+
+## Git Mainline Policy
+- Commit, merge verified work directly into `main`, push `origin/main`, and delete merged feature/claude/codex branches automatically once tests pass. Only ask approval for destructive history rewrites (`reset --hard`, force-push) or paid hardware/production spend.

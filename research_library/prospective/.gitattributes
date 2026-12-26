@@ -1,0 +1,5 @@
+# Source and receipt hashes cover exact bytes, including final newline policy.
+*.dna -text
+*.qasm -text
+*.json -text
+plan.md -text

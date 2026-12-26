@@ -1,0 +1,4655 @@
+{
+  "qiskit": "2.6.3",
+  "tolerance": 1e-09,
+  "n": {
+    "P4": 82,
+    "P5": 9,
+    "P6": 25
+  },
+  "cases": {
+    "P4_a00_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a00_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a01_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.110223024625157e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a01_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a02_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a02_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a03_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a03_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a04_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a04_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a05_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 2.303371019276156e-34,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a05_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.6088661985915687e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a06_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a06_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a07_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a07_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a08_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a08_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a09_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 7.4364084763627e-34,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.822011771534025e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a09_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 3.139115742339203e-34,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a10_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a10_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a11_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.6726499721343587e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a11_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.6097162712936285e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a12_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a12_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a13_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 4.188065751547828e-34,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.522602952470671e-35,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a13_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.679327471296129e-33,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a14_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.9428902930940242e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a14_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a15_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a15_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a16_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 3.161556213628817e-34,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.64447334691143e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a16_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.6088661985915687e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a17_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251568e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a17_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a18_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a18_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a19_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a19_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a20_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a20_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a21_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a21_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a22_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.110223024625157e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a22_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a23_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a23_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 4.0663354161541406e-33,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a24_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.110223024625157e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a24_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.110223024625157e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a25_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a25_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a26_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 8.286351908546264e-35,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a26_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.6088661985915687e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a27_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 4.3802165580267e-38,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251568e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a27_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.6088661985915687e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a28_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a28_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a29_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a29_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 6.929326418982354e-33,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a30_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a30_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a31_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a31_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a32_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a32_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a33_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a33_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 6.95553871903038e-33,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a34_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a34_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a35_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251568e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a35_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a36_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a36_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a37_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.775557561562892e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a37_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a38_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.9331289752152378e-33,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a38_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251568e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.7755575615628914e-16,
+        "abs_infidelity": 8.881784197001252e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a39_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a39_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.1102230246251565e-16,
+        "abs_infidelity": 6.661338147750939e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a40_X": {
+      "raw": {
+        "gates": {
+          "h": 3,
+          "barrier": 3,
+          "rz": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 7,
+        "tvd": 1.2077890167429214e-35,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "h": 2,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1,
+          "rz": 1,
+          "u2": 1
+        },
+        "logical_depth": 6,
+        "tvd": 2.139638707066177e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P4_a40_Y": {
+      "raw": {
+        "gates": {
+          "rz": 4,
+          "h": 3,
+          "barrier": 3,
+          "delay": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.6088661985915687e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "barrier": 3,
+          "delay": 2,
+          "u2": 2,
+          "measure": 2,
+          "h": 1,
+          "cx": 1,
+          "rz": 1
+        },
+        "logical_depth": 6,
+        "tvd": 1.8295096625458975e-32,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_idle_16": {
+      "raw": {
+        "gates": {
+          "h": 16,
+          "delay": 8,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 4,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "h": 16,
+          "delay": 8,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 4,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_idle_32": {
+      "raw": {
+        "gates": {
+          "h": 16,
+          "delay": 8,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 4,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "h": 16,
+          "delay": 8,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 4,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_idle_8": {
+      "raw": {
+        "gates": {
+          "h": 16,
+          "delay": 8,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 4,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "h": 16,
+          "delay": 8,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 4,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_stag_16": {
+      "raw": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_stag_32": {
+      "raw": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_stag_8": {
+      "raw": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_sync_16": {
+      "raw": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_sync_32": {
+      "raw": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P5_sync_8": {
+      "raw": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "opt1": {
+        "gates": {
+          "delay": 72,
+          "x": 32,
+          "y": 32,
+          "h": 16,
+          "measure": 8,
+          "barrier": 3
+        },
+        "logical_depth": 20,
+        "tvd": 1.2212453270876722e-15,
+        "abs_infidelity": 2.4424906541753444e-15
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_minus_0": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "measure": 18,
+          "cx": 17,
+          "z": 1,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.609823385706477e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "h": 18,
+          "measure": 18,
+          "cx": 17,
+          "u2": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.609823385706477e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_minus_Z": {
+      "raw": {
+        "gates": {
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "z": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 0.0,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "z": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 0.0,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_one_0": {
+      "raw": {
+        "gates": {
+          "x": 18,
+          "h": 18,
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 3,
+        "tvd": 1.4432899320127035e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 2,
+        "tvd": 1.4432899320127035e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_one_Z": {
+      "raw": {
+        "gates": {
+          "x": 18,
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 2,
+        "tvd": 0.0,
+        "abs_infidelity": 0.0
+      },
+      "opt1": {
+        "gates": {
+          "x": 18,
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 2,
+        "tvd": 0.0,
+        "abs_infidelity": 0.0
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_0": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.609823385706477e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "h": 19,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.609823385706477e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_1": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.7763568394002505e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.7763568394002505e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_10": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.109423746787798e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 8.326672684688684e-16,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_11": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.8865798640254094e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1657341758564205e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_12": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.776356839400252e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.4432899320127165e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_13": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.220446049250313e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.443289932012705e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_14": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.5535129566378624e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.1657341758564144e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_15": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.22044604925032e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.7763568394002536e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_16": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.1094237467877982e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.4432899320127118e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_17": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.609823385706477e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 8.3266726846887e-16,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_2": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.220446049250313e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 2.1094237467877998e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_3": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.7763568394002505e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.6520221436222248e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_4": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.4432899320127035e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.2767564783189316e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_5": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.220446049250313e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.27675647831893e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_6": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.443289932012705e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.7763568394002536e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_7": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.220446049250313e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.7763568394002568e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_8": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 2.3869795029440866e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 9.992007221626442e-16,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_9": {
+      "raw": {
+        "gates": {
+          "h": 19,
+          "rz": 18,
+          "measure": 18,
+          "cx": 17,
+          "barrier": 1
+        },
+        "logical_depth": 9,
+        "tvd": 1.7763568394002516e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "u2": 18,
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 8,
+        "tvd": 1.609823385706477e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_plus_Z": {
+      "raw": {
+        "gates": {
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 7,
+        "tvd": 0.0,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "opt1": {
+        "gates": {
+          "measure": 18,
+          "cx": 17,
+          "h": 1,
+          "barrier": 1
+        },
+        "logical_depth": 7,
+        "tvd": 0.0,
+        "abs_infidelity": 4.440892098500626e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_zero_0": {
+      "raw": {
+        "gates": {
+          "h": 18,
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 2,
+        "tvd": 1.4432899320127035e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "opt1": {
+        "gates": {
+          "h": 18,
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 2,
+        "tvd": 1.4432899320127035e-15,
+        "abs_infidelity": 2.220446049250313e-16
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    },
+    "P6_zero_Z": {
+      "raw": {
+        "gates": {
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 1,
+        "tvd": 0.0,
+        "abs_infidelity": 0.0
+      },
+      "opt1": {
+        "gates": {
+          "measure": 18,
+          "barrier": 1
+        },
+        "logical_depth": 1,
+        "tvd": 0.0,
+        "abs_infidelity": 0.0
+      },
+      "checks": {
+        "A": "PASS",
+        "B": "PASS",
+        "C": "PASS",
+        "I": "PASS",
+        "D": "PASS",
+        "E": "PASS",
+        "G": "PASS",
+        "H": "PASS",
+        "F": "PASS",
+        "J": "PASS"
+      }
+    }
+  },
+  "hardware": "NOT_RUN",
+  "provenance_scope": "offline artifacts only",
+  "pulse_scheduler": "NOT_RUN",
+  "max_tvd": 2.8865798640254094e-15,
+  "max_abs_infidelity": 2.4424906541753444e-15
+}
