@@ -37,6 +37,8 @@ LEGACY_VERSION = 1
 CURRENT_VERSION = 2          # default for append_versioned(); unchanged so existing writers are unaffected
 JCS_VERSION = 3              # RFC 8785 preimage
 SUPPORTED_VERSIONS = (LEGACY_VERSION, CURRENT_VERSION, JCS_VERSION)
+MAX_SAFE_INT = (1 << 53) - 1  # RFC 7493 / IEEE-754 exact safe integer limit (9007199254740991)
+_RESERVED_ENVELOPE_KEYS = frozenset({"prev", "ts", "kind", "hash"})
 
 
 class UnsupportedVersionError(ValueError):
@@ -63,11 +65,59 @@ def entry_version(entry: Dict[str, Any]) -> int:
     return check_version(entry["v"])
 
 
-def jcs_canon(d: Mapping[str, Any]) -> str:
-    """RFC 8785 canonical form via the pinned `rfc8785` library (no local serializer)."""
+def _check_safe_jcs_value(val: Any, path: str = "$") -> None:
+    """Enforce IEEE-754 / RFC 7493 safe integer bounds ±(2^53 - 1) on cross-runtime JCS schemas."""
+    if isinstance(val, bool) or val is None or isinstance(val, str):
+        return
+    if isinstance(val, int):
+        if val < -MAX_SAFE_INT or val > MAX_SAFE_INT:
+            raise LedgerIntegrityError(
+                f"integer {val} at {path} exceeds RFC 7493 / IEEE-754 safe integer bound ±{MAX_SAFE_INT}"
+            )
+        return
+    if isinstance(val, float):
+        return
+    if isinstance(val, Mapping):
+        for k, v in val.items():
+            if not isinstance(k, str):
+                raise LedgerIntegrityError(f"non-string JSON object key {k!r} at {path}")
+            _check_safe_jcs_value(v, f"{path}.{k}")
+        return
+    if isinstance(val, (list, tuple)):
+        for idx, item in enumerate(val):
+            _check_safe_jcs_value(item, f"{path}[{idx}]")
+        return
+
+
+def _verify_rfc8785_module(mod: Any) -> None:
+    """Fail closed if an import-only or broken stub shadows the real rfc8785 serializer."""
+    dumps_fn = getattr(mod, "dumps", None)
+    if not callable(dumps_fn):
+        raise LedgerIntegrityError("broken rfc8785 module: missing callable dumps()")
+    probe = dumps_fn({"b": 1, "a": 0})
+    if probe != b'{"a":0,"b":1}':
+        raise LedgerIntegrityError(f"broken rfc8785 module: unexpected probe output {probe!r}")
+
+
+def jcs_canon(d: Mapping[str, Any], *, strict_int53: bool = False) -> str:
+    """RFC 8785 canonical form via the pinned `rfc8785` library (no local serializer).
+
+    `strict_int53=False` preserves historical ledger backward compatibility; set
+    `strict_int53=True` (or call `jcs_canon_strict`) on cross-runtime Python/TypeScript
+    schemas (`LCID`/`PCID`, `dnalang.plan_ir.v1`, `dnalang.plan_receipt.v1`, MCMR).
+    """
     import rfc8785
 
-    return rfc8785.dumps(dict(d)).decode("utf-8")
+    _verify_rfc8785_module(rfc8785)
+    payload = dict(d)
+    if strict_int53:
+        _check_safe_jcs_value(payload)
+    return rfc8785.dumps(payload).decode("utf-8")
+
+
+def jcs_canon_strict(d: Mapping[str, Any]) -> str:
+    """RFC 8785 canonical form enforcing ±(2^53 - 1) safe integers for cross-runtime digests."""
+    return jcs_canon(d, strict_int53=True)
 
 
 def _serializer_for(body: Mapping[str, Any]):
@@ -133,11 +183,19 @@ class JCSLedger(Ledger):
             yield strict_loads(line)
 
     def append(self, kind: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        import fcntl
-
+        clash = _RESERVED_ENVELOPE_KEYS.intersection(payload)
+        if clash:
+            raise LedgerIntegrityError(
+                f"payload must not override reserved ledger envelope key(s): {sorted(clash)}"
+            )
         fd = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:
-            fcntl.flock(fd, fcntl.LOCK_EX)
+            try:
+                import fcntl
+
+                fcntl.flock(fd, fcntl.LOCK_EX)
+            except ImportError:
+                pass  # Windows fallback handled by append_lock(self.path)
             with append_lock(self.path):
                 bad = self.verify()
                 if bad is not None:
@@ -205,6 +263,11 @@ def append_versioned(
     version: int = CURRENT_VERSION,
 ) -> Dict[str, Any]:
     """Append a payload-versioned entry (`"v": version` inside the hashed body)."""
+    clash = _RESERVED_ENVELOPE_KEYS.intersection(payload)
+    if clash:
+        raise LedgerIntegrityError(
+            f"payload must not override reserved ledger envelope key(s): {sorted(clash)}"
+        )
     if "v" in payload:
         v = check_version(payload["v"])
         body = dict(payload)

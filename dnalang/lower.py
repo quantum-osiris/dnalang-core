@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Dict
 
 from . import ast as A
+from .plan_ir import lower_plan, lower_plans  # noqa: F401
 from .qc_ir import Circuit, Op
 from .sema import SemaError, TypedValue, check, eval_typed_expr
 
@@ -18,7 +19,8 @@ def lower(org: A.Organism, *, gene_barriers: bool = True) -> Circuit:
     if not diag.ok():
         raise SemaError("; ".join(diag.errors))
     genes: Dict[str, A.Gene] = {g.name: g for g in org.genes}
-    n_q = 1 + max(q for inst in org.genome for q in inst.qubits)
+    all_qubits = [q for inst in org.genome for q in inst.qubits]
+    n_q = (1 + max(all_qubits)) if all_qubits else 0
     circ = Circuit(n_qubits=n_q, n_cbits=len(org.cbits), name=org.name)
     cbit_index = 0
     for inst in org.genome:

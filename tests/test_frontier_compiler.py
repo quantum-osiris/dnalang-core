@@ -701,3 +701,45 @@ def test_frontier_modules_operate_under_lightweight_core_blocker() -> None:
     finally:
         sys.meta_path.remove(finder)
         sys.modules.update(saved_modules)
+
+
+def test_ads05_canonical_plan_ir_compiler_and_jcs_ledger_integration(tmp_path: Path) -> None:
+    from dnalang import compile_plan, evaluate_plan_dry_run
+
+    plan = compile_plan(
+        """
+        lang dna 0.5;
+        organism FrontierPlanOrg {
+            plan HeronCalibrationSweep {
+                step verify_pcid {
+                    action: "pcid.verify_manifest",
+                    effects: ["compiler.verify", "ledger.append"],
+                    requires: ["pcid_emitted"],
+                    ensures: ["pcid_verified"],
+                    depends_on: ["lower_circuit"],
+                }
+                step probe_backend {
+                    action: "heron.fetch_calibration",
+                    effects: ["qpu.describe"],
+                    requires: ["heron_reachable"],
+                    ensures: ["calibration_ready"],
+                }
+                step lower_circuit {
+                    action: "dnalang.lower_calibrated",
+                    effects: ["compiler.emit_pcid"],
+                    requires: ["calibration_ready"],
+                    ensures: ["pcid_emitted"],
+                    depends_on: ["probe_backend"],
+                }
+            }
+        }
+        """
+    )
+    assert plan.topological_order == ("probe_backend", "lower_circuit", "verify_pcid")
+    report = evaluate_plan_dry_run(plan, initial_facts=["heron_reachable"])
+    assert report.ok and report.dry_run_only
+    assert "pcid_verified" in report.final_facts
+
+    ledger = JCSLedger(tmp_path / "ads05_plan.jsonl")
+    ledger.append("ads05_plan_dry_run", {"plan_digest": plan.plan_digest(), "trace_digest": report.trace_digest()})
+    assert ledger.verify() is None

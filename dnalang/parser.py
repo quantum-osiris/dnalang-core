@@ -121,6 +121,7 @@ class Parser:
         genes: List[A.Gene] = []
         kv_genes: List[A.KVGene] = []
         genome: List[A.GeneInstance] = []
+        plans: List[A.PlanDecl] = []
         fitness = None
         fitness_tok: Optional[Token] = None
         seen_genome = False
@@ -157,14 +158,34 @@ class Parser:
                                                         f"{fitness_tok.text}' declared at {fitness_tok.pos}")
                 fitness, fitness_tok = tok.text, tok
                 self.accept("SYM", ";")
+            elif self.cur.kind == "IDENT" and self.cur.text.lower() == "plan":
+                plans.append(self.plan_decl())
             else:
                 self.err("expected meta, gene, genome or fitness")
-        if not seen_genome and not kv_genes:
+        if not seen_genome and not kv_genes and not plans:
             raise ParseError(f"{start.pos}: organism '{name}' has no genome block")
         self.expect("EOF")
         return A.Organism(name=name, meta=meta, genes=genes, genome=genome, fitness=fitness,
-                          pos=start.pos, kv_genes=kv_genes, sections=sections,
+                          pos=start.pos, kv_genes=kv_genes, sections=sections, plans=plans,
                           parse_warnings=list(self.warnings), lang_version=self.version)
+
+    def plan_decl(self) -> A.PlanDecl:
+        """Stage S5 contextual `plan <Name> { step <id> { ... } ... }` declaration."""
+        start = self.expect("IDENT")
+        name = self.expect("IDENT").text
+        self.expect("SYM", "{")
+        steps: List[A.PlanStepDecl] = []
+        while not self.accept("SYM", "}"):
+            if not (self.cur.kind == "IDENT" and self.cur.text.lower() == "step"):
+                self.err("expected 'step <id> { ... }' inside plan block")
+            stok = self.expect("IDENT")
+            step_name_tok = self.accept("IDENT") or self.accept("KEYWORD")
+            if step_name_tok is None:
+                self.err("expected step identifier after 'step'")
+            fields = self.meta(f"step '{step_name_tok.text}'")
+            self.accept("SYM", ";")
+            steps.append(A.PlanStepDecl(step_name_tok.text, fields, stok.pos))
+        return A.PlanDecl(name=name, steps=steps, pos=start.pos)
 
     def key(self) -> str:
         """A key in a kv block: identifiers and keywords are both allowed (``metrics: [...]``)."""
@@ -409,3 +430,18 @@ def _declared_version(src: str) -> Optional[str]:
 def parse(src: str) -> A.Organism:
     strict = _declared_version(src) in STRICT_VERSIONS
     return Parser(tokenize(src, strict=strict)).organism()
+
+
+def parse_plan_or_organism(src: str):
+    """Parse either a standalone `plan <Name> { ... }` (with optional `lang dna 0.5;`) or an `organism`."""
+    strict = _declared_version(src) in STRICT_VERSIONS
+    p = Parser(tokenize(src, strict=strict))
+    p.pragma()
+    if p.cur.kind == "IDENT" and p.cur.text.lower() == "plan":
+        decl = p.plan_decl()
+        p.expect("EOF")
+        return decl
+    p.i = 0
+    p.warnings.clear()
+    p.version = DEFAULT_VERSION
+    return p.organism()

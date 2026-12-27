@@ -142,6 +142,20 @@ class GeneInstance:
 
 
 @dataclass
+class PlanStepDecl:
+    name: str
+    fields: dict
+    pos: Pos
+
+
+@dataclass
+class PlanDecl:
+    name: str
+    steps: List[PlanStepDecl]
+    pos: Pos
+
+
+@dataclass
 class Organism:
     name: str
     meta: dict
@@ -152,6 +166,7 @@ class Organism:
     pos: Optional[Pos] = None
     kv_genes: List[KVGene] = field(default_factory=list)
     sections: dict = field(default_factory=dict)      # extra named blocks (dna, metrics, ...) as dicts
+    plans: List[PlanDecl] = field(default_factory=list)
     # source-located warnings the parser raised for input it accepted but resolved silently before
     # (repeated blocks, keys or fitness; list elements without commas). sema.check reports them.
     parse_warnings: List[str] = field(default_factory=list)
