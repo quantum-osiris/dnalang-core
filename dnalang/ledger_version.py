@@ -14,7 +14,7 @@ Version contract (normative; see docs/SYS-021-LCID-PCID.md):
   record cannot be re-interpreted under the other serializer. v3 is only writable through
   `JCSLedger`; readers that predate v3 reject it via `UnsupportedVersionError` (fail closed).
 
-`Ledger.verify()` (dnalang/ledger.py) is unchanged and byte-locked. `JCSLedger.verify()` is a
+`Ledger.verify()` (dnalang/ledger.py) and the bytes `Ledger.append()` writes are unchanged. `JCSLedger.verify()` is a
 superset: identical results on v1/v2-only ledgers, plus v3 support, strict parsing (duplicate
 keys rejected everywhere; NaN/Infinity rejected in v3), torn-tail detection, and optional
 checkpoint anchoring. A hash chain alone cannot detect truncation of trailing records or
@@ -30,7 +30,7 @@ import time
 from dataclasses import asdict, is_dataclass
 from typing import Any, Dict, Iterator, Mapping, NamedTuple, Optional, Union
 
-from .ledger import GENESIS, Ledger
+from .ledger import GENESIS, Ledger, LedgerIntegrityError, append_lock, write_record
 from .ledger import _canon as _legacy_canon
 
 LEGACY_VERSION = 1
@@ -45,10 +45,6 @@ class UnsupportedVersionError(ValueError):
     def __init__(self, version: Any):
         self.version = version
         super().__init__(f"unsupported ledger payload version {version!r} (supported: {SUPPORTED_VERSIONS})")
-
-
-class LedgerIntegrityError(ValueError):
-    """Raised when a ledger cannot be safely appended to (torn tail, corrupt record)."""
 
 
 def check_version(v: Any) -> int:
@@ -112,8 +108,9 @@ class Checkpoint(NamedTuple):
 class JCSLedger(Ledger):
     """Append-only hash-chained ledger: legacy preimage for v1/v2, RFC 8785 for v3.
 
-    Appends take an exclusive `flock`, refuse to extend a torn (newline-less) tail,
-    write with `O_APPEND`, and `fsync` before returning.
+    Appends take an exclusive `flock` on the ledger and then the append lock that `Ledger.append`
+    takes, so both classes can write to one file. They refuse to extend a torn (newline-less) tail
+    or a chain that does not verify, write with `O_APPEND`, and `fsync` before returning.
     """
 
     def _raw_lines(self) -> Iterator[tuple]:
@@ -141,18 +138,17 @@ class JCSLedger(Ledger):
         fd = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
-            bad = self.verify()
-            if bad is not None:
-                raise LedgerIntegrityError(f"refusing to append to an unverifiable ledger: {bad}")
-            entry = {"prev": self._last_hash(), "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                     "kind": kind, **payload}
-            body = {k: v for k, v in entry.items() if k != "prev"}
-            ser = _serializer_for(body)
-            entry["hash"] = hashlib.sha256((entry["prev"] + ser(body)).encode("utf-8")).hexdigest()
-            line = (ser(entry) + "\n").encode("utf-8")
-            os.write(fd, line)
-            os.fsync(fd)
-            return entry
+            with append_lock(self.path):
+                bad = self.verify()
+                if bad is not None:
+                    raise LedgerIntegrityError(f"refusing to append to an unverifiable ledger: {bad}")
+                entry = {"prev": self._last_hash(), "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                         "kind": kind, **payload}
+                body = {k: v for k, v in entry.items() if k != "prev"}
+                ser = _serializer_for(body)
+                entry["hash"] = hashlib.sha256((entry["prev"] + ser(body)).encode("utf-8")).hexdigest()
+                write_record(fd, (ser(entry) + "\n").encode("utf-8"))
+                return entry
         finally:
             os.close(fd)  # closing releases the flock
 

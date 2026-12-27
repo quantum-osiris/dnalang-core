@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Callable, List, Optional
 
@@ -20,6 +21,23 @@ class GAConfig:
     tournament: int = 3
     mutation_rate: float = 0.12
     seed: int = 7
+    max_rejections: int = 20_000        # draws in a row the screen may refuse before the space counts as infeasible
+
+
+class InfeasibleSpace(ValueError):
+    """The space's screen refused every draw within the budget, so the search cannot be populated."""
+
+    def __init__(self, generation: int, have: int, need: int, tries: int, reasons: List[str]):
+        self.generation, self.have, self.need, self.tries, self.reasons = generation, have, need, tries, reasons
+        super().__init__(f"generation {generation}: {have} of the {need} genomes needed, after {tries} draws; "
+                         f"last rejections: {'; '.join(reasons) or 'none recorded'}")
+
+
+def _check(cfg: GAConfig, n_seeds: int) -> None:
+    if max(cfg.pop_size, n_seeds) < 1:
+        raise ValueError("pop_size must be at least 1 when no seeds are given")
+    if cfg.max_rejections < 1:
+        raise ValueError(f"max_rejections must be at least 1, got {cfg.max_rejections}")
 
 
 @dataclass
@@ -37,18 +55,31 @@ def evolve(space: Space, fitness: Fitness, cfg: GAConfig = GAConfig(), seeds: Op
     """With `ledger`, each generation's evaluations are appended as one lineage entry (evolve/lineage.py)
     under `run` (default: a fresh unique id; a run id the ledger already holds is refused); `circuit_hash` (e.g. lineage.compiled_hash(space)) adds the
     compiled circuit's hash. Recording never touches the search's random stream: results are the same
-    without it."""
+    without it.
+
+    Every sampling loop is bounded. If `cfg.max_rejections` draws in a row fail the space's screen, or a
+    later generation ends up too small to breed from, `InfeasibleSpace` is raised with the last reasons."""
+    _check(cfg, len(seeds or []))
     rng = random.Random(cfg.seed)
     run = run or lineage.new_run_id("ga")
     if ledger is not None:
         lineage.claim(ledger, run)
     pop = list(seeds or [])
     origin = [("seed", [])] * len(pop)
+    refused: deque = deque(maxlen=3)
+    rejected = 0
     while len(pop) < cfg.pop_size:
         g = space.sample(rng)
-        if space.screen(g) is None:
+        why = space.screen(g)
+        if why is None:
             pop.append(g)
             origin.append(("sample", []))
+            rejected = 0
+            continue
+        rejected += 1
+        refused.append(str(why))
+        if rejected >= cfg.max_rejections:
+            raise InfeasibleSpace(0, len(pop), cfg.pop_size, rejected, list(refused))
     scores = [fitness(g) for g in pop]
 
     def log(generation):
@@ -60,19 +91,30 @@ def evolve(space: Space, fitness: Fitness, cfg: GAConfig = GAConfig(), seeds: Op
 
     log(0)
     hist = []
+    tries = 0
     for generation in range(1, cfg.generations + 1):
         order = sorted(range(len(pop)), key=lambda i: -scores[i])
         new = [pop[i] for i in order[:cfg.elite]]
         born = [("elite", [space.key(g)]) for g in new]
+        if len(new) < cfg.pop_size and not 1 <= cfg.tournament <= len(pop):
+            if len(pop) < cfg.pop_size:         # an earlier generation could not be filled
+                raise InfeasibleSpace(generation - 1, len(pop), cfg.tournament, tries, list(refused))
+            raise ValueError(f"tournament must be between 1 and the population size {len(pop)}, got {cfg.tournament}")
         tries = 0
+        refused.clear()
         while len(new) < cfg.pop_size and tries < 20 * cfg.pop_size:
             tries += 1
             a = pop[max(rng.sample(range(len(pop)), cfg.tournament), key=lambda i: scores[i])]
             b = pop[max(rng.sample(range(len(pop)), cfg.tournament), key=lambda i: scores[i])]
             c = space.mutate(space.cross(a, b, rng), rng, cfg.mutation_rate)
-            if space.screen(c) is None:
+            why = space.screen(c)
+            if why is None:
                 new.append(c)
                 born.append(("cross+mutate", [space.key(a), space.key(b)]))
+            else:
+                refused.append(str(why))
+        if not new:
+            raise InfeasibleSpace(generation, 0, 1, tries, list(refused))
         pop, origin = new, born
         scores = [fitness(g) for g in pop]
         log(generation)

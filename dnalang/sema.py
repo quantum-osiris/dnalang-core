@@ -194,9 +194,20 @@ def check_kv(org: A.Organism, d: Diagnostics) -> None:
             lower_regulation(org)
         except LowerError as e:
             d.errors.append(str(e))
+    from .parser import STRICT_VERSIONS
+    from .regulation import Trigger
+    if getattr(org, "lang_version", None) not in STRICT_VERSIONS:
+        reg_ids = {str(g.get("id", f"G{i}")) for i, g in enumerate(org.kv_genes) if g.kind == "regulator"}
+        for g in org.regulators:
+            try:
+                t = Trigger.parse(str(g.get("trigger")))
+            except ValueError:
+                continue
+            if t.kind == "after" and t.ref != t.ref.upper() and {t.ref, t.ref.upper()} <= reg_ids:
+                d.warnings.append(f"{g.pos}: gene '{g.name}': 'after {t.ref}' refers to '{t.ref.upper()}', not "
+                                  f"'{t.ref}', before lang dna 0.5; declare 'lang dna 0.5;' to refer to '{t.ref}'")
     declared = org.meta.get("metrics")
     if isinstance(declared, list):
-        from .regulation import Trigger
         for g in org.regulators:
             try:
                 t = Trigger.parse(str(g.get("trigger")))

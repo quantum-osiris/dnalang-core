@@ -98,8 +98,8 @@ def test_triggers():
         t = Trigger.parse(text)
         assert Trigger.parse(t.render()).__dict__ == t.__dict__
     assert Trigger.parse("when cusum > 8").fires(5, {"cusum": 9.0}, set(), set())
-    # default folds case (lang dna <= 0.4); fold_case=False keeps names (lang dna 0.5)
-    assert Trigger.parse("On_Signal Sig").ref == "sig" and Trigger.parse("after g0").ref == "G0"
+    # default folds signal names (lang dna <= 0.4); fold_case=False keeps them (lang dna 0.5); ids are never folded
+    assert Trigger.parse("On_Signal Sig").ref == "sig" and Trigger.parse("after g0").ref == "g0"
     assert Trigger.parse("On_Signal Sig", fold_case=False).ref == "Sig"
     assert Trigger.parse("AFTER g0", fold_case=False).__dict__ == {"kind": "after", "ref": "g0", "op": None, "value": 0.0}
     assert Trigger.parse("When Cusum > 8", fold_case=False).ref == "cusum"

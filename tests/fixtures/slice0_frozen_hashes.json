@@ -1,0 +1,758 @@
+{
+ "circuits": {
+  "examples/bell.dna": {
+   "circuit": "4413d4795f43bc39ac9095413752e3e6fe91a19ad660342ab985b2fc88ebe474",
+   "lcid": "2ae54f72663e94dcdcd955b84f5f03881b7575ef1584cc77c7b7c7103e9b86b8",
+   "pcid": "18942551cd7f36bae5a9484487503b0b6067266fad5a14fd2e5057555718ed1a"
+  },
+  "examples/dd_staggered_xy4.dna": {
+   "circuit": "b4ed50518ca87a69ff9376d2ec96c1cc814edcf80db4a3c0bbe3a0fbce865a01",
+   "lcid": "d9a33b83e27af426494a278abfe34fd94721624c40e5e7d7aba313d0ae196a36",
+   "pcid": "77d8a157d6ac8726c4a3157749bc01ed8c9d74cd02ae8373987b43386110ef38"
+  },
+  "examples/ghz.dna": {
+   "circuit": "b695476a3a40595f2f2dc1e679372e5c5ea2f49b8c1b58ee800d1c06bc3ad9d8",
+   "lcid": "97839b1dbb9166974d1092b4358c676d54c54c81b40fba2fcac4f4c0e2f66c78",
+   "pcid": "b414500ab225cbd3fb4c8a34b237867363e673d9d17ea218ad86d7dfa919a929"
+  },
+  "research_library/advanced/floquet_control_t0.dna": {
+   "circuit": "a5c29a4ee6317cc94f8d6cd3432ace74b47927b4e8d2448c55c1c49004e476c4",
+   "lcid": "4dcfb819098c553d82ca5f3806cb1118883962551a6dcab37950a1cce13cd07e",
+   "pcid": "a8358fe640dec3607083c73e84c198724c0b1e404f8981472fd2e25690d0e44d"
+  },
+  "research_library/advanced/floquet_control_t1.dna": {
+   "circuit": "64a76c4312a6210bbb0dc37bc2f184a594704125056ff3fb8e73e13de8df7231",
+   "lcid": "be201882b87b937f5efc112fa3e5ace9a981451ac5f334074ad03c237dd03ba2",
+   "pcid": "4be2df451128e842983770b76df2dae830238ccc77bfd6bf95fcd4be37fa68d2"
+  },
+  "research_library/advanced/floquet_control_t10.dna": {
+   "circuit": "43053e02abc50a5f48c9ef92aab85d841a7139579710219c002b63c1f7c76979",
+   "lcid": "402dba81d94ce5c1e44112bc6fe6a7388552eb4188b6c262b2ffa7a04d6d8c58",
+   "pcid": "acbd4835ad8b2d726ab04e3baef968680230cfde42b36f9bfedadda9c2ae1eb9"
+  },
+  "research_library/advanced/floquet_control_t2.dna": {
+   "circuit": "9deb592ed6c707fa6c7fa8d9187b3459513cb75a54a81a0d120b5e610adddc84",
+   "lcid": "05f19ed9aa4590523bccdb388a5b7f452e830c0fd00e1b8d84593426846e8331",
+   "pcid": "8f74533a898f970812be448c46882160a80d8a3b7c13b1cf10f97b34daaebe87"
+  },
+  "research_library/advanced/floquet_control_t3.dna": {
+   "circuit": "b0f824145810e2c451455060df512320255c3050d1a8d175e35e2c5929a337af",
+   "lcid": "6bd30b04fde275f3325abcbcb5c9f2a5b7f6c8d7a70c31af63837a087448478e",
+   "pcid": "caefb241b1c266f90b4c8f7c6f7c45e5a18626cf07850b1d83a0ac4e0f9971e4"
+  },
+  "research_library/advanced/floquet_control_t4.dna": {
+   "circuit": "13c2f816377febe430ad045bf98b87c39eb2e286517eeed69bc7a5a8e7c3f22f",
+   "lcid": "9fd772fcf4fcbf1b7d89b2ddb64a09ff21ee9103dbc70219b537f3e7f2633409",
+   "pcid": "ecad886ce7044b134382d4dfb8b628de5aff79a4bf39b5bedc25f607809465a6"
+  },
+  "research_library/advanced/floquet_control_t5.dna": {
+   "circuit": "4a4276d989d907b038009d95deb870fbeaf7eb05ef77964b7f4d002c85dd684f",
+   "lcid": "02c01033458dd8efbcc5778d3182d2002ea10796e33dbfdbd7a743c3ae2ac7ee",
+   "pcid": "9d8d492387e991a1091d264156a498a4d1f79b5c21e1567856dba5fc2427b74f"
+  },
+  "research_library/advanced/floquet_control_t6.dna": {
+   "circuit": "47e1c40c9ed93132507bbd9c4f51aaef6383cf13f407716ae796a7d508944aef",
+   "lcid": "646ce1b3df99131874269c534334f5b7a106c78850b0ccec85bbe98543fa16bf",
+   "pcid": "fd0b82095486f571e2780a01b96d4ea093ac9c82a62ab8e9d214cce08b1195dc"
+  },
+  "research_library/advanced/floquet_control_t7.dna": {
+   "circuit": "53d6b9472bb541c2a6812ddab128f2e603b5f92154e64478b7f6e04e0e6efdfb",
+   "lcid": "f23448e53df9e0ccbf9296120eb2d0b1b963772817949538c9937d25abe30a65",
+   "pcid": "53cd22d107f6430a69cac006904cd32b82de5f92ef51ed0f8cb826f0875f89e9"
+  },
+  "research_library/advanced/floquet_control_t8.dna": {
+   "circuit": "79e665f76f3dfc717f73a90a93b5ab42447da8db5d7717db317564f8453a456a",
+   "lcid": "b832ac655aad8d76fe878e08a74a90e5e2ae1f3658955385a146381f16d6c9bf",
+   "pcid": "5078eff2297f5ba6c32371e39328ab6a6b5426b9c101eb160d49c4f424ca1e00"
+  },
+  "research_library/advanced/floquet_control_t9.dna": {
+   "circuit": "310eaed02aeb416a77f7bbb15f8eeb7e0e07bef88559ce3b951a804e58018959",
+   "lcid": "b5e8e37222bd35882e40031149eb3c4f58c19c0956d2c2842eeb7304cf339944",
+   "pcid": "23cd406a10ac2ee04c8ecbe7b0a9ebfad721cf88702e71b6f26b7dac4096088c"
+  },
+  "research_library/advanced/floquet_interacting_t0.dna": {
+   "circuit": "a5c29a4ee6317cc94f8d6cd3432ace74b47927b4e8d2448c55c1c49004e476c4",
+   "lcid": "4dcfb819098c553d82ca5f3806cb1118883962551a6dcab37950a1cce13cd07e",
+   "pcid": "a8358fe640dec3607083c73e84c198724c0b1e404f8981472fd2e25690d0e44d"
+  },
+  "research_library/advanced/floquet_interacting_t1.dna": {
+   "circuit": "bf6286bee45a610746ac84eca68d6dd02bc2a147664ade504a6248ec81c8db0c",
+   "lcid": "5835791485d180c06f329b6f72059bdb0d4bb492e74371744bce6d75f4e9f933",
+   "pcid": "e1b9f446b3fe1673d99d653cbc95726c5d02219e7878f9fa8100f31243e12354"
+  },
+  "research_library/advanced/floquet_interacting_t10.dna": {
+   "circuit": "827019ddad528d0de24c9159635dbbc2b7471de8ba0d9f8e1d16b2b0c8c5c97a",
+   "lcid": "6e8e082bd7e4d7f35d04dee463c61e57e15cee87c194126ccb358084a9fc4f2e",
+   "pcid": "1f87a6a5c861ed8dece8a4c5440bb6166e2c23f72294cbac0de435c376c8e9e4"
+  },
+  "research_library/advanced/floquet_interacting_t2.dna": {
+   "circuit": "c22847ff353af40b74f26b7e2d6db61e6508f1df8c8de527e1e2e7927628c3f5",
+   "lcid": "666c52ea34c5a6d03cccacea8ccc2dbc579c13b97137a645e345ac19b37b2e31",
+   "pcid": "d8143f49c8f769ba87f0c0da73ddd8162dd3663ac1edf30980e13e6ad8a729c4"
+  },
+  "research_library/advanced/floquet_interacting_t3.dna": {
+   "circuit": "5be675f9bd5cce87ad540fadffecfb49de5bfa80673e602d481b2d27b2ce85f5",
+   "lcid": "0eff8989ea489126207c4e8bd9c622aeb0c17945c6c3e4423eed0165be057719",
+   "pcid": "3514a9f0691486d49efe0ecc62571ddbc145fcf20f735347136759943e643331"
+  },
+  "research_library/advanced/floquet_interacting_t4.dna": {
+   "circuit": "f7f7abe0f78245c28feb68ff5641be7d42007b16f4b40af263f383f3826b5d79",
+   "lcid": "ba9e2fa28f91e87760c5361581a3e7b79f7750b1e6d34b8e84e04d3318d03c20",
+   "pcid": "6a76db19fbf14684f3c56f6c00efdb96beceee0b1554136d431ee5e2424b1090"
+  },
+  "research_library/advanced/floquet_interacting_t5.dna": {
+   "circuit": "09be5db505612b320263e6bda83f871e338c2894b6a56d2c732d48f5d9ddc682",
+   "lcid": "5111c9a02b5a4c43de3f3b9376b28f5e6489e9ec03dedb192d6ec20cd5efc72c",
+   "pcid": "a62d690ceda5cf34ada3538a14bdfd2a7992f758c12d545b3949927f93daf8aa"
+  },
+  "research_library/advanced/floquet_interacting_t6.dna": {
+   "circuit": "4f927b65ede0d66e7b808b288958fc68e203cd2b480ceec416d54a994aa9c094",
+   "lcid": "0c057cb19aa8499772f715215ecdbba87548fb3432c150d401a93de2f8dc314d",
+   "pcid": "aeff6b691505bc02861fe5beb4dafc0f8e49ad8c1ed2dd020214b92fb589b1a8"
+  },
+  "research_library/advanced/floquet_interacting_t7.dna": {
+   "circuit": "1ec82bbf0d598e7729d1ea90b3da41b2a53423351fc44974eef2020b137ad5ac",
+   "lcid": "fc08e1a50bf9938bf84c65c356982eef57e0c62d51888cf8762c592857799929",
+   "pcid": "0d36ee67bf3c4d443e041624958eadcf11fb572538d205ec1760946c9e8cf77c"
+  },
+  "research_library/advanced/floquet_interacting_t8.dna": {
+   "circuit": "2e45fd31b8a2613ce1c877efea7b177ec2c5670f0367d3536443b30aff9f4580",
+   "lcid": "7b53677d6c4934b84d666dfd4e4438499454d89fdad0438eef59e15aaa94ebdd",
+   "pcid": "be37dd958717c38b2c3120bfeba440ec3ac81d53d24524da72cd78e689f2ff0a"
+  },
+  "research_library/advanced/floquet_interacting_t9.dna": {
+   "circuit": "ddad5266b052686d205b9397f812acffcc602e198ddaf6880b8dc41d075eba02",
+   "lcid": "862feeb80ff1e543e8c462adfc42c40493e34aff7a552f58d7c86d6fb4bc1659",
+   "pcid": "faf3a8f61f9c7e93365bead70870499d40af2c1fb982a399d6684e2b6536cb29"
+  },
+  "research_library/advanced/ghz12_x.dna": {
+   "circuit": "e9b12ccb4743a6ed58bff7f9c7e929d1cbf3793e6b212316ff7d052e6192a0d4",
+   "lcid": "e302a644272171bfb7042b9ed4b0fe4d07b6b0cfb380f56c806fff021370a7b9",
+   "pcid": "266b4f64f7e044854dcb19acd6eaddcda270a67ceed7435fc08935288f6f42c2"
+  },
+  "research_library/advanced/ghz12_z.dna": {
+   "circuit": "9d3b9cc1ddb0220534548ee861560aa0b87839670fefd80448fb456b571fd90e",
+   "lcid": "2ef02de0b6d05037a2b057c9dc0e4c92957c4794312a3044d89883f2a31bb006",
+   "pcid": "3ea06bbc02b240dc9153a977a74e6e2f4f69f42e2cc79dc1e833cfaa9c8988e6"
+  },
+  "research_library/advanced/ghz4_x.dna": {
+   "circuit": "4245a64a1d6d989c713985a8d04d267f747bb9466677783b737ea479bb10235e",
+   "lcid": "93db2bb02adc3740beef7aff6e5551e6beb22b5b30aacf6f99592d18dc1d18e5",
+   "pcid": "c114bce71996fb7a08d8054161121017872bcfd02ad2b75d981eca4536f78923"
+  },
+  "research_library/advanced/ghz4_z.dna": {
+   "circuit": "6dd4728489dbfa682d8d130326def7e857e93d8a623a136537ebdab158d2930d",
+   "lcid": "9206429b94c431053323a95a54f2b7f657459e51a49c6b83ae820f70576daa3c",
+   "pcid": "88c7686097541341bb3570db61c8559b704f1cde4e27c9680930eefdd5f1212b"
+  },
+  "research_library/advanced/ghz8_x.dna": {
+   "circuit": "fc3dfb9ba9b770416d5552ed2201dcb3e5b1805cb070fedb26007cf75c579a01",
+   "lcid": "3c876713003f9c2209a6c925576aa420547de9ecfc3620f04c2c576251b0bf77",
+   "pcid": "8df79682a8633f5edbd8c9d133be7d68002ad25d2429f300a1c3428c8d8a4ab4"
+  },
+  "research_library/advanced/ghz8_z.dna": {
+   "circuit": "c010ee2da49444b45a80722e5764c22291efdf3d91e1022dc30c3172d06cd737",
+   "lcid": "4b13965b908428bcac109cedd76a4c8db72d81e746561a898f6d30500e7e1499",
+   "pcid": "5e457508c0ebb0d3e717b1663cecdd9abf222cefde3ce869c244b1eeceb49451"
+  },
+  "research_library/advanced/ising_strang_L6_n1.dna": {
+   "circuit": "a94168695c624c3ed0b091304250047ab0eb66687be801f0645610ca65e446cc",
+   "lcid": "dbf6202d051f360e6d6ce22733e3b02f586f3673b39d1f940cad6f444584792c",
+   "pcid": "57447628fa8c4905d3a824dff4fb3cd6976b265d78b93ca4843ad6e1588718c1"
+  },
+  "research_library/advanced/ising_strang_L6_n3.dna": {
+   "circuit": "cbd4da64812e59e062779d8d68c3548b8273fb15328230d4a5bf9c460a1abf66",
+   "lcid": "3b49be29fc4601af7d652fd6752fedf0647a4f7b30da3b132efaecef113f2250",
+   "pcid": "9bebdbf6580455d228d517fc41f67c5e704c095c5550891d4310b6884256312b"
+  },
+  "research_library/advanced/ising_strang_L6_n7.dna": {
+   "circuit": "ad1843c26a46ea1a32e63dd8b5a5442567346c7fe9fc628660d24a292a800d95",
+   "lcid": "2a6a64b96687a1ff359463da7e5c0b4b549380194984411a3da1b02b7ff2a63e",
+   "pcid": "79aff4ea25f9e7a8becc1be5baac8585dd1ad117583fffc8f44ff6b464aebb05"
+  },
+  "research_library/advanced/ising_strang_L6_n8.dna": {
+   "circuit": "38523a07942708057d3a53541706de567567cd5aba152a4474879ce7ac1df900",
+   "lcid": "d2efb5f89858480849faa6db15534e5823603dbba2c10c2b88e0fc2e939880db",
+   "pcid": "75c8cf39138f14ea19eeacedcc77348fe918512d7e2579167e801d70c16c64af"
+  },
+  "research_library/advanced/ising_strang_L8_n1.dna": {
+   "circuit": "e3f901bb8eedeb585a5e631269cf8b53ac6292459367353c47666aab822b45fe",
+   "lcid": "05fba8be23571a9c90e93402d0fc73cdc30701882447a06d1de0bd3dfff3d531",
+   "pcid": "b45e69817272fd67a764f1dcdcf86f72c0808ed0eec7ff32790cfcad4e4a903c"
+  },
+  "research_library/advanced/ising_strang_L8_n3.dna": {
+   "circuit": "ac4365811517f87a875b6de133bee895494ecd29c4cc4390f0242558aa415ee0",
+   "lcid": "1ba9d1dfd80d5edc151294a4f32b88f266833f39ec7de07fe275db43c46f33b5",
+   "pcid": "b7cf24fe4ebc514be06ee16b0f46c25b0dd10f2b5592cda6b0bdfc930f4dd999"
+  },
+  "research_library/advanced/ising_strang_L8_n7.dna": {
+   "circuit": "c94f5eb150e9e3658636a383d4fff8c99bc6ce7c8fef5d837809ec3ac20bdd72",
+   "lcid": "f3cc417a85160751d560ea06389507b1f30af77e88ceea2405c19c905b652bb0",
+   "pcid": "c95b91b374747267e7e9d4f9e3042b07d013603aea5f00df68e681a8a865cb1c"
+  },
+  "research_library/advanced/ising_strang_L8_n8.dna": {
+   "circuit": "37bc5a4e3c8dd142b2ed7c421b9fecd2016d9c3f9bd7a9b5f44ede3b817a53f1",
+   "lcid": "d4f1a1acd9adedebac3880e34b7860568039d718360de2c75379fdefb1ae0f7b",
+   "pcid": "1f02939d0bbce7d125c88d7ddafa011b5ea37c772168312c9754c57aac4042d3"
+  },
+  "research_library/advanced/loschmidt_inverse_L6_n3.dna": {
+   "circuit": "fb0ae47fda92860a6d65f3e6b7a510d67c08d94408b8dce29b2bf0a6d14167c9",
+   "lcid": "ed9c348db5cfc0b6746b5dd2b09fa932a4e379f3f874e1516562b760605f9ca9",
+   "pcid": "b0e526e6cee6a8f9750b330348bee1b87bfd66b828a92c7bf98f5adc126dc47a"
+  },
+  "research_library/advanced/loschmidt_inverse_L6_n7.dna": {
+   "circuit": "7a4ea27c7b2f736f32928a0acdbd036506e7cc15d562eb1ebdcb1ccf641f96e3",
+   "lcid": "77a9dd020feafe251132a0d271743017db53046cd71630b750bc3997920a7b7d",
+   "pcid": "192a534b9c2cbc31352e80b036af8249844d05f6190e486a9c8d12d5603bc7dc"
+  },
+  "research_library/advanced/loschmidt_inverse_L8_n3.dna": {
+   "circuit": "0cda3f1c0a5df5fff82fe3815593d625cfe2523ea5b2a505d28c44bb30bc8d91",
+   "lcid": "05c3f92fb62b926967a0ed93407211659bc2f3e6582ec7488cea8428052dd712",
+   "pcid": "4cac1ecd2c8eb1edafb57be5a4c74698cec69113f1bfe5ecba3e7ac2f0ec1890"
+  },
+  "research_library/advanced/loschmidt_inverse_L8_n7.dna": {
+   "circuit": "03df26cde0cbad93bc1a82e18514f8c555ca9e4d814407091ec1f0ed1e436639",
+   "lcid": "566a1612dbe18307b05a244447f8c0eb685a36e74a914ffe7b70cdffcc936e2c",
+   "pcid": "2bceec42483cf62aa25e6adda17a71bda884df98486a9c8bbc3631d46174be5c"
+  },
+  "research_library/expert/bell_historical_bad_XX.dna": {
+   "circuit": "ff9a923507e203fee3ba1ade4b37b269c2b843ff884af2e9dd6b06ba59fa7d9d",
+   "lcid": "3b6f952bba6769bda6c070a017b0d9f942098d93212a2d02d10266b567343523",
+   "pcid": "8b04e677c74bcc2babaaa0f0d93116f72811590ff6e452d841fc35cecf4748d5"
+  },
+  "research_library/expert/bell_historical_bad_YY.dna": {
+   "circuit": "166bdc753c77c86dfc1ece15f3fa6a4844da08db8960ec505075a74af7fdacaf",
+   "lcid": "3d9c81585112b85c063b5f5b936fc053f90ddb7c52f30e1c591d82941bb824af",
+   "pcid": "a557d08d2728d5c9264bdae6f1ef7aa8c322dd45acc7a3773da99456f8dfdcc7"
+  },
+  "research_library/expert/bell_historical_bad_ZZ.dna": {
+   "circuit": "2e9a8d5ce453d2a8fffc07cf9f05be3eedb326c9cc3283fb9eedaf9b1d8710ab",
+   "lcid": "2e4b25d8809f2544142d6e003f9f6153ff4157ad17627000f0dcf23d99979e1a",
+   "pcid": "5673c229840ab7e9eaa639b4ff6b5fba1c86cd6ff9323eefa4dcfd923db9da60"
+  },
+  "research_library/expert/bell_phi_plus_XX.dna": {
+   "circuit": "b6d62e88f6076af7734e9084b0309cef664c1d688c306e4be65c845f48fd159d",
+   "lcid": "06e09f09712e12e2203501d735f6b5886dc557d294b2976dfbaed36ca68d046a",
+   "pcid": "b7a0d60aa38ea3f75e728a592d839d98a3884f824739358c4ffece87ee3052e9"
+  },
+  "research_library/expert/bell_phi_plus_YY.dna": {
+   "circuit": "dd8332c44997792b0b7c0132ce9413955e5579c6f6d3ba551a0fe5d88939a99e",
+   "lcid": "e1840d00c2315fba416b769dc716626d724e4065c8ebc390db0a65b0ed8fe206",
+   "pcid": "06b60c9013ee44691d3f6769d5fcfa2be899001cb52320620628618a43f8fd49"
+  },
+  "research_library/expert/bell_phi_plus_ZZ.dna": {
+   "circuit": "be7a3ba1c07033ea23e89101345d619a33fb33b51d46d6c84e8e7986748bac0f",
+   "lcid": "2ae54f72663e94dcdcd955b84f5f03881b7575ef1584cc77c7b7c7103e9b86b8",
+   "pcid": "3f157f3c6725574a7164a8fcec5c3ef24e1cd7023eec5d8fef385638c5784221"
+  },
+  "research_library/expert/bell_product_00_XX.dna": {
+   "circuit": "8746433740b220f8c0b2c5d81a3fb78d8f9c5a4452de8505135310d1c241a039",
+   "lcid": "a2e0149dc43a0a0c63c7390015d1cdb3044ecf2d2388bb89c8a352f1441843c6",
+   "pcid": "43b13a7a0225ffdfbbb6f1a0938df80f061962046c899cde4b13f76bb5805972"
+  },
+  "research_library/expert/bell_product_00_YY.dna": {
+   "circuit": "6ad106ac369eb916ab14dd38faa8a885823e39d5205fe97d059e5836abcb7c22",
+   "lcid": "82eba4e299bd61ddd10b594a3c921848e265776c9465568f0350a150f3cb6ead",
+   "pcid": "088e53f473d7cf8884c9627c6c61fec49e78e09a3ede7ee9ecc45f00e0bfc158"
+  },
+  "research_library/expert/bell_product_00_ZZ.dna": {
+   "circuit": "4f82253de4bc87222b224caa1f2fb7003049fe1631dab7584436f9dc9a3ae0c5",
+   "lcid": "4181bbbdbf0ec0a930e95c9a1437f8b67b30bd4868364578c9e8f2ac2cfb8589",
+   "pcid": "5ef781410ca53fd5fdd9d6aed642d422592a34faeb99989d64892a38281fadff"
+  },
+  "research_library/expert/bell_product_pp_XX.dna": {
+   "circuit": "d94faef46efdc850643f1b0637b2d6631333490fed6c033477cd05b8f48b5ffe",
+   "lcid": "8de7aa83b20785e5b71d38a05f878f00618919012915348ca2b10b6a3dc5ee1c",
+   "pcid": "df45f556efab1ecb89ed08ff4d8d73952aae7a8d752d6636d2881143da519807"
+  },
+  "research_library/expert/bell_product_pp_YY.dna": {
+   "circuit": "926b6ba5977c07579da43c8cd670c28ad314180108aa3dae573c28be4d96127e",
+   "lcid": "906450586ee7daba7a56329d05a1e3be731e9e5239472a57806ca31351a0414d",
+   "pcid": "3f8fa50d171329156f8f6315b5181d1d5769a0af1e9e9e246a39f0b0ced66112"
+  },
+  "research_library/expert/bell_product_pp_ZZ.dna": {
+   "circuit": "8746433740b220f8c0b2c5d81a3fb78d8f9c5a4452de8505135310d1c241a039",
+   "lcid": "a2e0149dc43a0a0c63c7390015d1cdb3044ecf2d2388bb89c8a352f1441843c6",
+   "pcid": "43b13a7a0225ffdfbbb6f1a0938df80f061962046c899cde4b13f76bb5805972"
+  },
+  "research_library/expert/ghz_chain_12_X.dna": {
+   "circuit": "e9b12ccb4743a6ed58bff7f9c7e929d1cbf3793e6b212316ff7d052e6192a0d4",
+   "lcid": "e302a644272171bfb7042b9ed4b0fe4d07b6b0cfb380f56c806fff021370a7b9",
+   "pcid": "266b4f64f7e044854dcb19acd6eaddcda270a67ceed7435fc08935288f6f42c2"
+  },
+  "research_library/expert/ghz_chain_12_Z.dna": {
+   "circuit": "9d3b9cc1ddb0220534548ee861560aa0b87839670fefd80448fb456b571fd90e",
+   "lcid": "2ef02de0b6d05037a2b057c9dc0e4c92957c4794312a3044d89883f2a31bb006",
+   "pcid": "3ea06bbc02b240dc9153a977a74e6e2f4f69f42e2cc79dc1e833cfaa9c8988e6"
+  },
+  "research_library/expert/ghz_chain_4_X.dna": {
+   "circuit": "4245a64a1d6d989c713985a8d04d267f747bb9466677783b737ea479bb10235e",
+   "lcid": "93db2bb02adc3740beef7aff6e5551e6beb22b5b30aacf6f99592d18dc1d18e5",
+   "pcid": "c114bce71996fb7a08d8054161121017872bcfd02ad2b75d981eca4536f78923"
+  },
+  "research_library/expert/ghz_chain_4_Z.dna": {
+   "circuit": "6dd4728489dbfa682d8d130326def7e857e93d8a623a136537ebdab158d2930d",
+   "lcid": "9206429b94c431053323a95a54f2b7f657459e51a49c6b83ae820f70576daa3c",
+   "pcid": "88c7686097541341bb3570db61c8559b704f1cde4e27c9680930eefdd5f1212b"
+  },
+  "research_library/expert/ghz_chain_8_X.dna": {
+   "circuit": "fc3dfb9ba9b770416d5552ed2201dcb3e5b1805cb070fedb26007cf75c579a01",
+   "lcid": "3c876713003f9c2209a6c925576aa420547de9ecfc3620f04c2c576251b0bf77",
+   "pcid": "8df79682a8633f5edbd8c9d133be7d68002ad25d2429f300a1c3428c8d8a4ab4"
+  },
+  "research_library/expert/ghz_chain_8_Z.dna": {
+   "circuit": "c010ee2da49444b45a80722e5764c22291efdf3d91e1022dc30c3172d06cd737",
+   "lcid": "4b13965b908428bcac109cedd76a4c8db72d81e746561a898f6d30500e7e1499",
+   "pcid": "5e457508c0ebb0d3e717b1663cecdd9abf222cefde3ce869c244b1eeceb49451"
+  },
+  "research_library/expert/ghz_star_12_X.dna": {
+   "circuit": "ad9ebf003bfbccbc2da9fead6a05c420a06ee9de8238ab58c241088e0853416f",
+   "lcid": "cfa23254f977c77ce2f710b5fd1298762f023a228cdc0dce76c97b461230cda3",
+   "pcid": "48f88409d185c20af9f09421603bc3d5fe0122130a955ae5f51b2b87b1f2f867"
+  },
+  "research_library/expert/ghz_star_12_Z.dna": {
+   "circuit": "d8bdee41a04adde0862d7d5b48f2a91de63d26896e02806ff54780736081232f",
+   "lcid": "14d2310314f8af2d8d7f1ae9137df103631f6712a244b312722ce90ff712548e",
+   "pcid": "ebcd7487a029cff8a26ee0eb6b14e8a62b213556195240b8f8cb9292ce5f53b9"
+  },
+  "research_library/expert/ghz_star_4_X.dna": {
+   "circuit": "666382df5f8e9a36fa64b28a6562432cd73d8b0fce3b1754f3869409f09c3f52",
+   "lcid": "c42a71b2722fe2f3a8563b62ae711f4576fa2c45bd782f2482227a66b31bb614",
+   "pcid": "b81b39a6dc47609850b2531284f9bedb8a3865be00b3f7764bd54011f060ad30"
+  },
+  "research_library/expert/ghz_star_4_Z.dna": {
+   "circuit": "7ebcc157f10be78a31eeb6944bd80a10ed7d54764655a741195d33e4d7e5f2f0",
+   "lcid": "77776ba65db0af17af0d4d0eb0966a0b6604259082a087425aacdbb88a393edf",
+   "pcid": "a1fef33fac43efc0a71dbe98d09a4256e4e7ef65bdbcd7802eff1ca5ebebce82"
+  },
+  "research_library/expert/ghz_star_8_X.dna": {
+   "circuit": "e093598c6b8aded2bcd4c43240bd28f50c596af618e985a60e401ffe016a24ed",
+   "lcid": "113f1a9373aa47fc489a8ab79e89dbb2452ca6ce871938bbcbac6f63aeac59ca",
+   "pcid": "ccaf1cd64ca9c9bec0ce4a2190d52ab200767610b568769649ae6bef16715a9b"
+  },
+  "research_library/expert/ghz_star_8_Z.dna": {
+   "circuit": "c0c60abfbced18b404f5650a0954dac220ac0f15707a361c7c92dee18704fcce",
+   "lcid": "9c3ccb3516eddca1edf1b2550fcd06ee316cb50273751f733cc4f5d773c18881",
+   "pcid": "90c3bf645ecc791395f27ea88baf56e2aa2cc91c5f5180f5b0c203b8fcbd9a2a"
+  },
+  "research_library/expert/ghz_tree_12_X.dna": {
+   "circuit": "492ee5b1923ea23530a20cacde94bf9b1f7e743d324551f23214416b8f0918fa",
+   "lcid": "8134cc85264bc0f13b87da011c948b9edb949d6e5ea6566127996d17c6df4b74",
+   "pcid": "0202c9f0b98d82bddeccc267c5bdc2c0d035acb163fb5d587867c4f4d2732e02"
+  },
+  "research_library/expert/ghz_tree_12_Z.dna": {
+   "circuit": "ea261f13877661c36e89fffb6f23d9e9af2da36c204784363c2d7684058eabfe",
+   "lcid": "1e40257a2a26a98b8fdc8702ccd70f3691ed409b2195625bf3a93ecfb6c37276",
+   "pcid": "cf71e10ca562e0a01902f3ae5f6c48957314575c80fd2554bb2e688423b1cdd9"
+  },
+  "research_library/expert/ghz_tree_4_X.dna": {
+   "circuit": "1bfd6fbe16178d2c93f3fb5a77add4350ebaf7d72f6d7e277ad95a149af59d06",
+   "lcid": "87488819c036de3398e958de8d7a497b5ebbf90529cc0c30287b234b72f39551",
+   "pcid": "1845ccb22865644c32be9c30a02ffd2c02d87eeeefc5031fa39d24f364b30947"
+  },
+  "research_library/expert/ghz_tree_4_Z.dna": {
+   "circuit": "fa3827154e453b222e0ce192bab676816d3c501ecf04fa7cd3c5e14ccd86c0d4",
+   "lcid": "7968aeb079c4c7c7d0a0b937bfa0e60006fbd04324d0387a903809f168563c6a",
+   "pcid": "0c2222e397b2249faaf20587ddc5161d55ac8c36fb86e645946ea7a94c9ac27e"
+  },
+  "research_library/expert/ghz_tree_8_X.dna": {
+   "circuit": "f1abdb317d310d02c861f97341bc02a1e7b0f0080897ed8a5736126626262357",
+   "lcid": "f506b675d37c0d0c3c69832a7eaf18862028b4fd5b0d701ffefe3a8dfea9bebd",
+   "pcid": "4a1f91dfe80d211735561a75c59eca1256b56e659171e7f42218e3a0e3005c77"
+  },
+  "research_library/expert/ghz_tree_8_Z.dna": {
+   "circuit": "124436cf3c16f939892e6c9d9cdd73ce3c2ee86d62f86b6726324e846f4fe481",
+   "lcid": "827ea9eb9f6333b37861fad8297c26527e8e808230236c6f543332ee01945733",
+   "pcid": "777b7f00888ab86b0c3c6fe8b399c09cd6f1f9ff07bbf02c64a8f2afbe711f6e"
+  },
+  "research_library/expert/rep3_syndrome_clean.dna": {
+   "circuit": "9feb0e722dca650cba0470f40c6bc72e8d059492d7e45dc4e4e1c14f2ba0b00e",
+   "lcid": "f2a783df385b93c2b101f1543e08f86df737f7bad3340ab1452405f3dcd4bf9e",
+   "pcid": "d1b0a820af1e98edbdd0e1b96bc7d620dd928eac8e6ca711c088985f214280a0"
+  },
+  "research_library/expert/rep3_syndrome_x0.dna": {
+   "circuit": "f626bb71369cd4eaee95b46451c6c2abee6965a9333cbff29273e09128021d2c",
+   "lcid": "97600ed33a3346f4a53d0be178327d1e9c39016b1ec51dfb0927faa4f7e520c2",
+   "pcid": "903573fac07c24c6954ac61c74789afa99353a1bef41999dff817c46199bb5bb"
+  },
+  "research_library/expert/rep3_syndrome_x1.dna": {
+   "circuit": "ee7a54a7ad010022f87790fc04fd8077d7ca27eb856e8ad04c589f1ec06a2891",
+   "lcid": "23836ca8a1f2801b3a1da3c32d5950fc1e29eeae48127beef9fd7acd5d71b778",
+   "pcid": "f4bcd475b575f08939641d2fec6c6c065b7230824bc21b7d072e575a7637eb2d"
+  },
+  "research_library/expert/rep3_syndrome_x2.dna": {
+   "circuit": "dfe7a898cce9630210b1aad785f49caaa1f0d2ca739efa14cc8a69f4c901365d",
+   "lcid": "954cdbb877eb78842d485bcf73dedc9ca5b3ed4d0c49098e1be9c7c852d9392b",
+   "pcid": "52ca5a8aa1edde6c7827fa0801bfa1690b9c94d4ecb88260c3868929f0fc8d8e"
+  },
+  "research_library/expert/rep5_syndrome_clean.dna": {
+   "circuit": "f4e93610ec9fc57cff7cfbb956644309a31723fc8c94b9b3fccd77ff4c3a280d",
+   "lcid": "4510f18c466ff7294fef33270cb31519bb815ed3feb28822ffa53d0fd96478fc",
+   "pcid": "b9cd1376092e9794b01bef57561cffc041e4c462140ca7ec86a90bbd10ddeb9d"
+  },
+  "research_library/expert/rep5_syndrome_x0.dna": {
+   "circuit": "f7c243c0cfa556c1e35bb1254f740e6513c2ebb30cb2a3c17f705ae3a00e5fe1",
+   "lcid": "055361a521ee7d9fcb85b2b32a94144538c766b936d68b1fe6a8039e769409fd",
+   "pcid": "341b3d9faf6c354f49c1657c262c289065c7919f55b2bbefe871cb1e1e1c05fc"
+  },
+  "research_library/expert/rep5_syndrome_x2.dna": {
+   "circuit": "14f3a847e85c9f25acc7528bbf0dda833577bd5cffb9b25f9a29e5e10ccf4c46",
+   "lcid": "216332a8e14a371990d66189c838a582b3189d573b5a3082be350a470d4f8f73",
+   "pcid": "ea88d7a084fd6625b12cbfde22aa02725f2dd9e0f20fe64c266438abb3840a12"
+  },
+  "research_library/expert/rep5_syndrome_x4.dna": {
+   "circuit": "13348e442a012a5fb09f9146af3bce7c802bd7a5f247f70bf72811dae01c76f4",
+   "lcid": "785b85a5824b83262e5e517aed4b9c734a2df0991c55575f3cfd8b81facc97a3",
+   "pcid": "2b7fdfb04452bc95e3dbd8f4319c082ff39163929f732a2b39853ab7722929f6"
+  },
+  "research_library/expert/rep7_syndrome_clean.dna": {
+   "circuit": "6cea673ddf6af7e3f93b1709ea7385b0401ba8520994c88117a4806fbc52c339",
+   "lcid": "fdacdd9056252c199132126759085643ee61a773eb07caae09ec9560cef52dc1",
+   "pcid": "1a823d3c572ad8e2315c78eceeff3f6a09c86a7d45d96c42e0a1ecea912625f5"
+  },
+  "research_library/expert/rep7_syndrome_x0.dna": {
+   "circuit": "ed6e1f10e7f821b1b8401ebf8c850ae0e19f86b1fcc93a6bbfbc52dd46a04258",
+   "lcid": "54e670017459da5e374516ff526b3a2a551b990230a0f438aa0664cf0d6aaccd",
+   "pcid": "b2b86173715c09cd6d1ce3f9e56572fa54870ef190b68de5de9b1956fb53c0a7"
+  },
+  "research_library/expert/rep7_syndrome_x3.dna": {
+   "circuit": "7c88c942e896361af178005fc4400bec7cd963d11b8024021a6f849a10eb73ff",
+   "lcid": "5b06cd0d45e56e71cdded4113878b1d46277369039da6ccacc298c4367216e46",
+   "pcid": "68f43e7a4e612be893fccd73e1fedd6035589005c8e293a813c17b2a5a931410"
+  },
+  "research_library/expert/rep7_syndrome_x6.dna": {
+   "circuit": "a73f78c7ae9da586ed108ecd1b0d907a123293e850999ecd13e0483073695f9b",
+   "lcid": "9e79e8a1d81dfc6c26844228897188b196c6dd56db6a0103c361b2ddde148eca",
+   "pcid": "3c65a94cc62c04fa8f36785ae9f33f4a0fadd9791caf46f8771f350f45eb8e2b"
+  },
+  "research_library/expert/zz_ramsey_0_c0_X.dna": {
+   "circuit": "1138c4a2367c471bd68104d4b3a2c042b914e6698e6bdca46e84e20dd58f3ffe",
+   "lcid": "798ec2c06a20fc62ba9721f46d52c2e9f90e5f000bb8b239292f26af9d01b29b",
+   "pcid": "d43fca8345ff1b5a88c65f9fccec2bf724b9fb6ad9f8ea2e1fd77d231355d7fb"
+  },
+  "research_library/expert/zz_ramsey_0_c0_Y.dna": {
+   "circuit": "2797f2831b41cc7939f1ca7c0c1dd38ca2250d837e55cbfcd0be99b99823e9ce",
+   "lcid": "99c61d525c70047581898d51e63614a579a3b5b2bd41b4eb455fee3ebd6af3ca",
+   "pcid": "c3251e421b019c791ea1c33e2f9975c1b1a06ad0b23dfdddecbce048be93595f"
+  },
+  "research_library/expert/zz_ramsey_0_c1_X.dna": {
+   "circuit": "dc0a478be216e761d54e0b78987ffb29bf131079600a3e5c77efa80a723f2528",
+   "lcid": "43ada8290e565ab57585703e493b138de94bd47eb1efe45505cff33c6a2733db",
+   "pcid": "5b586fcfadb033c6830a55cc4abb91d14ad7670fe6e7e97e7ec5603e0c55b28d"
+  },
+  "research_library/expert/zz_ramsey_0_c1_Y.dna": {
+   "circuit": "8eb734efead212796266ea035dfa93b55c473d33c6280a457bdf6b7395560f3e",
+   "lcid": "b7b4eb60eb8b1ca3b103622e3653298dd9efccebb04c26f022abac43979421ab",
+   "pcid": "54d447fed0c26544c2bfd94ccd2f1c8802f99fc34873d62bb1d0ffb283a30be4"
+  },
+  "research_library/expert/zz_ramsey_20_c0_X.dna": {
+   "circuit": "bf60482a5d9155a2853c44d0311a21270eb1743e27c7812b607b5bc802ab1f06",
+   "lcid": "cf533e102efba259c35d8f9bdb49c14f5721e15f57028b6a1b3db8d5e5dff15c",
+   "pcid": "73194e2beda6c9202f055f74ee923cd1a1b0923f1570ec8c1632665d99c5dde1"
+  },
+  "research_library/expert/zz_ramsey_20_c0_Y.dna": {
+   "circuit": "16bcb0960e05dc66463515a70e3f8845563a26214ae741eb2a549ee3b5f25a0d",
+   "lcid": "6aaac31c9df2013f0f1bbf69f58ec57d3112b07a1d15c4393de4543dfe3b4538",
+   "pcid": "c87f05919e324b18431146cf778f4e925a5abad1fe82f994ea6ac480c002975f"
+  },
+  "research_library/expert/zz_ramsey_20_c1_X.dna": {
+   "circuit": "4c941487d3d851180aaf6963e557a70e45741de151fb84968192723416848088",
+   "lcid": "fc0b14fd96d41193016f9afb0c672615ce74412d443a3529d2200d7c88b639f8",
+   "pcid": "500252b441b1d3015ab7f7ce846e08f53354d8e732e0573b79c52c7b59782d41"
+  },
+  "research_library/expert/zz_ramsey_20_c1_Y.dna": {
+   "circuit": "666d174e4f81ca75c24b3281b5162c0d6721def1303a24b7e92ed2b060d030bd",
+   "lcid": "7fddb67b359067370149bbdfec9327a48f50452f725bfc7bcb2a2426fc0205a5",
+   "pcid": "ec25ee67ff0d9d2645d8c1188e1272dc9a5306438403907a85eb29d439c5e4a1"
+  },
+  "research_library/expert/zz_ramsey_40_c0_X.dna": {
+   "circuit": "79057a2934d9d53314c007bcc123a762880ddea78dc09f6a20943418e8641b80",
+   "lcid": "d94d11de461290858ed62f559bd1788c2ca49141915a8a87f6bc9f83f3f8fcd4",
+   "pcid": "aa5d0e5fbc3fc7deb4ea3f50a7a4a214e4c3ef028d4a0502dbd548ea8d27b1ac"
+  },
+  "research_library/expert/zz_ramsey_40_c0_Y.dna": {
+   "circuit": "8421f5278f6dc4b908717dc97e667a833d1f1cdeb0867d333d6141ea56289098",
+   "lcid": "5e9dd0fb29a1d7e24a1a5e6fcdb45bcf84071f42688ab952856d9452e9bfd841",
+   "pcid": "981d1078230b6677c5e8dd79f278534d412c1815261e8651b6d116b502bff1b1"
+  },
+  "research_library/expert/zz_ramsey_40_c1_X.dna": {
+   "circuit": "baea013e16835faae608cad4139f030ff4212b5fe4999e93eeee64ceb7b0a3ed",
+   "lcid": "b69b04b3c98ec99d83d73870a2614dbc3fb0c7f7cc6cc8823397cfb9658c8921",
+   "pcid": "d4fd6c2622d265dd0e63ded8a324794d38257e999261512deb8c6f04a0eb65e0"
+  },
+  "research_library/expert/zz_ramsey_40_c1_Y.dna": {
+   "circuit": "dbfffed8de5f74e27a5dee758d3a4693069cb54077520b0b101eaacf04481c0a",
+   "lcid": "e12cadcb926187965c963ee26cfdcea72959b1103a4b989f0c87391b44659729",
+   "pcid": "74f62fa268f19e21d8c1a191da3da85ad9b9279ce125d60fc7b28684efbee567"
+  },
+  "research_library/expert/zz_ramsey_80_c0_X.dna": {
+   "circuit": "de690f03c68f5680d34cf9f079bc501e2396131738ce92e0d626e5d185be278a",
+   "lcid": "2d616f13ca7b08f165c4e543653eb5e48136f367172518ed920bcc1c5fad90a6",
+   "pcid": "e1b831922dc472d4724510b58ea2c6080db4fd9a118d4346131cf76b3a6672fd"
+  },
+  "research_library/expert/zz_ramsey_80_c0_Y.dna": {
+   "circuit": "90c60d92a9c5d7b60891607198ddbb306193fc44a5acb047ab675f50c279b52e",
+   "lcid": "90e5f404f7b66c09063a31ea58be388cd785c50d33c057cc90a91266e1e22a9a",
+   "pcid": "fcd966e5c8c07300e6e690e88b4a0e6bc9e00fe9f122fbc70e2a17de343bf253"
+  },
+  "research_library/expert/zz_ramsey_80_c1_X.dna": {
+   "circuit": "4757ab0ba9fe877b32f45506f9a26fc70116133bee72ae68485782f4da1049b1",
+   "lcid": "20165119b52a4d4a237cc893989136354f2c45f3c71f273d9052b2d53ab5d462",
+   "pcid": "5a13b65f55676822b39f902fc62e1cbe6b4632ef32a6f837c962739395ed7c95"
+  },
+  "research_library/expert/zz_ramsey_80_c1_Y.dna": {
+   "circuit": "be201ec25beebbd682ab7883b9780afc2bb368398d941ee8c9fdaecd68581cd7",
+   "lcid": "bb972a786686f112b9b7e624445719bdaf7e98d5df5624ff5834aa4ba0e79a2a",
+   "pcid": "339f000296007a426551de3bb956fba431890a40b7afc684c166daa7cde04dd9"
+  },
+  "research_library/original/bell.dna": {
+   "circuit": "4413d4795f43bc39ac9095413752e3e6fe91a19ad660342ab985b2fc88ebe474",
+   "lcid": "2ae54f72663e94dcdcd955b84f5f03881b7575ef1584cc77c7b7c7103e9b86b8",
+   "pcid": "18942551cd7f36bae5a9484487503b0b6067266fad5a14fd2e5057555718ed1a"
+  },
+  "research_library/original/dd_staggered_xy4.dna": {
+   "circuit": "b4ed50518ca87a69ff9376d2ec96c1cc814edcf80db4a3c0bbe3a0fbce865a01",
+   "lcid": "d9a33b83e27af426494a278abfe34fd94721624c40e5e7d7aba313d0ae196a36",
+   "pcid": "77d8a157d6ac8726c4a3157749bc01ed8c9d74cd02ae8373987b43386110ef38"
+  },
+  "research_library/original/ghz.dna": {
+   "circuit": "b695476a3a40595f2f2dc1e679372e5c5ea2f49b8c1b58ee800d1c06bc3ad9d8",
+   "lcid": "97839b1dbb9166974d1092b4358c676d54c54c81b40fba2fcac4f4c0e2f66c78",
+   "pcid": "b414500ab225cbd3fb4c8a34b237867363e673d9d17ea218ad86d7dfa919a929"
+  },
+  "research_library/original/np01_across_n0.dna": {
+   "circuit": "d515eb846bfbcfb2b83a91fd31c218236b34515a252ca642a4ea5ad670eefc34",
+   "lcid": "5bd5f0dd2d2ee3e6e0545ad1e56866d830a58e9ce069a5cf317f40e286bb031c",
+   "pcid": "3c411e13b6c3487019eb04916f07781919a42530003d56c013a99f0cb7d9c947"
+  },
+  "research_library/original/np01_across_n1.dna": {
+   "circuit": "dd0de220f59587515a9ecb85b91a75858ea96dd79edb609b7a49c2a93f27173e",
+   "lcid": "acd1c5838af1feb08fe439080b62711c515c333bbd8de061844b7a21d33cef1f",
+   "pcid": "62a5b7e33ec3ce6812b9ed619e03554d03edab8dd6f108e42235c7ac6e588658"
+  },
+  "research_library/original/np01_across_n2.dna": {
+   "circuit": "5fc1d09536a279ee04c61b3264f23eef708c05a72683de32d3cd5521e3f16963",
+   "lcid": "9ca400016177ad1a7a5eae2c67519fc7967967f02e9b15db2a79558c35b409b5",
+   "pcid": "4ed9f5e8a8f1554355c9a25787982dd95ce82f1ea26b345589e42933a536957f"
+  },
+  "research_library/original/np01_across_n3.dna": {
+   "circuit": "a8f7755d1d68133209d6dee6243631902bd755033b95883fe1a6fd66d48e090d",
+   "lcid": "7f55a567137e863629f65fd888b4c5a048831722b3f7121869b7862849884a44",
+   "pcid": "2d2ab24921e020d4797fa12b976202c5556c9c890f8346abdfe01be081fcfa82"
+  },
+  "research_library/original/np01_across_n4.dna": {
+   "circuit": "770c31eb17cbc3305a94a06cf8796eed6f58bd5f5f9d2c2418292224cd37162e",
+   "lcid": "85ad9cc50bd844bdb493a40b31d4f119f0731efa886627e659178af50267ceca",
+   "pcid": "0b1ea69110bd0ae69e94eebc1d92a94dbf44d050c16795a0dd8931d91d688691"
+  },
+  "research_library/original/np01_across_n5.dna": {
+   "circuit": "58e193d08c29b79ad5caac666470368ab0a9d267a7f0ff5fc8935e09ff1efdfd",
+   "lcid": "82953019036576c1eb23559325024cdddbac816468ab62bcf78935e7707856e1",
+   "pcid": "658d299034f4c8b30a57dfe17f051f1585f8f06d1c03045724fc34723533e74f"
+  },
+  "research_library/original/np01_across_n6.dna": {
+   "circuit": "629f8ad5012d30f8113ae29e7fe44b05dad69ea7da32ba923f40ae1069e4adcb",
+   "lcid": "6168aeee3c15d308a8ce462b3f871f48dde38a5c9c5fc469bd91b7acdf54d75e",
+   "pcid": "e4a46b5b6dd2ae82f4f28412e6a25cc670497078346f978ee49da5acaa5b0a8d"
+  },
+  "research_library/original/np01_across_n7.dna": {
+   "circuit": "af5bf72eb2c2b4a91e6cf267dceb4b4d0fd1f69ff9308226fed26224d241c012",
+   "lcid": "80bd87ff5f107f4f8beea0ddc3df87e749e88d0c5d8af4f59200db394868d18c",
+   "pcid": "8148c5066a1757751a58d08da1094fce80e7e3c61092ac288e6a098f78e4c58a"
+  },
+  "research_library/original/np01_across_n8.dna": {
+   "circuit": "803aedd6e05f1ecb3a32f74e9999cbbe946d984f54c7382a6ec851c961b2fd17",
+   "lcid": "477ae3247c9fc887bff7061db319760511c4d70c36d7eac2d9a729b2bf885c44",
+   "pcid": "de2704f5a02abd519447955f938af66a07667188b4e092d3e13536ad9143476a"
+  },
+  "research_library/original/np01_within_n0.dna": {
+   "circuit": "d515eb846bfbcfb2b83a91fd31c218236b34515a252ca642a4ea5ad670eefc34",
+   "lcid": "5bd5f0dd2d2ee3e6e0545ad1e56866d830a58e9ce069a5cf317f40e286bb031c",
+   "pcid": "3c411e13b6c3487019eb04916f07781919a42530003d56c013a99f0cb7d9c947"
+  },
+  "research_library/original/np01_within_n1.dna": {
+   "circuit": "722ec0e2331c406346e97045fa2245ee27e0e2b6484ae931a373ee67f517de4f",
+   "lcid": "6e406c230f5651bdc534fea916d0344dc9d62cc545013766858dde0e7fefc29a",
+   "pcid": "37e8182fc92e66cb62423101a4529dc3736d047a0e717d46a3069692049de1b0"
+  },
+  "research_library/original/np01_within_n2.dna": {
+   "circuit": "27df14097b1a74f4c7eaff8125742652e0ecda0f6ac65dd254d6dc75ad2e497e",
+   "lcid": "85ef9382b51b813efd14bb44f8c592c16bfd01240d285430931ea75c44dc066d",
+   "pcid": "c57b3fb6d60ffeb9766330b1042ca13926c2430d90644a5b0e08e7f4612908cb"
+  },
+  "research_library/original/np01_within_n3.dna": {
+   "circuit": "0a569fd792d1c03144e1a8538a9ab30d17c7c0a7f5ff143d0af732ba79da0c67",
+   "lcid": "d1b69be4b1a98cf283ccf358d93c2097d94f51a7063edb964ee370f93d419ecd",
+   "pcid": "c94810fcf6d780b109c0ab1fc0b2e2b2b90eff4c60025a83687b5a5b88956491"
+  },
+  "research_library/original/np01_within_n4.dna": {
+   "circuit": "27b7867de5a8e8ee986d4a657be4671232870f18e5ef9426ef00926acbfe4741",
+   "lcid": "3ca5af0ccd66a6b95c33ba869b0b1d88b36afb362e011fd7ea5076d420ed873e",
+   "pcid": "464bf8439797ee84a25863293201168f419381fe1c5ca753058be7472b3cbef9"
+  },
+  "research_library/original/np01_within_n5.dna": {
+   "circuit": "0007bde2080a7cdfa52dc6ab1cbb13cdb88dae3cf6680d5bece0cb77b84dc1ad",
+   "lcid": "c1911ab9c824715532d739b323e63c3292f16dcb48a7ac1e10974b950a1215bc",
+   "pcid": "f4f4a1fbe925029ac7733507f61eccf8a55e48fe307f3d70277fb5781e65496c"
+  },
+  "research_library/original/np01_within_n6.dna": {
+   "circuit": "e5cb18c473d3421983c59d73a5240a1e157c7df148230304b57413c9110b3985",
+   "lcid": "8615827d98ee1242112e46339bf47774f25450273b933faabe8ff63747cf93a8",
+   "pcid": "0f172fea2b0f47dd34520d1dfc55d719449f65ee2df51fa0c7eeff7e9c849c69"
+  },
+  "research_library/original/np01_within_n7.dna": {
+   "circuit": "62168b0a265128045b09d19ac402983a8979cf885c41c92c11bf873c7889f7d2",
+   "lcid": "c4faf72b56c3ecb9f1e7c2a36a5652d170cc14dc323110304b9f23edfd08604a",
+   "pcid": "3e6a61bf7cddf3e8f5d2b30dd848e96f6a84b9537d63295722927362ff3d9438"
+  },
+  "research_library/original/np01_within_n8.dna": {
+   "circuit": "625ba3d8a5162708f91072ceb35abf8720063144a80cc6c014cdfdbf6068c89c",
+   "lcid": "9b2f7f17458c8492ab183d5ed532481a75bac53129e26cd3e8c54405554a1af3",
+   "pcid": "2a784af12bc775c0c9f4ea18ae3fe78808258663cd7c082647eb3b79cc7cab6c"
+  },
+  "research_library/original/np02_control_t0.dna": {
+   "circuit": "a5c29a4ee6317cc94f8d6cd3432ace74b47927b4e8d2448c55c1c49004e476c4",
+   "lcid": "4dcfb819098c553d82ca5f3806cb1118883962551a6dcab37950a1cce13cd07e",
+   "pcid": "a8358fe640dec3607083c73e84c198724c0b1e404f8981472fd2e25690d0e44d"
+  },
+  "research_library/original/np02_control_t1.dna": {
+   "circuit": "64a76c4312a6210bbb0dc37bc2f184a594704125056ff3fb8e73e13de8df7231",
+   "lcid": "be201882b87b937f5efc112fa3e5ace9a981451ac5f334074ad03c237dd03ba2",
+   "pcid": "4be2df451128e842983770b76df2dae830238ccc77bfd6bf95fcd4be37fa68d2"
+  },
+  "research_library/original/np02_control_t10.dna": {
+   "circuit": "43053e02abc50a5f48c9ef92aab85d841a7139579710219c002b63c1f7c76979",
+   "lcid": "402dba81d94ce5c1e44112bc6fe6a7388552eb4188b6c262b2ffa7a04d6d8c58",
+   "pcid": "acbd4835ad8b2d726ab04e3baef968680230cfde42b36f9bfedadda9c2ae1eb9"
+  },
+  "research_library/original/np02_control_t2.dna": {
+   "circuit": "9deb592ed6c707fa6c7fa8d9187b3459513cb75a54a81a0d120b5e610adddc84",
+   "lcid": "05f19ed9aa4590523bccdb388a5b7f452e830c0fd00e1b8d84593426846e8331",
+   "pcid": "8f74533a898f970812be448c46882160a80d8a3b7c13b1cf10f97b34daaebe87"
+  },
+  "research_library/original/np02_control_t3.dna": {
+   "circuit": "b0f824145810e2c451455060df512320255c3050d1a8d175e35e2c5929a337af",
+   "lcid": "6bd30b04fde275f3325abcbcb5c9f2a5b7f6c8d7a70c31af63837a087448478e",
+   "pcid": "caefb241b1c266f90b4c8f7c6f7c45e5a18626cf07850b1d83a0ac4e0f9971e4"
+  },
+  "research_library/original/np02_control_t4.dna": {
+   "circuit": "13c2f816377febe430ad045bf98b87c39eb2e286517eeed69bc7a5a8e7c3f22f",
+   "lcid": "9fd772fcf4fcbf1b7d89b2ddb64a09ff21ee9103dbc70219b537f3e7f2633409",
+   "pcid": "ecad886ce7044b134382d4dfb8b628de5aff79a4bf39b5bedc25f607809465a6"
+  },
+  "research_library/original/np02_control_t5.dna": {
+   "circuit": "4a4276d989d907b038009d95deb870fbeaf7eb05ef77964b7f4d002c85dd684f",
+   "lcid": "02c01033458dd8efbcc5778d3182d2002ea10796e33dbfdbd7a743c3ae2ac7ee",
+   "pcid": "9d8d492387e991a1091d264156a498a4d1f79b5c21e1567856dba5fc2427b74f"
+  },
+  "research_library/original/np02_control_t6.dna": {
+   "circuit": "47e1c40c9ed93132507bbd9c4f51aaef6383cf13f407716ae796a7d508944aef",
+   "lcid": "646ce1b3df99131874269c534334f5b7a106c78850b0ccec85bbe98543fa16bf",
+   "pcid": "fd0b82095486f571e2780a01b96d4ea093ac9c82a62ab8e9d214cce08b1195dc"
+  },
+  "research_library/original/np02_control_t7.dna": {
+   "circuit": "53d6b9472bb541c2a6812ddab128f2e603b5f92154e64478b7f6e04e0e6efdfb",
+   "lcid": "f23448e53df9e0ccbf9296120eb2d0b1b963772817949538c9937d25abe30a65",
+   "pcid": "53cd22d107f6430a69cac006904cd32b82de5f92ef51ed0f8cb826f0875f89e9"
+  },
+  "research_library/original/np02_control_t8.dna": {
+   "circuit": "79e665f76f3dfc717f73a90a93b5ab42447da8db5d7717db317564f8453a456a",
+   "lcid": "b832ac655aad8d76fe878e08a74a90e5e2ae1f3658955385a146381f16d6c9bf",
+   "pcid": "5078eff2297f5ba6c32371e39328ab6a6b5426b9c101eb160d49c4f424ca1e00"
+  },
+  "research_library/original/np02_control_t9.dna": {
+   "circuit": "310eaed02aeb416a77f7bbb15f8eeb7e0e07bef88559ce3b951a804e58018959",
+   "lcid": "b5e8e37222bd35882e40031149eb3c4f58c19c0956d2c2842eeb7304cf339944",
+   "pcid": "23cd406a10ac2ee04c8ecbe7b0a9ebfad721cf88702e71b6f26b7dac4096088c"
+  },
+  "research_library/original/np02_interacting_t0.dna": {
+   "circuit": "a5c29a4ee6317cc94f8d6cd3432ace74b47927b4e8d2448c55c1c49004e476c4",
+   "lcid": "4dcfb819098c553d82ca5f3806cb1118883962551a6dcab37950a1cce13cd07e",
+   "pcid": "a8358fe640dec3607083c73e84c198724c0b1e404f8981472fd2e25690d0e44d"
+  },
+  "research_library/original/np02_interacting_t1.dna": {
+   "circuit": "bf6286bee45a610746ac84eca68d6dd02bc2a147664ade504a6248ec81c8db0c",
+   "lcid": "5835791485d180c06f329b6f72059bdb0d4bb492e74371744bce6d75f4e9f933",
+   "pcid": "e1b9f446b3fe1673d99d653cbc95726c5d02219e7878f9fa8100f31243e12354"
+  },
+  "research_library/original/np02_interacting_t10.dna": {
+   "circuit": "827019ddad528d0de24c9159635dbbc2b7471de8ba0d9f8e1d16b2b0c8c5c97a",
+   "lcid": "6e8e082bd7e4d7f35d04dee463c61e57e15cee87c194126ccb358084a9fc4f2e",
+   "pcid": "1f87a6a5c861ed8dece8a4c5440bb6166e2c23f72294cbac0de435c376c8e9e4"
+  },
+  "research_library/original/np02_interacting_t2.dna": {
+   "circuit": "c22847ff353af40b74f26b7e2d6db61e6508f1df8c8de527e1e2e7927628c3f5",
+   "lcid": "666c52ea34c5a6d03cccacea8ccc2dbc579c13b97137a645e345ac19b37b2e31",
+   "pcid": "d8143f49c8f769ba87f0c0da73ddd8162dd3663ac1edf30980e13e6ad8a729c4"
+  },
+  "research_library/original/np02_interacting_t3.dna": {
+   "circuit": "5be675f9bd5cce87ad540fadffecfb49de5bfa80673e602d481b2d27b2ce85f5",
+   "lcid": "0eff8989ea489126207c4e8bd9c622aeb0c17945c6c3e4423eed0165be057719",
+   "pcid": "3514a9f0691486d49efe0ecc62571ddbc145fcf20f735347136759943e643331"
+  },
+  "research_library/original/np02_interacting_t4.dna": {
+   "circuit": "f7f7abe0f78245c28feb68ff5641be7d42007b16f4b40af263f383f3826b5d79",
+   "lcid": "ba9e2fa28f91e87760c5361581a3e7b79f7750b1e6d34b8e84e04d3318d03c20",
+   "pcid": "6a76db19fbf14684f3c56f6c00efdb96beceee0b1554136d431ee5e2424b1090"
+  },
+  "research_library/original/np02_interacting_t5.dna": {
+   "circuit": "09be5db505612b320263e6bda83f871e338c2894b6a56d2c732d48f5d9ddc682",
+   "lcid": "5111c9a02b5a4c43de3f3b9376b28f5e6489e9ec03dedb192d6ec20cd5efc72c",
+   "pcid": "a62d690ceda5cf34ada3538a14bdfd2a7992f758c12d545b3949927f93daf8aa"
+  },
+  "research_library/original/np02_interacting_t6.dna": {
+   "circuit": "4f927b65ede0d66e7b808b288958fc68e203cd2b480ceec416d54a994aa9c094",
+   "lcid": "0c057cb19aa8499772f715215ecdbba87548fb3432c150d401a93de2f8dc314d",
+   "pcid": "aeff6b691505bc02861fe5beb4dafc0f8e49ad8c1ed2dd020214b92fb589b1a8"
+  },
+  "research_library/original/np02_interacting_t7.dna": {
+   "circuit": "1ec82bbf0d598e7729d1ea90b3da41b2a53423351fc44974eef2020b137ad5ac",
+   "lcid": "fc08e1a50bf9938bf84c65c356982eef57e0c62d51888cf8762c592857799929",
+   "pcid": "0d36ee67bf3c4d443e041624958eadcf11fb572538d205ec1760946c9e8cf77c"
+  },
+  "research_library/original/np02_interacting_t8.dna": {
+   "circuit": "2e45fd31b8a2613ce1c877efea7b177ec2c5670f0367d3536443b30aff9f4580",
+   "lcid": "7b53677d6c4934b84d666dfd4e4438499454d89fdad0438eef59e15aaa94ebdd",
+   "pcid": "be37dd958717c38b2c3120bfeba440ec3ac81d53d24524da72cd78e689f2ff0a"
+  },
+  "research_library/original/np02_interacting_t9.dna": {
+   "circuit": "ddad5266b052686d205b9397f812acffcc602e198ddaf6880b8dc41d075eba02",
+   "lcid": "862feeb80ff1e543e8c462adfc42c40493e34aff7a552f58d7c86d6fb4bc1659",
+   "pcid": "faf3a8f61f9c7e93365bead70870499d40af2c1fb982a399d6684e2b6536cb29"
+  }
+ },
+ "kv": {
+  "\nORGANISM QBYTE {\n    META { version: \"1.0.0\", domain: \"x\", dfars: true }\n    DNA { universal_constant: 2.176435e-8, purpose: \"p\" }\n    METRICS { lambda: 0.95 }\n    GENOME {\n        GENE Alpha { id: \"G0\", expression: 1.0, trigger: \"on_genesis\", action: \"(emit a)\", dependencies: [], outputs: [\"lattice\"] }\n        GENE Beta  { id: \"G1\", expression: 0.9, trigger: \"after G0\", action: \"(emit b)\", dependencies: [\"G0\"], outputs: [] }\n    }\n}\n": {
+   "regulation": "dd53a1ba5f29ee5bf41c917b45a05c56ebabcb00a518b81cd726eb1f4712ae1f",
+   "rules": null
+  },
+  "\norganism sender {\n  meta { metrics: [\"cusum\"] }\n  gene detect { id: \"G0\", trigger: \"when cusum > 8\", action: \"(emit shift)\", outputs: [\"alarm\"] }\n  gene inject { id: \"G1\", trigger: \"on_signal shift\", action: \"(seq (adjust inject 40) (adjust cusum_reset 1))\",\n                dependencies: [\"G0\"] }\n  gene boost  { id: \"G2\", trigger: \"after G1\", action: \"(adjust explore 0.8)\" }\n}\n": {
+   "regulation": "0cd7e2fac8c5982201d4442af1bd85478572ebf3613074e14ea793e449816435",
+   "rules": null
+  },
+  "\norganism sender {\n  meta { version: \"0.2\", metrics: [\"error\", \"cusum\"] }\n  gene a00 { id: \"R0\", condition: \"00\", action: \"(send * s0)\", expression: 1.0 }\n  gene a01 { id: \"R1\", condition: \"01\", action: \"(send * s1)\" }\n  gene detect { id: \"G0\", trigger: \"when cusum > 8\", action: \"(emit shift)\", outputs: [\"shift\"], cluster: \"sense\" }\n  gene inject { id: \"G1\", trigger: \"on_signal shift\", action: \"(seq (adjust inject 40) (adjust cusum_reset 1))\",\n                dependencies: [\"G0\"], cluster: \"repair\" }\n  gene boost  { id: \"G2\", trigger: \"after G1\", action: \"(adjust explore 0.8)\", cluster: \"repair\" }\n}\n": {
+   "regulation": "6a3a8bf1a189512e64e627ae134307d2cd2657945281837bdaaf20ef48c8dbe8",
+   "rules": "8229a2319937bb547f175b23255cf6f10c6813b9803ed2f6ec1f549d91907e9e"
+  },
+  "lang dna 0.5;\norganism t {\n  gene na { id: \"A\", trigger: \"on_genesis\", action: \"(seq (emit Sig) (emit low))\" }\n  gene nb { id: \"B\", trigger: \"On_Signal Sig\", action: \"(emit x)\" }\n  gene nc { id: \"C\", trigger: \"on_signal sig\", action: \"(emit x)\" }\n  gene nd { id: \"g4\", trigger: \"continuous\", action: \"(emit x)\" }\n  gene ne { id: \"E\", trigger: \"after g4\", action: \"(emit x)\" }\n}\n": {
+   "regulation": "c8597876e6657618ce60e90edaf49ae37178218ff196a401576c4e370c56ff45",
+   "rules": null
+  },
+  "organism o { gene x { id: \"G0\", trigger: \"WHEN Load >= 2.5\", action: \"(send * s1)\", outputs: [\"a\"] } gene y { id: \"G1\", trigger: \"On_Signal Sig\", action: \"(if (not (or (reg 1) (last))) (sever peer))\", dependencies: [\"G0\"] } }": {
+   "regulation": "d5fb0a28d3e1aa2787571c5e5a7f9dfff7cce2a2bbe5aad7253e4e050f292329",
+   "rules": null
+  },
+  "organism o { gene x { id: \"G0\", trigger: \"on_error\", action: \"(route p)\", outputs: [\"a\"] } gene y { id: \"G1\", trigger: \"AFTER  G0\", action: \"(adjust explore -0.25)\", dependencies: [\"G0\"] } }": {
+   "regulation": "c4cd86dd9fd294933591380debc4a48cf518bbd7f168a8d75aaed43c2dd64409",
+   "rules": null
+  },
+  "organism o { gene x { id: \"G0\", trigger: \"on_genesis\", action: \"(emit a)\", outputs: [\"a\"] } gene y { id: \"G1\", trigger: \"after g0\", action: \"(seq (set x (add (reg 0) 1)) (if (eq (var x) 2) (emit 1) (emit 0)))\", dependencies: [\"G0\"] } }": {
+   "regulation": "c6e54b6ad21fe4d8733290bb90e58e2778ef3adabe0d4103835fbe55fef8f9bb",
+   "rules": null
+  },
+  "organism r { gene a { condition: \"0#1\", action: \"(seq)\" } gene b { condition: \"111\", action: \"(emit (and (reg 0) (reg 2)))\", expression: 2, cluster: \"c\" } }": {
+   "regulation": null,
+   "rules": "616b532d9c57d3b6913f438006554a4b838154b2f968489a23bfa2b9f41021bb"
+  }
+ }
+}

@@ -10,7 +10,7 @@ import pytest
 from dnalang import parse, run_regulation
 from dnalang.cli import main
 from dnalang.rules_ir import RegulatoryGraph, Regulator, lower_regulation, lower_rules
-from dnalang.semantics import TRACE_SCHEMA, SemanticsError, execute_rule, match_set
+from dnalang.semantics import TRACE_SCHEMA, TRACE_SCHEMA_V2, SemanticsError, execute_rule, match_set
 
 FIX = Path(__file__).parent / "fixtures" / "regulation_trace"
 
@@ -28,6 +28,9 @@ SENDER_SERIES = [{"cusum": 1}, {"cusum": 9}, {"cusum": 0}, {"cusum": 0}, {"cusum
 
 def graph(src):
     return lower_regulation(parse(src))
+
+
+FAILS = "(emit (add (last) 1))"      # a valid program that fails when it runs: there is no last symbol to add
 
 
 def org(*genes):
@@ -104,7 +107,7 @@ def test_s9_on_signal_names_are_case_folded():
 
 def test_s4_failing_regulator_keeps_id_and_outputs_but_no_effects():
     busy = "(seq " + " ".join(["(emit z)"] * 70) + ")"
-    src = org(g("A", "on_genesis", busy, outs=["declared"]), g("B", "on_genesis", "(emit)"))
+    src = org(g("A", "on_genesis", busy, outs=["declared"]), g("B", "on_genesis", FAILS))
     t = run_regulation(graph(src), [{}])
     r = t.ticks[0]
     assert r.expressed == ["A", "B"] and r.board == ["A", "B", "declared"]
@@ -136,15 +139,23 @@ def test_s9_fixed_under_lang_dna_0_5():
 def test_s9_0_4_graphs_keep_their_canonical_form():
     gr = graph(SENDER)
     assert gr.case_sensitive_names is False and "case_sensitive_names" not in gr.to_dict()
-    with pytest.raises(Exception, match="unknown gene 'G4'"):
-        graph(STRICT_CASE.replace("lang dna 0.5;", ""))       # 0.4 still upper-cases 'after' refs
+    loose = graph(STRICT_CASE.replace("lang dna 0.5;", ""))   # 0.4: 'after g4' finds g4 when there is no G4
+    assert loose.regulators[4].trigger == "after g4" and "case_sensitive_names" not in loose.to_dict()
     with pytest.raises(Exception, match="unknown gene 'G4'"):
         graph(STRICT_CASE.replace('"after g4"', '"after G4"'))  # 0.5 refs are exact
 
 
-def test_s7_missing_metric_reads_zero():
-    t = run_regulation(graph(org(g("A", "when ghost == 0", "(if (var ghost) (emit y) (emit n))"))), [{}])
-    assert t.ticks[0].effects["A"]["emits"] == ["n"]
+def test_s7_missing_metric_denies_the_trigger_and_reads_zero_in_actions():
+    gr = graph(org(g("A", "when ghost == 0", "(if (var ghost) (emit y) (emit n))"),
+                   g("B", "continuous", "(if (var ghost) (emit y) (emit n))")))
+    t = run_regulation(gr, [{}])
+    assert t.expressed() == [["B"]] and t.ticks[0].denied == {"A": "METRIC_ABSENT"}
+    assert t.ticks[0].effects["B"]["emits"] == ["n"]
+    assert t.to_dict()["schema"] == TRACE_SCHEMA_V2 and t.to_dict()["ticks"][0]["denied"] == {"A": "METRIC_ABSENT"}
+    old = run_regulation(gr, [{}], missing_metrics="zero")      # the reading up to 0.4.0, on request
+    assert old.ticks[0].effects["A"]["emits"] == ["n"] and old.to_dict()["schema"] == TRACE_SCHEMA
+    with pytest.raises(SemanticsError, match="missing_metrics"):
+        run_regulation(gr, [{}], missing_metrics="maybe")
 
 
 def test_s8_non_finite_adjust_is_a_failure():
@@ -199,7 +210,7 @@ def test_bad_graphs_and_options():
 
 RULES = org('gene r0 { id: "R0", condition: "0#", action: "(if (reg 1) (emit one) (emit zero))" }',
             'gene r1 { id: "R1", condition: "01", action: "(emit (last))" }',
-            'gene r2 { id: "R2", condition: "1#", action: "(seq (emit a) (emit))" }')
+            'gene r2 { id: "R2", condition: "1#", action: "(seq (emit a) ' + FAILS + ')" }')
 
 
 def test_r1_match_set_in_declaration_order():
@@ -244,7 +255,7 @@ def test_differential_against_organism_sim():
 
     from organism_sim.spec import Gene, Genome
     rng = random.Random(7)
-    actions = ["(emit a)", "(emit G0)", "(seq (emit c) (adjust explore 0.5))", "(emit)",
+    actions = ["(emit a)", "(emit G0)", "(seq (emit c) (adjust explore 0.5))", FAILS,
                "(if (var cusum) (emit hot))", "(seq " + " ".join(["(emit z)"] * 70) + ")"]
     for _ in range(300):
         n = rng.randint(1, 5)

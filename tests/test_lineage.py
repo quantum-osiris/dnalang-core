@@ -1,6 +1,8 @@
 import hashlib
+import importlib.util
 import json
 import random
+import threading
 from pathlib import Path
 
 import pytest
@@ -108,11 +110,42 @@ def test_cli_trace_lineage(tmp_path, capsys):
     assert out[0].startswith("gen   0") and any(sp.key(res.best) in line for line in out)
 
 
-def test_ledger_module_is_unchanged_for_its_standalone_readers():
+def _by_path(path):
+    """Load a module the way osiris-cli loads dnalang/ledger.py: by file path, outside any package."""
+    spec = importlib.util.spec_from_file_location("_standalone_ledger", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_ledger_module_still_serves_its_standalone_readers(tmp_path, monkeypatch):
     """osiris-cli loads dnalang/ledger.py by file path (genome_ledger.py) and keeps a byte copy of v0.2.0
-    as a test fixture; lineage lives beside it so that file stays exactly as released."""
-    src = Path(__file__).resolve().parents[1] / "dnalang" / "ledger.py"
-    assert hashlib.sha256(src.read_bytes()).hexdigest() == V020_LEDGER_SHA256
+    as a test fixture. The file was pinned to those bytes until its append took a lock; what those readers
+    need is pinned instead: it loads alone, writes the bytes v0.2.0 wrote, and each verifies the other's."""
+    here = Path(__file__).resolve().parent
+    old_src = here / "fixtures" / "ledger_v0_2_0.py"
+    assert hashlib.sha256(old_src.read_bytes()).hexdigest() == V020_LEDGER_SHA256
+    old, new = _by_path(old_src), _by_path(here.parent / "dnalang" / "ledger.py")
+    monkeypatch.setattr("time.gmtime", lambda *a: (2026, 12, 19, 1, 2, 3, 5, 353, 0))
+    a, b = old.Ledger(tmp_path / "old.jsonl"), new.Ledger(tmp_path / "new.jsonl")
+    for i, payload in enumerate(({"payload": {"n": 1}}, {"v": 2, "x": 5.0, "y": 1e-07}, {"é": "naïve 😀", "z": None})):
+        assert a.append(f"k{i}", payload) == b.append(f"k{i}", payload)
+    assert a.path.read_bytes() == b.path.read_bytes()
+    assert old.Ledger(b.path).verify() is None and new.Ledger(a.path).verify() is None
+
+
+def test_append_does_not_wait_for_locks_its_caller_already_holds(tmp_path):
+    """osiris-cli's GenomeLedger holds `<ledger>.lock` and a lock on the ledger itself while it calls append."""
+    fcntl = pytest.importorskip("fcntl")
+    L = Ledger(tmp_path / "runs.jsonl")
+    with open(f"{L.path}.lock", "w") as sidecar, L.path.open("r+b") as whole:
+        fcntl.flock(sidecar, fcntl.LOCK_EX)
+        fcntl.flock(whole, fcntl.LOCK_EX)
+        t = threading.Thread(target=lambda: L.append("k", {"n": 1}), daemon=True)
+        t.start()
+        t.join(10)
+        assert not t.is_alive(), "append is waiting for a lock its caller holds"
+    assert L.verify() is None and len(list(L)) == 1
 
 
 V020_LEDGER_SHA256 = "d2a8f371e068fc63a281e01a8e1e8893936527d4fcf9bd290f416eac0f48df20"  # dnalang/ledger.py at v0.2.0 (227261e)
