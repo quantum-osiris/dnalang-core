@@ -26,7 +26,6 @@ from .filter_function import (
     TlsLorentzianPeak,
     ZZCrosstalkModel,
     _optional_numpy,
-    build_cpmg_switching_profile,
 )
 
 EULER_GAMMA = 0.5772156649015329
