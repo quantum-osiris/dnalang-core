@@ -1,0 +1,58 @@
+(* system-v1: normative grammar. This text is dnalang/system_v1/syntax.py:GRAMMAR, whose sha256 every plan carries as
+   source.language_sha256, and tests/test_system_v1.py holds the two together. Notation: ISO/IEC 14977 style.
+   Keywords match without regard to case, and only where the grammar expects one, so they are not reserved; "true"
+   and "false" can never be names. Names are case-sensitive. Whitespace, // comments and block comments separate
+   tokens. LETTER is A-Z a-z, DIGIT is 0-9, HEX is 0-9 A-F a-f; CHARACTER is any character except the double quote,
+   the backslash and a newline. *)
+specification    = "system" , IDENT , "version" , "v1" , "{" , { declaration } , "}" , EOF ;
+declaration      = type_decl | component | binding | workflow | grant | invariant ;
+
+type_decl        = "type" , IDENT , "=" , "{" , { field } , "}" , ";" ;
+field            = IDENT , ":" , type_ref , ";" ;
+type_ref         = BUILTIN | IDENT | "list" , "[" , type_ref , "]" ;
+BUILTIN          = "String" | "Bytes" | "Bool" | "Int" | "Duration" | "Json" ;
+
+component        = "component" , IDENT , "{" , { component_member } , "}" ;
+component_member = "kind" , ":" , STRING , ";"
+                 | "port" , IDENT , ":" , direction , type_ref , ";"
+                 | "operation" , IDENT , "(" , [ params ] , ")" , "->" , type_ref , ";"
+                 | "capability" , IDENT , ":" , effect , "on" , qualified_name , ";" ;
+direction        = "input" | "output" ;
+params           = param , { "," , param } ;
+param            = IDENT , ":" , type_ref ;
+effect           = "read" | "write" | "execute" | "admin" ;
+
+binding          = "binding" , IDENT , "{" , "from" , ":" , qualified_name , ";" ,
+                   "to" , ":" , qualified_name , ";" , "contract" , ":" , STRING , ";" , "}" ;
+
+workflow         = "workflow" , IDENT , "{" , step , { step } , "}" ;
+step             = "step" , IDENT , "{" , { step_member } , "}" ;
+step_member      = "call" , ":" , qualified_name , ";"
+                 | "input" , IDENT , ":" , operand , ";"
+                 | "requires" , ":" , "[" , [ qualified_list ] , "]" , ";"
+                 | "after" , ":" , "[" , [ identifier_list ] , "]" , ";"
+                 | "on_failure" , ":" , "abort" , ";" ;
+
+grant            = "grant" , IDENT , "{" , "principal" , ":" , STRING , ";" , "action" , ":" , effect , ";" ,
+                   "resource" , ":" , qualified_name , ";" , "effect" , ":" , grant_effect , ";" , "}" ;
+grant_effect     = "allow" | "deny" ;
+
+invariant        = "invariant" , IDENT , "{" , "assert" , ":" , predicate , ";" , "}" ;
+predicate        = operand , comparison , operand
+                 | "not" , "(" , predicate , ")"
+                 | "all" , "(" , predicate_list , ")"
+                 | "any" , "(" , predicate_list , ")" ;
+comparison       = "==" | "!=" | "<" | "<=" | ">" | ">=" ;
+operand          = literal | qualified_name ;
+literal          = STRING | INTEGER | DURATION | "true" | "false" ;
+
+qualified_name   = IDENT , { "." , IDENT } ;
+qualified_list   = qualified_name , { "," , qualified_name } ;
+identifier_list  = IDENT , { "," , IDENT } ;
+predicate_list   = predicate , { "," , predicate } ;
+
+IDENT            = ( LETTER | "_" ) , { LETTER | DIGIT | "_" } ;
+INTEGER          = [ "-" ] , DIGIT , { DIGIT } ;
+DURATION         = INTEGER , ( "ns" | "us" | "ms" | "s" ) ;
+STRING           = '"' , { CHARACTER | ESCAPE } , '"' ;
+ESCAPE           = "\" , ( '"' | "\" | "n" | "r" | "t" | "u" , HEX , HEX , HEX , HEX ) ;

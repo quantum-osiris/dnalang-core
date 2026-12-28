@@ -131,14 +131,17 @@ def lower_regulation(org: A.Organism) -> RegulatoryGraph:
     fold = getattr(org, "lang_version", None) not in STRICT_VERSIONS
     out = RegulatoryGraph(org.name, case_sensitive_names=not fold)
     ids: Dict[str, Regulator] = {}
+    known = {_gene_id(g, i) for i, g in enumerate(org.kv_genes) if g.kind == "regulator"}
     for i, g in enumerate(org.kv_genes):
         if g.kind != "regulator":
             continue
         try:
-            trig = Trigger.parse(str(g.get("trigger")), fold_case=fold).render()
+            trig = Trigger.parse(str(g.get("trigger")), fold_case=fold)
         except ValueError as e:
             raise LowerError(f"{g.pos}: gene '{g.name}': {e}")
-        r = Regulator(_gene_id(g, i), g.name, trig, _action(g),
+        if fold and trig.kind == "after" and trig.ref.upper() in known:
+            trig.ref = trig.ref.upper()      # what every 0.4 file that lowered before meant
+        r = Regulator(_gene_id(g, i), g.name, trig.render(), _action(g),
                       [str(d) for d in (g.get("dependencies") or [])],
                       [str(o) for o in (g.get("outputs") or [])], str(g.get("cluster", "default")))
         if r.id in ids:

@@ -1,0 +1,55 @@
+// A replication audit as a system: load a batch of recorded jobs, check it, write a report.
+// `dnalang system dry-run` simulates it. No adapter in this package executes it.
+system ReplicationAudit version v1 {
+  type Batch  = { batch_id: String; shots: Int; window: Duration; };
+  type Report = { batch: Batch; findings: list[String]; passed: Bool; };
+
+  component Store {
+    kind: "ledger.jsonl";
+    port batches: output Batch;
+    port reports: input Report;
+    operation load(limit: Int) -> Batch;
+    operation save(report: Report, label: String) -> Bool;
+    capability read_batches: read on load;
+    capability write_reports: write on save;
+  }
+
+  component Verifier {
+    kind: "verifier";
+    port batches: input Batch;
+    port reports: output Report;
+    operation verify(batch: Batch, shots: Int, timeout: Duration) -> Report;
+    capability run_checks: execute on verify;
+  }
+
+  binding batch_feed  { from: Store.batches;    to: Verifier.batches; contract: "replication.batch.v1"; }
+  binding report_feed { from: Verifier.reports; to: Store.reports;    contract: "replication.report.v1"; }
+
+  workflow audit {
+    step load   { call: Store.load; input limit: 1000; requires: [Store.read_batches]; after: []; on_failure: abort; }
+    step verify {
+      call: Verifier.verify;
+      input batch: load;
+      input shots: load.shots;
+      input timeout: 90s;
+      requires: [Verifier.run_checks];
+      after: [load];
+      on_failure: abort;
+    }
+    step save {
+      call: Store.save;
+      input report: verify;
+      input label: "replication audit";
+      requires: [Store.write_reports];
+      after: [verify];
+      on_failure: abort;
+    }
+  }
+
+  grant may_read   { principal: "auditor"; action: read;    resource: Store.read_batches;  effect: allow; }
+  grant may_verify { principal: "auditor"; action: execute; resource: Verifier.run_checks; effect: allow; }
+  grant may_report { principal: "auditor"; action: write;   resource: Store.write_reports; effect: allow; }
+
+  invariant enough_shots { assert: env.shots >= 1000; }
+  invariant fresh        { assert: all(env.age < 86400s, not(env.frozen == true)); }
+}

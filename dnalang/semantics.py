@@ -24,9 +24,13 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Union
 
 from .action_dsl import Context, Interpreter, matches, parse_sexpr
+from .regulation import MISSING_METRICS
 from .rules_ir import Rule, RuleSet, RegulatoryGraph
 
 TRACE_SCHEMA = "dnalang.regulation_trace.v1"
+# v2 is v1 plus a "denied" map in each tick where a trigger could not be decided because its metric
+# was absent. A run in which that never happens means the same under both, and stays v1.
+TRACE_SCHEMA_V2 = "dnalang.regulation_trace.v2"
 DEFAULT_STEP_BUDGET = 64
 
 MetricsSource = Union[Sequence[Mapping[str, float]],
@@ -98,11 +102,15 @@ class TickRecord:
     board: List[str]                 # board visible to the next tick, sorted
     effects: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     errors: Dict[str, str] = field(default_factory=dict)
+    denied: Dict[str, str] = field(default_factory=dict)      # gene id -> reason code (G3)
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"tick": self.tick, "metrics": dict(self.metrics), "fired": list(self.fired),
-                "blocked": list(self.blocked), "expressed": list(self.expressed),
-                "board": list(self.board), "effects": self.effects, "errors": self.errors}
+        d = {"tick": self.tick, "metrics": dict(self.metrics), "fired": list(self.fired),
+             "blocked": list(self.blocked), "expressed": list(self.expressed),
+             "board": list(self.board), "effects": self.effects, "errors": self.errors}
+        if self.denied:
+            d["denied"] = dict(self.denied)
+        return d
 
 
 @dataclass
@@ -113,7 +121,8 @@ class Trace:
     ticks: List[TickRecord] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"schema": TRACE_SCHEMA, "organism": self.organism,
+        schema = TRACE_SCHEMA_V2 if any(t.denied for t in self.ticks) else TRACE_SCHEMA
+        return {"schema": schema, "organism": self.organism,
                 "graph_sha256": self.graph_sha256, "step_budget": self.step_budget,
                 "ticks": [t.to_dict() for t in self.ticks]}
 
@@ -144,12 +153,17 @@ def _metrics(raw: Mapping[str, float], tick: int) -> Dict[str, float]:
 
 
 def run_regulation(graph: RegulatoryGraph, metrics: MetricsSource, ticks: Optional[int] = None,
-                   *, step_budget: int = DEFAULT_STEP_BUDGET) -> Trace:
+                   *, step_budget: int = DEFAULT_STEP_BUDGET, missing_metrics: str = "deny") -> Trace:
     """Run a regulatory graph for a number of ticks under the rules G1-G8 of SEMANTICS.md.
 
     *metrics* is either a sequence with one mapping per tick (then *ticks* defaults to its
     length) or a callable ``f(tick, previous_record_or_None) -> mapping`` for closed-loop
-    use, in which case *ticks* is required. Each mapping is that tick's metric snapshot."""
+    use, in which case *ticks* is required. Each mapping is that tick's metric snapshot.
+
+    A ``when`` trigger whose metric the snapshot lacks does not fire, and the tick records why
+    under ``denied``. ``missing_metrics="zero"`` replays the reading up to 0.4.0 (absent = 0.0)."""
+    if missing_metrics not in MISSING_METRICS:
+        raise SemanticsError(f"missing_metrics must be one of {MISSING_METRICS}, got {missing_metrics!r}")
     if callable(metrics):
         if ticks is None:
             raise SemanticsError("ticks is required when metrics is a callable")
@@ -192,7 +206,11 @@ def run_regulation(graph: RegulatoryGraph, metrics: MetricsSource, ticks: Option
         rec = TickRecord(tick, m, fired, blocked, expressed, [])
         for gid in graph.order:                                             # G2
             r = by_id[gid]
-            if not triggers[gid].fires(tick, m, board, expressed_last):     # G3
+            verdict = triggers[gid].decide(tick, m, board, expressed_last,  # G3
+                                           missing_metrics=missing_metrics)
+            if verdict.denied:
+                rec.denied[gid] = verdict.denied
+            if not verdict.fires:
                 continue
             fired.append(gid)
             if any(d not in board and d not in expressed for d in r.dependencies):  # G4
@@ -214,5 +232,5 @@ def run_regulation(graph: RegulatoryGraph, metrics: MetricsSource, ticks: Option
     return trace
 
 
-__all__ = ["TRACE_SCHEMA", "DEFAULT_STEP_BUDGET", "SemanticsError", "match_set", "execute_rule",
+__all__ = ["TRACE_SCHEMA", "TRACE_SCHEMA_V2", "DEFAULT_STEP_BUDGET", "SemanticsError", "match_set", "execute_rule",
            "TickRecord", "Trace", "run_regulation"]

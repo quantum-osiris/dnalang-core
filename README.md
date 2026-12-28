@@ -63,11 +63,12 @@ dnalang/
   invariance.py                             # symbolic audit: does any outcome depend on this parameter?
   evolve/    space.py  surrogate.py  loop.py  # genome spaces, quasi-static DD surrogate, GA + hardware-in-the-loop breeding
              lineage.py                     # lineage entries on the ledger; trace() back to generation 0
+  system_v1/                                # a separate language for system specifications: plans, authorization, dry run
   cli.py                                    # dnalang parse|check|lower|qasm|run|verify-ledger|trace-lineage
 examples/   bell.dna  ghz.dna  dd_staggered_xy4.dna
 tests/      65 tests; includes "Bell is 50/50", "GHZ fidelity = 1 for any phase", "ledger detects tampering",
             "recording lineage does not change the search"
-docs/       LANGUAGE.md
+docs/       LANGUAGE.md  SEMANTICS.md  SYSTEM_V1.md
 ```
 
 ## Conformance
@@ -100,7 +101,9 @@ To join a measured hardware result to its proposal, pass the same `circuit_hash`
 recorded `circuit_sha256` then equals the hash that `backends/ibm.py` writes into the submit-intent entry's
 `circuit_hashes`.
 
-`ledger.py` is unchanged from 0.2.0, so readers of earlier ledgers see only a new entry kind.
+The records `ledger.py` writes are byte for byte those of 0.2.0, so readers of earlier ledgers see only a new entry
+kind. Several processes may append to one ledger: each append holds a lock on `<ledger>.append.lock`, an empty file
+that stays beside the ledger.
 
 ## Status and provenance
 

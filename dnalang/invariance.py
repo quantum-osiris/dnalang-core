@@ -8,6 +8,16 @@ dP/dθ is identically zero for every outcome, no metric computed from counts can
 is swept, on any device, and a "peak" in such a sweep is noise: a mathematical identity, not
 physics (governance directive 1).
 
+That derivative is taken in exact arithmetic, but a circuit is lowered to float64 angles, and
+float64 does not cancel the way exact numbers do: ``t + 0.3 - 0.1 - 0.2 - t`` is exactly 0, yet
+at t = 1e15 it lowers to -0.125 rad. So an "invariant" verdict is given only if it also holds for
+the angles ``lower`` emits. An argument that lowering computes without rounding (θ times a power
+of two) is modelled as it is; any other argument that involves θ becomes an unknown of its own,
+and the outcomes must not depend on that unknown either. A constant argument whose float64 value
+is more than ``ANGLE_TOL`` away from its exact value is audited at the float64 value. When the
+exact identity holds but the lowered angles break it, the verdict is "undetermined" and the proof
+names a θ at which the outcomes move and by how much. Lowering itself is not changed by any of this.
+
 The case this exists for: RY(θ) applied to both halves of a Bell pair leaves |Φ+⟩ unchanged,
 so the θ_lock = 51.843° sweep measured nothing (retracted).
 
@@ -16,6 +26,8 @@ Scope, stated rather than hidden:
     not audited: whatever they do happens only under noise. Integer parameters are discrete
     and are not audited either.
   * measurements must be terminal (no gate on a qubit after it is measured).
+  * a constant angle's ordinary rounding (at most ``ANGLE_TOL`` rad) is ignored, and θ is assumed to be
+    far from the overflow and underflow limits of float64.
   * the symbolic statevector is exponential in the number of qubits, so circuits larger than
     ``max_qubits`` are not audited.
   * a parameter shared by several genome instances is audited once tied (every instance
@@ -25,16 +37,22 @@ Requires SymPy: ``pip install 'dnalang[sym]'``.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from . import ast as A
-from .sema import SemaError, check
+from .sema import SemaError, TypedValue, check, eval_typed_expr
+from .timing import coerce_exact_seconds
 
 # Generic angles (radians) at which a derivative is evaluated before any simplification is
 # attempted. A nonzero value at any of them proves dependence; fixed for reproducibility.
 SCREEN_POINTS = ("0.37", "1.13", "2.29", "3.71", "4.43", "5.81", "6.07")
 ZERO = 1e-20          # |dP/dθ| below this, evaluated to 30 digits, counts as zero at that point
+ANGLE_TOL = 1e-9      # rad; a constant angle whose float64 value is further than this from exact is not exact
+# Where the lowered angles are evaluated when exact and float64 arithmetic may disagree: ordinary sweep
+# values, then magnitudes at which float64 has fewer and fewer digits left for the constants.
+WITNESS_POINTS = (0.37, 1.13, 2.29, 3.71, 1e3, 1e6, 1e9, 1e12, 1e15)
 
 
 @dataclass
@@ -99,19 +117,125 @@ def _matrix(name: str, args: list):
     }[name]
 
 
-def _ops(org: A.Organism, bind: Dict[Tuple[int, str], object]) -> list:
+# ── what lowering computes for an argument, as a function of θ ────────────────
+#
+# A shape is ("const", float, dim) or ("scaled", k, base): k * base with k a signed power of two, so the
+# product is exact in float64. ``base`` is "theta", or a key for an expression that float64 rounds.
+
+def _pow2(x: float) -> bool:
+    return x != 0 and math.isfinite(x) and abs(math.frexp(x)[0]) == 0.5
+
+
+class _Lowered:
+    """The arguments lowering computes, in symbols: "theta" is θ, and every expression float64 rounds gets
+    a symbol of its own. ``rounded`` keeps those expressions so that they can be evaluated."""
+
+    def __init__(self, theta):
+        self.symbols: dict = {"theta": theta}
+        self.rounded: dict = {}              # key -> (expression, env, swept)
+
+    def arg(self, e: A.Expr, env: Dict[str, TypedValue], swept: set):
+        import sympy as sp
+        shape = _shape(e, env, swept, self.rounded)
+        if shape[0] == "const":
+            return sp.Rational(shape[1])
+        if shape[2] not in self.symbols:
+            self.symbols[shape[2]] = sp.Symbol(f"phi{len(self.symbols)}", real=True)
+        return sp.Rational(shape[1]) * self.symbols[shape[2]]
+
+
+def _involves(e: A.Expr, swept: set) -> bool:
+    return any(isinstance(n, A.ParamRef) and n.name in swept for n in _walk(e))
+
+
+def _shape(e: A.Expr, env: Dict[str, TypedValue], swept: set, rounded: dict):
+    """The shape of ``e`` where the parameters in ``swept`` are θ and ``env`` holds the others as lowering
+    has them. Each rounded expression is entered in ``rounded`` as key -> (expression, env, swept)."""
+    if not _involves(e, swept):
+        v = eval_typed_expr(e, env)
+        return ("const", v.value, v.dim)
+    if isinstance(e, A.ParamRef):
+        return ("scaled", 1.0, "theta")
+    args = [e.left, e.right] if isinstance(e, A.BinOp) else list(e.args)
+    parts = [_shape(a, env, swept, rounded) for a in args]
+    op = e.op if isinstance(e, A.BinOp) else e.name
+    if isinstance(e, A.BinOp):
+        a, b = parts
+        ka, kb = (p[1] for p in parts)
+        if a[0] == b[0] == "const" and not (op == "/" and kb == 0):       # θ cancelled inside an operand
+            return ("const", {"+": ka + kb, "-": ka - kb, "*": ka * kb}[op] if op != "/" else ka / kb, "scalar")
+        if op in "+-":
+            sign = 1.0 if op == "+" else -1.0
+            if b[0] == "const" and kb == 0:
+                return a
+            if a[0] == "const" and ka == 0:
+                return ("scaled", sign * kb, b[2])
+            if a[0] == b[0] == "scaled" and a[2] == b[2]:
+                k = ka + sign * kb
+                if k == 0:
+                    return ("const", 0.0, "zero")
+                if _pow2(k):
+                    return ("scaled", k, a[2])
+        elif op == "*":
+            for (c, x) in ((a, b), (b, a)):
+                if c[0] == "const" and c[1] == 0:
+                    return ("const", 0.0, "zero")
+                if c[0] == "const" and _pow2(c[1]) and x[0] == "scaled":
+                    return ("scaled", c[1] * x[1], x[2])
+        elif op == "/" and b[0] == "const" and _pow2(kb) and a[0] == "scaled":
+            return ("scaled", ka / kb, a[2])
+        if op in "+*":
+            parts = sorted(parts, key=repr)           # float64 + and * commute
+    key = (op, *parts)
+    rounded.setdefault(key, (e, env, swept))
+    return ("scaled", 1.0, key)
+
+
+def _walk(e: A.Expr):
+    yield e
+    for c in ((e.left, e.right) if isinstance(e, A.BinOp) else e.args if isinstance(e, A.Call) else ()):
+        yield from _walk(c)
+
+
+def _lowered_at(rounded: dict, x: float) -> Optional[Dict[tuple, float]]:
+    """The float64 value of every rounded expression at θ = x, by the code that lowers them; None where
+    the program cannot be lowered (a division by zero, the root of a negative number, an overflow)."""
+    out = {}
+    theta = TypedValue(x, coerce_exact_seconds(x), "scalar")
+    for key, (e, env, swept) in rounded.items():
+        try:
+            out[key] = eval_typed_expr(e, {**env, **{n: theta for n in swept}}).value
+        except (SemaError, OverflowError):
+            return None
+        if not math.isfinite(out[key]):
+            return None
+    return out
+
+
+def _ops(org: A.Organism, bind: Dict[Tuple[int, str], object], lowered: Optional[_Lowered] = None) -> list:
     """The genome as (gate, qubits, exact args); ``bind`` overrides (instance, param) values.
-    Waits and barriers are dropped: on a noiseless statevector both are the identity."""
+    Waits and barriers are dropped: on a noiseless statevector both are the identity. With ``lowered``,
+    arguments that involve a bound parameter are the ones lowering computes."""
+    import sympy as sp
     genes = {g.name: g for g in org.genes}
     ops = []
+
+    def arg(a: A.Expr, env: dict, tenv: Dict[str, TypedValue], swept: set):
+        if not _involves(a, swept):
+            exact, emitted = _exact(a, env), eval_typed_expr(a, tenv).value
+            return exact if abs(float(sp.N(exact, 30)) - emitted) <= ANGLE_TOL else sp.Rational(emitted)
+        return _exact(a, env) if lowered is None else lowered.arg(a, tenv, swept)
+
     for k, inst in enumerate(org.genome):
         g = genes[inst.gene]
         env = {p.name: bind[(k, p.name)] if (k, p.name) in bind else _exact(a, {})
                for p, a in zip(g.params, inst.args)}
+        tenv = {p.name: eval_typed_expr(a, {}) for p, a in zip(g.params, inst.args)}
+        swept = {p.name for p in g.params if (k, p.name) in bind}
         port = dict(zip(g.ports, inst.qubits))
         for s in g.body:
             if isinstance(s, A.Gate):
-                ops.append((s.op, tuple(port[q] for q in s.qubits), [_exact(a, env) for a in s.args]))
+                ops.append((s.op, tuple(port[q] for q in s.qubits), [arg(a, env, tenv, swept) for a in s.args]))
             elif isinstance(s, A.Echo):
                 ops += [(s.pauli.lower(), (port[q],), []) for q in s.qubits]
             elif isinstance(s, A.Measure):
@@ -163,14 +287,18 @@ def _distribution(ops: list, qubits: List[int]) -> dict:
 
 
 def _verdict(probs: dict, theta) -> Tuple[str, str]:
+    """Whether any outcome depends on ``theta``. Other free symbols are unknowns: a dependence at any value
+    of them counts, and invariance must hold at every value."""
     import sympy as sp
+    others = sorted({s for p in probs.values() for s in sp.sympify(p).free_symbols} - {theta}, key=str)
+    generic = {s: sp.Rational(97 * i + 41, 89 + i) for i, s in enumerate(others, 1)}
     derivs = [(k, sp.diff(p, theta)) for k, p in probs.items()]
     derivs = [(k, dp) for k, dp in derivs if dp != 0]
     if not derivs:
         return "invariant", "dP/dθ is exactly 0 for every outcome"
     for key, dp in derivs:
         for x in SCREEN_POINTS:
-            v = complex(dp.subs(theta, sp.Rational(x)).evalf(30))
+            v = complex(dp.subs({theta: sp.Rational(x), **generic}).evalf(30))
             if abs(v) > ZERO:
                 bits = "".join(map(str, key))
                 return "depends", f"dP({bits})/dθ = {v.real:.3g} at θ = {x}"
@@ -184,6 +312,49 @@ def _verdict(probs: dict, theta) -> Tuple[str, str]:
             return "undetermined", (f"dP/dθ vanished at {len(SCREEN_POINTS)} points "
                                     "but SymPy could not prove it is 0")
     return "invariant", "dP/dθ simplifies to 0 for every outcome"
+
+
+def _audit_one(org: A.Organism, at: List[Tuple[int, str]], qubits: List[int], theta) -> Tuple[str, str]:
+    """The verdict for sweeping the given (instance, param) slots together."""
+    import sympy as sp
+    bind = {slot: theta for slot in at}
+    exact_ops = _ops(org, bind)
+    verdict, proof = _verdict(_distribution(exact_ops, qubits), theta)
+    lowered = _Lowered(theta)
+    ops = _ops(org, bind, lowered)
+    if all(sp.expand(a - b) == 0 for (_, _, xs), (_, _, ys) in zip(exact_ops, ops) for a, b in zip(xs, ys)):
+        return verdict, proof                       # lowering computes these very angles
+
+    # Float64 rounds an argument. First the values lowering really emits, at each witness θ.
+    points = []
+    for x in WITNESS_POINTS:
+        emitted = _lowered_at(lowered.rounded, x)
+        if emitted is not None:
+            points.append((x, {theta: sp.Rational(x), **{sym: sp.Rational(emitted[key])
+                                                         for key, sym in lowered.symbols.items() if key != "theta"}}))
+    if verdict == "depends":
+        angles = {tuple(sp.sympify(a).subs(values) for _, _, xs in ops for a in xs) for _, values in points}
+        if len(angles) != 1:
+            return verdict, proof
+        return "undetermined", ("the outcomes depend on θ in exact arithmetic, but the lowered float64 angles were the "
+                                f"same at every θ tried, from {points[0][0]:g} to {points[-1][0]:g}")
+    probs = _distribution(ops, qubits)
+    if all(_verdict(probs, s)[0] == "invariant" for s in lowered.symbols.values()):
+        return "invariant", "dP/dθ is 0 for every outcome, however float64 rounds the lowered angles"
+
+    moved, first = (0.0, None, None), None
+    for x, values in points:
+        now = {k: float(sp.re(sp.sympify(p).subs(values).evalf(30))) for k, p in probs.items()}
+        first = first or (x, now)
+        for k, p in now.items():
+            if abs(p - first[1][k]) > moved[0]:
+                moved = (abs(p - first[1][k]), x, k)
+    if moved[0] > ANGLE_TOL:
+        bits = "".join(map(str, moved[2]))
+        return "undetermined", (f"dP/dθ is 0 in exact arithmetic, but not for the float64 angles this circuit lowers to: "
+                                f"P({bits}) moves by {moved[0]:.3g} between θ = {first[0]:g} and θ = {moved[1]:g}")
+    return "undetermined", ("dP/dθ is 0 in exact arithmetic, but float64 rounds the lowered angles and it could not be "
+                            "proven that they still cancel")
 
 
 def audit(org: A.Organism, *, max_qubits: int = 8) -> Audit:
@@ -221,10 +392,10 @@ def audit(org: A.Organism, *, max_qubits: int = 8) -> Audit:
         runs += [(f"{gene}.{p}" + (f" (instance {k})" if len(ks) > 1 else ""), p, [k]) for k in ks]
     for label, p, ks in runs:
         try:
-            probs = _distribution(_ops(org, {(k, p): theta for k in ks}), qubits)
+            verdict, proof = _audit_one(org, [(k, p) for k in ks], qubits, theta)
         except _Skip as e:
             out.skipped = str(e)
             out.findings = []
             return out
-        out.findings.append(Finding(label, *_verdict(probs, theta)))
+        out.findings.append(Finding(label, verdict, proof))
     return out

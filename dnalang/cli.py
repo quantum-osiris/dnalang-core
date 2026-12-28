@@ -1,4 +1,4 @@
-"""dnalang CLI: parse | check | types | lower | qasm | run | rules | regulation | simulate | ir | verify-ledger | trace-lineage"""
+"""dnalang CLI: parse | check | types | lower | qasm | run | rules | regulation | simulate | ir | verify-ledger | trace-lineage | system"""
 from __future__ import annotations
 
 import argparse
@@ -67,6 +67,8 @@ def _main(argv=None):
                            help="JSON file: a list with one {metric: number} object per tick")
             p.add_argument("--ticks", type=int)
             p.add_argument("--step-budget", type=int, default=64)
+            p.add_argument("--missing-metrics", choices=("deny", "zero"), default="deny",
+                           help="a trigger whose metric is missing: deny (does not fire) or zero (reads 0.0, as up to 0.4.0)")
         if name == "run":
             p.add_argument("--shots", type=int, default=1024); p.add_argument("--seed", type=int)
         if name == "qasm":
@@ -87,9 +89,14 @@ def _main(argv=None):
     pc.add_argument("--expect-lcid"); pc.add_argument("--expect-pcid"); pc.add_argument("--qasm-out")
     pc.add_argument("--ledger"); pc.add_argument("--no-dd-parity", action="store_true")
     pc.add_argument("--placement-decision", help="bind an experimental placement decision JSON (emits pcid.v2)")
+    from .system_v1.cli import add_parser as add_system_parser
+    add_system_parser(sub)
     qr = sub.add_parser("quarantine"); qr.add_argument("target"); qr.add_argument("--quarantine-root"); qr.add_argument("--ledger"); qr.add_argument("--no-dd-parity", action="store_true")
     a = ap.parse_args(argv)
 
+    if a.cmd == "system":
+        from .system_v1.cli import run
+        return run(a)
     if a.cmd in ("lcid", "pcid", "quarantine"):
         import json as _json
         from dataclasses import asdict
@@ -194,7 +201,8 @@ def _main(argv=None):
             series = json.loads(Path(a.metrics).read_text())
             if not isinstance(series, list):
                 raise SemanticsError("--metrics must hold a JSON list of objects")
-            trace = run_regulation(graph, series, a.ticks, step_budget=a.step_budget)
+            trace = run_regulation(graph, series, a.ticks, step_budget=a.step_budget,
+                                   missing_metrics=a.missing_metrics)
         except (LowerError, SemanticsError, ValueError, OSError) as e:
             sys.exit(f"error: {e}")
         print(json.dumps(trace.to_dict(), indent=1, sort_keys=True)); print(f"// sha256 {trace.sha256()}"); return 0
