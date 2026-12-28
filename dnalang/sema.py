@@ -221,12 +221,25 @@ def _expr_pos(e: A.Expr, fallback: A.Pos) -> A.Pos:
     return getattr(e, "pos", fallback)
 
 
+def check_plans(org: A.Organism, d: Diagnostics) -> None:
+    """Stage S5 (ADS-05) PlanIR DAG checks: non-empty steps/actions, known dependencies, acyclic DAG."""
+    if not getattr(org, "plans", None):
+        return
+    from .plan_ir import PlanValidationError, lower_plans
+
+    try:
+        lower_plans(org)
+    except PlanValidationError as exc:
+        d.errors.append(str(exc))
+
+
 def check(org: A.Organism) -> Diagnostics:
     d = Diagnostics()
     d.warnings.extend(getattr(org, "parse_warnings", []))
     check_kv(org, d)
+    check_plans(org, d)
     if not org.genes and not org.genome:
-        return d  # pure rule/regulatory organism has no circuit to check
+        return d  # pure rule/regulatory/plan organism has no circuit to check
 
     genes: Dict[str, A.Gene] = {}
     for g in org.genes:

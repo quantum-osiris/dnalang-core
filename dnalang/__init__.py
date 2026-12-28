@@ -24,6 +24,7 @@ from .ledger_version import (        # noqa: F401
     JCS_VERSION,
     JCSLedger,
     LEGACY_VERSION,
+    MAX_SAFE_INT,
     SUPPORTED_VERSIONS,
     Checkpoint,
     LedgerIntegrityError,
@@ -33,6 +34,7 @@ from .ledger_version import (        # noqa: F401
     check_version,
     entry_version,
     jcs_canon,
+    jcs_canon_strict,
 )
 from .lcid import (                  # noqa: F401
     CalibrationSnapshot,
@@ -66,6 +68,27 @@ from .quarantine import (            # noqa: F401
 )
 from .substrate import NodeSubstrateContext, probe_node_substrate  # noqa: F401
 from .rules_ir import RuleSet, RegulatoryGraph, lower_rules, lower_regulation, lower_all  # noqa: F401
+from .plan_ir import (  # noqa: F401
+    PLAN_RECEIPT_SCHEMA,
+    SCHEMA as PLAN_IR_SCHEMA,
+    AuthorizationReceipt,
+    DryRunReport,
+    DryRunSentinelViolation,
+    DryRunStepReceipt,
+    PlanAuthorizationError,
+    PlanDryRunReceipt,
+    PlanIR,
+    PlanStep,
+    PlanValidationError,
+    StepDenial,
+    authorize_plan,
+    compile_plan,
+    dry_run_plan,
+    evaluate_plan_dry_run,
+    lower_plan,
+    lower_plan_decl,
+    lower_plans,
+)
 from .action_dsl import parse_sexpr, to_sexpr, validate, Interpreter, Context, run_action  # noqa: F401
 from .regulation import Trigger      # noqa: F401
 from .semantics import Trace, execute_rule, match_set, run_regulation  # noqa: F401
